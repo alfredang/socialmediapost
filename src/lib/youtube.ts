@@ -36,7 +36,7 @@ export function authorizeUrl(origin: string, state: string): string {
   url.searchParams.set("state", state);
   url.searchParams.set("access_type", "offline"); // ask for a refresh token
   url.searchParams.set("include_granted_scopes", "true");
-  url.searchParams.set("prompt", "consent"); // force consent so a refresh token is returned
+  url.searchParams.set("prompt", "select_account consent"); // force consent so a refresh token is returned
   return url.toString();
 }
 
