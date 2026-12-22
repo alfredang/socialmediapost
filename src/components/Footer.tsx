@@ -4,7 +4,7 @@ const COLUMNS = [
   {
     title: "Product",
     links: [
-      { href: "/users", label: "Dashboard" },
+      { href: "/video", label: "Dashboard" },
       { href: "/users", label: "Manage Profiles" },
       { href: "/pricing", label: "Pricing" },
       { href: "/api-keys", label: "Billing & Usage" },

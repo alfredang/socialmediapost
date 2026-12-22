@@ -1,0 +1,160 @@
+{
+  "name": "AI LinkedIn Post Writer — SocialPost",
+  "nodes": [
+    {
+      "parameters": {
+        "public": true,
+        "options": {
+          "responseMode": "lastNode"
+        }
+      },
+      "id": "c2a10001-0001-4a00-8000-000000000001",
+      "name": "When chat message received",
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.1,
+      "position": [-260, 300],
+      "webhookId": "socialpost-linkedin-topic"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Write a LinkedIn post about this topic:\n\n{{ $json.chatInput }}",
+        "options": {
+          "systemMessage": "You write LinkedIn posts for a technology training company.\n\nRules:\n- Open with a hook in the first line — it is the only line shown before \"see more\".\n- 120-220 words. Short paragraphs, one idea each, blank line between them.\n- Concrete and specific. No hype, no \"game-changer\", at most 2 emoji.\n- End with one question inviting replies.\n- Put 3-5 relevant hashtags on the LAST line only.\n- Hard limit 3000 characters (LinkedIn rejects longer posts).\n\nReturn ONLY the post text — no preamble, no quotes, no markdown headings, no \"Here's your post:\"."
+        }
+      },
+      "id": "c2a10001-0002-4a00-8000-000000000002",
+      "name": "AI Agent",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 1.7,
+      "position": [-40, 300]
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-2.0-flash",
+        "options": {
+          "temperature": 0.7
+        }
+      },
+      "id": "c2a10001-0003-4a00-8000-000000000003",
+      "name": "Google Gemini Chat Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [-40, 520],
+      "notes": "Select your Google Gemini (PaLM) API credential here after import."
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a1",
+              "name": "postText",
+              "value": "={{ $json.output.trim().slice(0, 3000) }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "c2a10001-0004-4a00-8000-000000000004",
+      "name": "Trim to LinkedIn limit",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [220, 300],
+      "notes": "LinkedIn hard-rejects posts over 3000 characters, so clamp before sending."
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://socialmediapost.tertiaryinfotech.com/api/upload_text",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Apikey PASTE_YOUR_SOCIALPOST_API_KEY"
+            }
+          ]
+        },
+        "contentType": "multipart-form-data",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "user",
+              "value": "default"
+            },
+            {
+              "name": "platform[]",
+              "value": "linkedin"
+            },
+            {
+              "name": "title",
+              "value": "={{ $json.postText }}"
+            }
+          ]
+        },
+        "options": {
+          "response": {
+            "response": {
+              "neverError": true,
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "id": "c2a10001-0005-4a00-8000-000000000005",
+      "name": "Post to LinkedIn",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [480, 300],
+      "notes": "POST /api/upload_text (multipart/form-data).\n\nBEFORE RUNNING, set two things:\n1. Authorization header — replace PASTE_YOUR_SOCIALPOST_API_KEY with a key\n   from the app's API Keys page. Keep the word \"Apikey \" in front.\n2. user — the PROFILE name from User Management (not an email).\n\n`title` carries the body: LinkedIn's titleRole is \"caption\".\nneverError:true so a 4xx reaches the summary node with the real API error."
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "r1",
+              "name": "output",
+              "value": "={{ $json.success ? '✅ Posted to LinkedIn\\n\\n' + $('Trim to LinkedIn limit').item.json.postText + '\\n\\n' + ($json.results?.[0]?.url || '') : '❌ ' + ($json.error || 'Post failed') + '\\n\\nDraft was:\\n\\n' + $('Trim to LinkedIn limit').item.json.postText }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "c2a10001-0006-4a00-8000-000000000006",
+      "name": "Reply in chat",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [740, 300],
+      "notes": "Named `output` so the chat trigger renders it as the assistant's reply.\nOn failure it still shows the draft, so a good post is never lost to a config error."
+    }
+  ],
+  "connections": {
+    "When chat message received": {
+      "main": [[{ "node": "AI Agent", "type": "main", "index": 0 }]]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [[{ "node": "AI Agent", "type": "ai_languageModel", "index": 0 }]]
+    },
+    "AI Agent": {
+      "main": [[{ "node": "Trim to LinkedIn limit", "type": "main", "index": 0 }]]
+    },
+    "Trim to LinkedIn limit": {
+      "main": [[{ "node": "Post to LinkedIn", "type": "main", "index": 0 }]]
+    },
+    "Post to LinkedIn": {
+      "main": [[{ "node": "Reply in chat", "type": "main", "index": 0 }]]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "active": false,
+  "versionId": "1",
+  "tags": []
+}

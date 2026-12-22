@@ -25,25 +25,26 @@ export const metadata: Metadata = {
   // canonical" was raised for pages that had no canonical at all).
   alternates: { canonical: "./" },
   title: {
-    default: "SocialPost — One API to post on every social platform",
+    default: "SocialPost: post one video to YouTube, Instagram and TikTok",
     template: "%s · SocialPost",
   },
   description:
-    "Post videos, photos and text to TikTok, Instagram, YouTube, LinkedIn, X and 17 more platforms with one API call. Schedule, automate, analyze and whitelabel your social publishing.",
+    "Add a video once and publish it to YouTube, Instagram, TikTok and more. Schedule it, post from Claude or Codex, or use one API call.",
   keywords: [
     "social media API", "post to all platforms", "social media scheduler",
     "social media automation", "TikTok API", "Instagram API", "YouTube API",
   ],
   openGraph: {
-    title: "SocialPost — One API to post on every social platform",
+    title: "SocialPost: post one video to YouTube, Instagram and TikTok",
     description: "Upload once, publish everywhere. Scheduling, analytics and whitelabel included.",
     type: "website",
     siteName: "SocialPost",
   },
 };
 
-// Dark-first: default to dark unless the user explicitly chose light.
-const themeScript = `(function(){try{var t=localStorage.getItem("sp-theme");if(t!=="light"){document.documentElement.classList.add("dark")}}catch(e){}})();`;
+// Light by default; dark only when the visitor picked it with the toggle. The key
+// is versioned so choices saved while dark was the default don't carry over.
+const themeScript = `(function(){try{var t=localStorage.getItem("sp-theme-v2");if(t==="dark"){document.documentElement.classList.add("dark")}}catch(e){}})();`;
 
 export default function RootLayout({
   children,

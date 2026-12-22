@@ -2,7 +2,7 @@
 
 **One API call to post on every social platform.** A full-stack social media publishing platform — post videos, photos, text and documents to **22 networks** (TikTok, Instagram, YouTube, LinkedIn, Facebook, X, Threads, Pinterest, Reddit, Bluesky, Mastodon, Telegram, Discord, Slack, Dev.to, Hashnode, WordPress and more) from a single REST API, dashboard, SDK, or AI agent.
 
-![Next.js](https://img.shields.io/badge/Next.js-15-black?logo=next.js) ![React](https://img.shields.io/badge/React-19-61DAFB?logo=react) ![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript) ![Tailwind](https://img.shields.io/badge/Tailwind-4-38BDF8?logo=tailwindcss) ![Prisma](https://img.shields.io/badge/Prisma-6-2D3748?logo=prisma) ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-4169E1?logo=postgresql) ![Docker](https://img.shields.io/badge/Docker-Coolify--ready-2496ED?logo=docker)
+![Next.js](https://img.shields.io/badge/Next.js-16-black?logo=next.js) ![React](https://img.shields.io/badge/React-19-61DAFB?logo=react) ![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript) ![Tailwind](https://img.shields.io/badge/Tailwind-4-38BDF8?logo=tailwindcss) ![Prisma](https://img.shields.io/badge/Prisma-6-2D3748?logo=prisma) ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-4169E1?logo=postgresql) ![Docker](https://img.shields.io/badge/Docker-Coolify--ready-2496ED?logo=docker)
 
 ![SocialPost — landing page](screenshot.png)
 
@@ -15,9 +15,11 @@
 - **Whitelabel** — profiles API (`user` param), JWT connect-links so your customers link accounts under your brand
 - **Full API management** — named API keys (hashed, shown once), request logging, per-plan quotas (429), FFmpeg processing quota, idempotency keys
 - **Auth** — Google OAuth + email magic-link/OTP (passwordless), like modern SaaS
-- **Admin instance settings** — an admin configures Google OAuth and SMTP at `/settings` without a redeploy; secrets are encrypted at rest and write-only in the UI, and any value set in the environment wins and shows read-only
+- **Admin instance settings** — an admin configures Google OAuth, Gmail service-account sending, and SMTP at `/settings` without a redeploy; secrets are encrypted at rest and write-only in the UI, and any value set in the environment wins and shows read-only
 - **AI copy assistant** — captions + hashtags (uses `ANTHROPIC_API_KEY` if set, offline heuristic otherwise)
-- **Dark/light theme**, sidebar dashboard, notifications, team management, simulated billing with invoices
+- **Video page** (`/video`) — one video to YouTube, Instagram, TikTok and more: drop the file, pick channels, publish, schedule or save a draft, with live per-network progress
+- **Remote MCP server** (`/api/mcp`) — Claude, Codex and other agents upload videos and post with an API key; nothing to install
+- **Light theme by default**, dark optional, sidebar dashboard, notifications, team management, simulated billing with invoices
 
 > **What's real:** fifteen of the 22 networks publish for real — Instagram, Facebook, LinkedIn, TikTok, YouTube and Threads over OAuth, plus Discord, Slack, Telegram, Bluesky, Dev.to, Hashnode, WordPress, Mastodon and Listmonk via a pasted credential. Every connected platform authenticates with a credential you can revoke on its own; the one platform-imposed caveat is surfaced rather than hidden — Hashnode's API requires a paid Pro plan on the publication. The remaining registry entries carry constraints/adaptation rules only and fail with a clear "integration is not yet available" rather than pretending to post. Analytics are collected from the Instagram, Facebook, TikTok and LinkedIn APIs — nothing is generated, and a metric a platform won't expose is stored as `NULL`, not `0`. Billing is still **simulated** (plan switches mint invoices without charging anything).
 
@@ -38,7 +40,7 @@ SEED_DEMO_DATA=true SEED_ADMIN_EMAIL=you@example.com npx prisma db seed
 npm run dev                 # http://localhost:3000
 ```
 
-**Sign in:** register with a password on `/login`, or use an email code — email sign-in needs `BREVO_API_KEY` or `SMTP_HOST` configured, since codes are only ever delivered by email.
+**Sign in:** register with a password on `/login`, or use an email code — email sign-in needs an email transport configured (a Gmail service account, `BREVO_API_KEY`, or `SMTP_HOST` — tried in that order with automatic fallback), since codes are only ever delivered by email.
 
 **Configuring Google sign-in and SMTP:** register an account, promote it to admin, then open
 `/settings` (avatar menu → Instance Settings) and paste the credentials — no redeploy needed.
@@ -97,7 +99,29 @@ Full docs with parameter tables live at **`/docs`** in the app.
 | [`sdks/node`](sdks/node) | Node.js SDK (zero-dependency, Node ≥18) — `socialpost-sdk` |
 | [`sdks/n8n`](sdks/n8n) | n8n community node + credentials |
 | [`sdks/vscode`](sdks/vscode) | VS Code extension — post a selection or file from the editor |
-| [`sdks/mcp`](sdks/mcp) | MCP server — lets **GitHub Copilot, Claude, Cursor** post for you |
+| [`sdks/mcp`](sdks/mcp) | Local (stdio) MCP server — lets **GitHub Copilot, Claude, Cursor** post for you |
+
+## Connect Claude or Codex (MCP)
+
+The endpoint is `https://<your-host>/api/mcp` (Streamable HTTP). Create a key on **API Keys**, then:
+
+```bash
+# Claude Code
+claude mcp add --transport http --scope user socialpost https://<your-host>/api/mcp \
+  --header "Authorization: Bearer $SOCIALPOST_API_KEY"
+```
+
+```toml
+# Codex: ~/.codex/config.toml (reads the key from the environment)
+[mcp_servers.socialpost]
+url = "https://<your-host>/api/mcp"
+bearer_token_env_var = "SOCIALPOST_API_KEY"
+tool_timeout_sec = 300
+```
+
+Tools: `list_accounts`, `create_upload`, `upload_video`, `post_photos`, `post_text`,
+`get_post_status`, `list_posts`, `cancel_scheduled_post`. For a file on your computer the agent
+calls `create_upload`, sends the file to the returned URL, then calls `upload_video`.
 
 ## Project structure
 
@@ -105,7 +129,7 @@ Full docs with parameter tables live at **`/docs`** in the app.
 src/
   app/                    # Next.js App Router
     api/                  # Public API + auth + internal dashboard routes
-    (dashboard)/          # users, upload, pipelines, calendar(+queue), history,
+    (dashboard)/          # video, users, upload, pipelines, calendar(+queue), history,
                           # analytics, api-keys, pricing, profile(+invoices),
                           # team, support, docs, connected-apps, comments, settings
     login/  connect/      # passwordless login · whitelabel connect page
@@ -141,7 +165,7 @@ LinkedIn + Facebook. See [tests/README.md](tests/README.md) for details.
 
 ## Acknowledgements
 
-- Feature set inspired by multi-platform posting APIs; UI is an original design (dark-first, emerald "code" theme, Space Grotesk + JetBrains Mono)
+- Feature set inspired by multi-platform posting APIs; UI is an original design (light-first, emerald on mint, Space Grotesk + JetBrains Mono)
 - Built with [Next.js](https://nextjs.org), [Prisma](https://prisma.io), [Tailwind CSS](https://tailwindcss.com), [Recharts](https://recharts.org)
 
 ---

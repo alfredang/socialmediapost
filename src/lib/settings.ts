@@ -11,10 +11,14 @@ import { decrypt, encrypt } from "./secret-box";
 export type SettingSpec = {
   key: string;
   label: string;
-  group: "google" | "smtp" | "linkedin";
+  group: "google" | "gmail" | "smtp" | "linkedin" | "tiktok" | "instagram";
   secret: boolean;
   placeholder?: string;
   hint?: string;
+  /** Render as a textarea (e.g. a pasted JSON key file). */
+  multiline?: boolean;
+  /** Returns an error message when the value is unusable, null when fine. */
+  validate?: (value: string) => string | null;
 };
 
 export const SETTING_SPECS: SettingSpec[] = [
@@ -23,8 +27,40 @@ export const SETTING_SPECS: SettingSpec[] = [
   { key: "GOOGLE_CLIENT_ID", label: "Client ID", group: "google", secret: false, placeholder: "1234-abc.apps.googleusercontent.com" },
   { key: "GOOGLE_CLIENT_SECRET", label: "Client secret", group: "google", secret: true, placeholder: "GOCSPX-…" },
 
-  // SMTP. Brevo is the other supported transport (BREVO_API_KEY) and takes
-  // priority in lib/mail.ts when both are present.
+  // Gmail API via a Google service account with domain-wide delegation.
+  // Highest-priority email transport in lib/mail.ts; unlike an SMTP app
+  // password it keeps working when the mailbox password changes.
+  {
+    key: "GMAIL_SENDER",
+    label: "Send as (mailbox)",
+    group: "gmail",
+    secret: false,
+    placeholder: "sales@yourdomain.com",
+    hint: "The Workspace mailbox the service account is delegated to send as",
+  },
+  {
+    key: "GMAIL_SERVICE_ACCOUNT_KEY",
+    label: "Service account key (JSON)",
+    group: "gmail",
+    secret: true,
+    multiline: true,
+    placeholder: '{ "type": "service_account", "client_email": "…", "private_key": "…" }',
+    hint: "Paste the entire JSON key file downloaded from the Google Cloud console",
+    validate: (v) => {
+      try {
+        const parsed = JSON.parse(v);
+        return typeof parsed.client_email === "string" && typeof parsed.private_key === "string"
+          ? null
+          : "That JSON has no client_email/private_key — paste the downloaded service-account key file";
+      } catch {
+        return "Not valid JSON — paste the entire downloaded service-account key file";
+      }
+    },
+  },
+
+  // SMTP. Brevo (BREVO_API_KEY) and SMTP are fallback transports in
+  // lib/mail.ts, tried in that order when the Gmail service account is not
+  // configured or fails.
   { key: "SMTP_HOST", label: "Host", group: "smtp", secret: false, placeholder: "smtp.example.com" },
   { key: "SMTP_PORT", label: "Port", group: "smtp", secret: false, placeholder: "587", hint: "587 for STARTTLS, 465 for implicit TLS" },
   { key: "SMTP_USER", label: "Username", group: "smtp", secret: false, placeholder: "no-reply@example.com" },
@@ -36,6 +72,15 @@ export const SETTING_SPECS: SettingSpec[] = [
   // cannot start an OAuth flow, so posts fail with "isn't OAuth-connected".
   { key: "LINKEDIN_CLIENT_ID", label: "Client ID", group: "linkedin", secret: false, placeholder: "86xxxxxxxxxxxx" },
   { key: "LINKEDIN_CLIENT_SECRET", label: "Client secret", group: "linkedin", secret: true, placeholder: "WPL_AP1..." },
+
+  // TikTok publishing (Login Kit + Content Posting API). TikTok calls the
+  // public half a client KEY, not an ID.
+  { key: "TIKTOK_CLIENT_KEY", label: "Client key", group: "tiktok", secret: false, placeholder: "aw1234567890abcd" },
+  { key: "TIKTOK_CLIENT_SECRET", label: "Client secret", group: "tiktok", secret: true },
+
+  // Instagram publishing (Instagram API with Instagram Login).
+  { key: "INSTAGRAM_CLIENT_ID", label: "Instagram app ID", group: "instagram", secret: false, placeholder: "1234567890123456" },
+  { key: "INSTAGRAM_CLIENT_SECRET", label: "Instagram app secret", group: "instagram", secret: true },
 ];
 
 const SPEC_BY_KEY = new Map(SETTING_SPECS.map((s) => [s.key, s]));
@@ -46,9 +91,15 @@ export const SETTING_KEYS = SETTING_SPECS.map((s) => s.key);
 // snapshot, a DB-backed setting reads back as environment-provided the moment
 // any route calls applySettingsToEnv(), and the settings page would disable the
 // field an admin needs to edit.
-const ENV_PROVIDED: ReadonlySet<string> = new Set(
+//
+// Held on globalThis, not just module scope: Next can evaluate this module more
+// than once per process (the scheduler in instrumentation.ts and each route
+// bundle), and a second evaluation after the scheduler has already copied
+// database values into process.env would snapshot those as deployment-provided.
+const globalSnapshot = globalThis as unknown as { __spEnvProvided?: ReadonlySet<string> };
+const ENV_PROVIDED: ReadonlySet<string> = (globalSnapshot.__spEnvProvided ??= new Set(
   SETTING_SPECS.filter((s) => Boolean(process.env[s.key])).map((s) => s.key)
-);
+));
 
 export function isFromEnv(key: string): boolean {
   return ENV_PROVIDED.has(key);
@@ -109,6 +160,7 @@ export type SettingStatus = {
   secret: boolean;
   placeholder?: string;
   hint?: string;
+  multiline?: boolean;
   /** Non-secret values are returned for editing; secrets never are. */
   value: string;
   configured: boolean;
@@ -132,6 +184,7 @@ export async function settingsStatus(): Promise<SettingStatus[]> {
       secret: spec.secret,
       placeholder: spec.placeholder,
       hint: spec.hint,
+      multiline: spec.multiline,
       value: spec.secret ? "" : (dbValue ?? ""),
       configured: Boolean(effective),
       fromEnv,
@@ -148,9 +201,15 @@ export async function saveSetting(key: string, raw: string, updatedBy: string): 
   const value = raw.trim();
   if (!value) {
     await db.setting.deleteMany({ where: { key } });
+    // Drop the copy applySettingsToEnv() made, or the cleared value lives on
+    // until the next restart.
+    if (!isFromEnv(key)) delete process.env[key];
     invalidateSettingsCache();
     return;
   }
+
+  const invalid = spec.validate?.(value);
+  if (invalid) throw new Error(`${spec.label}: ${invalid}`);
 
   const stored = spec.secret ? encrypt(value) : value;
   await db.setting.upsert({

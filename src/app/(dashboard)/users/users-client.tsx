@@ -190,7 +190,7 @@ export function UsersClient({
       connected: { kind: "ok", text: `${name} account connected.` },
       "not-configured": {
         kind: "err",
-        text: `${name} OAuth isn't configured — set its client ID/secret env vars and restart.`,
+        text: `${name} isn't set up on this site yet. An admin can add its app keys under Instance Settings.`,
       },
       "select-page": { kind: "ok", text: "Facebook connected — choose which Page to publish to below." },
       "enter-page-id": {

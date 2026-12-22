@@ -258,7 +258,7 @@ ${selected.map((p) => `  -F 'platform[]=${p}' \\`).join("\n")}${selected.length 
     (!scheduledAt || isNaN(Date.parse(scheduledAt)) || Date.parse(scheduledAt) <= Date.now());
 
   return (
-    <div className="grid gap-6 lg:grid-cols-[1fr_340px]">
+    <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_340px]">
       <div className="space-y-6 min-w-0">
         <div className="flex rounded-xl bg-slate-100 dark:bg-slate-800 p-1 w-fit">
           {(["manual", "shorts"] as const).map((t) => (

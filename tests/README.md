@@ -37,6 +37,7 @@ so the tests depend on nothing in the database and never touch real accounts.
 | `queue-media.test.mjs` | queue config + occupancy-aware live preview, media staging, FFmpeg (real or 503) |
 | `drafts.test.mjs` | per-platform draft creation + validation (draft/queue modes only) |
 | `pipelines.test.mjs` | pipeline create incl. per-platform content, validation, manage, delete |
+| `mcp.test.mjs` | remote MCP endpoint: auth, tool list, upload tickets, drafts, scheduling, publishing a draft |
 | `authz.test.mjs` | cross-account isolation — account A can't read/mutate B's pipeline, profile, queue, or post |
 | `quotas.test.mjs` | free-plan limits — profiles (429), team seats (403), ffmpeg minutes, uploads/month (429, filled with scheduled posts so nothing publishes) |
 | `dashboard-session.test.mjs` | pipeline persists across a full reload, all dashboard pages render, deleted-account redirect |

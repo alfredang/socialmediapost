@@ -5,6 +5,7 @@
 import type { SocialAccount } from "@prisma/client";
 import { PostType, ConnectablePlatform } from "./platforms";
 import { StoredFile } from "./upload";
+import type { PublishOptions } from "./publish-options";
 import { signMediaPath } from "./media-url";
 import { publishToInstagram } from "./instagram";
 import { publishToFacebook } from "./facebook";
@@ -47,6 +48,7 @@ export interface PublishContext {
   title: string; // adapted title alone (media card titles / video titles)
   body: string; // adapted body alone (e.g. YouTube description, kept apart from the title)
   firstComment: string;
+  options: PublishOptions; // {} when the author chose nothing
 }
 
 export type PlatformPublisher = (
@@ -107,6 +109,7 @@ const PUBLISHERS = {
       media: ctx.media,
       mediaUrls: ctx.type === "photos" ? ctx.mediaUrls() : [],
       caption: ctx.caption,
+      options: ctx.options,
     }),
   // Webhook platforms: accessToken holds the webhook URL (no OAuth). readStoredFile
   // pulls bytes for attachments, so no PUBLIC_BASE_URL is needed.
@@ -138,6 +141,7 @@ const PUBLISHERS = {
       video: ctx.media[0],
       title: ctx.title,
       description: ctx.body,
+      privacy: ctx.options.privacy,
     }),
   threads: (ctx) =>
     publishToThreads({

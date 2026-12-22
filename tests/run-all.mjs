@@ -19,6 +19,7 @@ const FILES = [
   "auth.test.mjs",
   "account.test.mjs",
   "public-api.test.mjs",
+  "mcp.test.mjs",
   "queue-media.test.mjs",
   "drafts.test.mjs",
   "pipelines.test.mjs",

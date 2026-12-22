@@ -12,6 +12,7 @@ import { refreshAccessToken as refreshTikTok } from "./tiktok";
 import { refreshAccessToken as refreshGoogle } from "./youtube";
 import { refreshAccessToken as refreshThreads } from "./threads";
 import { PLATFORM_MAP } from "./platforms";
+import { applySettingsToEnv } from "./settings";
 
 const SKEW_MS = 5 * 60 * 1000; // refresh anything expiring within 5 minutes
 
@@ -19,6 +20,11 @@ export async function ensureFreshToken(account: SocialAccount): Promise<SocialAc
   if (!account.tokenExpiresAt || account.tokenExpiresAt.getTime() > Date.now() + SKEW_MS) {
     return account;
   }
+
+  // Refreshing needs the client secret, which may only exist in the database.
+  // Without this the scheduler — which no route has primed — fails the refresh
+  // after a restart and wrongly flips the account to needs_reauth.
+  await applySettingsToEnv();
 
   if (account.platform === "tiktok" && account.refreshToken) {
     try {

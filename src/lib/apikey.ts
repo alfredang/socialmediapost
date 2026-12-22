@@ -18,13 +18,14 @@ export type ApiAuth = {
   apiKeyId: string;
 };
 
-// Authenticates `Authorization: Apikey <key>` and logs the request.
+// Authenticates `Authorization: Apikey <key>` (or `Bearer <key>`, which is the
+// only scheme most MCP clients can send).
 // Returns a NextResponse error when auth/quota fails.
 export async function authenticateApiKey(
   req: NextRequest
 ): Promise<ApiAuth | NextResponse> {
   const header = req.headers.get("authorization") ?? "";
-  const match = header.match(/^Apikey\s+(.+)$/i);
+  const match = header.match(/^(?:Apikey|Bearer)\s+(.+)$/i);
   if (!match) {
     return NextResponse.json(
       { success: false, error: "Missing or malformed Authorization header. Use: Authorization: Apikey <your-api-key>" },

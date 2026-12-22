@@ -126,6 +126,9 @@ model PostTarget {
   // Lets one post publish e.g. a video to TikTok and photos to Instagram.
   type         String?
   mediaFiles   String?   // JSON StoredFile[]
+  // Per-platform publish options (visibility, TikTok interaction settings) as
+  // JSON — see lib/publish-options.ts. Null → the platform's default.
+  options      String?
   status       String    @default("pending") // pending|publishing|published|failed
   externalUrl  String?
   externalId   String?

@@ -4,6 +4,8 @@ import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { CodeBlock } from "@/components/CodeBlock";
+import { LocalDate } from "@/components/LocalDate";
+import { McpConnect } from "@/components/McpConnect";
 import { StatusBadge } from "@/components/StatusBadge";
 import { PLATFORM_MAP } from "@/lib/platforms";
 
@@ -224,7 +226,7 @@ export function ApiKeysClient({
                     </span>
                   </td>
                   <td className="py-3 pr-4 text-slate-500 dark:text-slate-400">
-                    {new Date(k.createdAt).toLocaleDateString()}
+                    <LocalDate value={k.createdAt} />
                   </td>
                   <td className="py-3">
                     {k.status === "active" && (
@@ -244,6 +246,16 @@ export function ApiKeysClient({
             </tbody>
           </table>
         </div>
+      </section>
+
+      <section id="mcp" className="card p-6">
+        <h2 className="text-xl font-bold text-slate-900 dark:text-white">Post from Claude or Codex</h2>
+        <p className="mt-1 mb-4 max-w-2xl text-sm text-slate-500 dark:text-slate-400">
+          Connect SocialPost as an MCP server, then ask in plain words: &ldquo;Post launch.mp4 to YouTube,
+          Instagram and TikTok tomorrow at 9am.&rdquo;
+          {newKey ? " Your new key is already filled in below." : " Create a key above and it is filled in for you."}
+        </p>
+        <McpConnect baseUrl={baseUrl} apiKey={newKey ?? undefined} />
       </section>
 
       {/* API usage */}

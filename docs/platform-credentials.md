@@ -194,6 +194,10 @@ linked Instagram account.
    **SELF_ONLY** (private) — the app reads the creator's allowed privacy levels
    rather than forcing PUBLIC.
 6. Access tokens last ~24h with a 365-day refresh token (auto-refreshed).
+7. An admin can paste the key and secret at `/settings` instead of setting env vars.
+8. **Before review**, use the app's **Sandbox** key and secret. Only its target users can
+   connect, and posts are private. Production needs verified URLs, a demo video and
+   TikTok's approval.
 
 ---
 

@@ -1,14 +1,28 @@
-import { NextRequest, NextResponse } from "next/server";
+import { after, NextRequest, NextResponse } from "next/server";
 import { db } from "@/lib/db";
 import { requireSession } from "@/lib/internal-auth";
 import { saveUploadedFile, sanitizeStoredMedia, StoredFile } from "@/lib/upload";
 import { createPost, publishPost, retryFailedTargets, PlatformContent } from "@/lib/publish";
 import { nextAvailableSlot } from "@/lib/queue";
 import { PostType, PLATFORM_MAP } from "@/lib/platforms";
+import { PublishOptions, sanitizeOptionsMap } from "@/lib/publish-options";
+import { describePost } from "@/lib/video-post";
 
 const POST_TYPES = new Set(["text", "photos", "video"]);
 
-// POST — create a post from the dashboard Upload page (multipart)
+// GET ?requestId= — per-platform progress, polled by the Video page
+export async function GET(req: NextRequest) {
+  const auth = await requireSession();
+  if (auth instanceof NextResponse) return auth;
+  const post = await db.post.findFirst({
+    where: { requestId: req.nextUrl.searchParams.get("requestId") ?? "", profile: { accountId: auth } },
+    include: { targets: true },
+  });
+  if (!post) return NextResponse.json({ success: false, error: "Not found" }, { status: 404 });
+  return NextResponse.json({ success: true, post: describePost(post) });
+}
+
+// POST — create a post from the dashboard Upload and Video pages (multipart)
 export async function POST(req: NextRequest) {
   const auth = await requireSession();
   if (auth instanceof NextResponse) return auth;
@@ -29,6 +43,16 @@ export async function POST(req: NextRequest) {
   const media: StoredFile[] = [];
   for (const item of form.getAll("media")) {
     if (item instanceof File && item.size > 0) media.push(await saveUploadedFile(item));
+  }
+  // Files already streamed to /api/internal/media/stream, and per-platform
+  // visibility settings.
+  let options: Record<string, PublishOptions> = {};
+  try {
+    media.push(...sanitizeStoredMedia(JSON.parse(String(form.get("stagedMedia") ?? "[]"))));
+    options = sanitizeOptionsMap(platforms, JSON.parse(String(form.get("options") ?? "{}")));
+  } catch (err) {
+    const error = err instanceof SyntaxError || !(err instanceof Error) ? "Invalid post settings" : err.message;
+    return NextResponse.json({ success: false, error }, { status: 400 });
   }
   // Media URLs mode
   const mediaUrls = JSON.parse(String(form.get("mediaUrls") ?? "[]")) as string[];
@@ -109,11 +133,18 @@ export async function POST(req: NextRequest) {
     platforms,
     media,
     perPlatform,
+    options,
     scheduledAt,
     source: "manual",
     draft: mode === "draft",
   });
 
+  // background=true returns at once and leaves the caller to poll GET, instead
+  // of holding a request open for minutes while every network processes a video.
+  if (mode === "now" && form.get("background") === "true") {
+    after(() => publishPost(post.id).catch((err) => console.error("[posts] background publish failed:", err)));
+    return NextResponse.json({ success: true, requestId: post.requestId, status: "publishing" });
+  }
   if (mode === "now") {
     const result = await publishPost(post.id);
     return NextResponse.json({ success: true, requestId: post.requestId, ...result });
@@ -142,8 +173,16 @@ export async function PATCH(req: NextRequest) {
     return NextResponse.json({ success: true, ...result });
   }
   if (body.action === "publish-now") {
-    const result = await publishPost(post.id);
-    return NextResponse.json({ success: true, ...result });
+    // Claim it first, so a double click or the scheduler can't post it twice.
+    const claimed = await db.post.updateMany({
+      where: { id: post.id, status: { in: ["draft", "scheduled"] } },
+      data: { status: "publishing" },
+    });
+    if (claimed.count === 0) {
+      return NextResponse.json({ success: false, error: "This post is already publishing or published" }, { status: 409 });
+    }
+    after(() => publishPost(post.id).catch((err) => console.error("[posts] draft publish failed:", err)));
+    return NextResponse.json({ success: true, requestId: post.requestId, status: "publishing" });
   }
   return NextResponse.json({ success: false, error: "Unknown action" }, { status: 400 });
 }

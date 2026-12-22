@@ -12,7 +12,7 @@ export function ThemeToggle() {
   function toggle() {
     const next = !document.documentElement.classList.contains("dark");
     document.documentElement.classList.toggle("dark", next);
-    localStorage.setItem("sp-theme", next ? "dark" : "light");
+    localStorage.setItem("sp-theme-v2", next ? "dark" : "light");
     setDark(next);
   }
 

@@ -7,7 +7,7 @@
 ---
 
 **Project:** SocialPost
-**Generated:** 2026-07-17 12:36:45
+**Generated:** 2026-07-17 12:36:45 (the v3 section at the end is current)
 **Category:** API Developer Portal
 **Design Dials:** Variance 7/10 (Balanced / Modern) | Density 5/10 (Standard)
 
@@ -212,14 +212,21 @@ Before delivering any UI code, verify:
 
 ---
 
-## SocialPost Redesign Customization (v2 — differentiation pass)
+## SocialPost v3: light-first (current, overrides everything above)
 
-Deliberately distinct from upload-post.com (which is indigo-on-white, top navbar, rounded cards):
-
-- **Dark-first** "code dark" theme: page `#050A14`/slate-950, glass cards (`bg-white/5`, `backdrop-blur`, `border-white/10`), light mode secondary but fully supported.
-- **Accent**: emerald `#22C55E` (endpoint green) primary actions + cyan gradient highlights. NO indigo.
-- **Typography**: Space Grotesk (display/headings + UI), JetBrains Mono (code, badges, stats).
-- **Navigation**: fixed LEFT SIDEBAR on desktop (icon + label, active = emerald left-rail), mobile top bar + drawer. Not a top navbar.
-- **Landing**: terminal-window lead magnet hero on dark gradient mesh; bento feature grid; stats strip; NOT app-store screenshots.
-- Buttons: emerald-500, hover emerald-400, text slate-950 (high contrast on dark); secondary = white/10 glass.
-- Status pills unchanged semantics (green/red/amber) but on glass backgrounds.
+- **Theme**: light is the default on the landing page and the dashboard. Dark is a choice in the
+  theme toggle and must stay fully supported.
+- **Colour**: white and slate-50 surfaces, mint `#e4f5ec` hero, emerald-500 primary actions with
+  slate-950 text, emerald-700 for links on white. Network colours appear only in their own icons.
+  No indigo.
+- **Typography**: Space Grotesk for everything, JetBrains Mono for code only.
+- **Signature**: the clip stage (`src/app/clip-stage.tsx`): one clip dealt into YouTube, Instagram and
+  TikTok frames. It is the one bold element, so keep everything around it quiet.
+- **Motion**: one orchestrated sequence on load, then only motion that answers an action (publish,
+  upload progress, a posted channel). Respect `prefers-reduced-motion`. No fade-up on every section.
+- **Navigation**: fixed left sidebar on desktop, top bar and drawer on mobile. "Post video" comes first
+  and is where sign-in lands.
+- **Components**: `.card`, `.btn-primary`, `.btn-secondary` and `.input` live in `@layer components` in
+  `globals.css`, so utilities can resize them.
+- **Dates**: anything in the visitor's time zone renders after hydration (`useHydrated`, `LocalDate`).
+- **Copy**: sentence case, no all-caps labels, and only list networks that can really connect.

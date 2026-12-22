@@ -47,7 +47,7 @@ export async function GET(req: NextRequest) {
       });
     }
     await createSession(account.id);
-    return NextResponse.redirect(new URL("/users", base));
+    return NextResponse.redirect(new URL("/video", base));
   } catch {
     return NextResponse.redirect(new URL("/login?error=google-failed", base));
   }

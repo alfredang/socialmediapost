@@ -8,6 +8,7 @@ import { Logo, LogoMark } from "./Logo";
 import { ThemeToggle } from "./ThemeToggle";
 
 const NAV = [
+  { href: "/video", label: "Post video", icon: "M15 10l4.55-2.28A1 1 0 0 1 21 8.62v6.76a1 1 0 0 1-1.45.9L15 14M5 6h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2Z" },
   { href: "/users", label: "Users", icon: "M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" },
   { href: "/upload", label: "Upload", icon: "M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8M16 6l-4-4-4 4M12 2v13" },
   { href: "/pipelines", label: "Pipelines", icon: "M22 12h-4l-3 9L9 3l-3 9H2" },
@@ -166,7 +167,7 @@ export function Navbar({ email, plan, isAdmin = false }: { email: string; plan: 
           </span>
           <span className="min-w-0 flex-1 text-left">
             <span className="block truncate text-xs font-semibold text-slate-800 dark:text-slate-100">{email}</span>
-            <span className="block font-mono text-[10px] uppercase tracking-wider text-emerald-600 dark:text-emerald-400">{plan}</span>
+            <span className="block text-[11px] capitalize text-emerald-600 dark:text-emerald-400">{plan}</span>
           </span>
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" className="text-slate-400">
             <path d="m18 15-6-6-6 6" />
@@ -201,7 +202,7 @@ export function Navbar({ email, plan, isAdmin = false }: { email: string; plan: 
       {/* Desktop sidebar */}
       <aside className="fixed inset-y-0 left-0 z-40 hidden w-60 flex-col border-r border-slate-200 dark:border-white/10 bg-white dark:bg-slate-950/70 dark:backdrop-blur lg:flex">
         <div className="px-5 py-5">
-          <Logo href="/users" />
+          <Logo href="/video" />
         </div>
         <NavLinks pathname={pathname} />
         {bottomControls}
@@ -209,7 +210,7 @@ export function Navbar({ email, plan, isAdmin = false }: { email: string; plan: 
 
       {/* Mobile top bar */}
       <header className="sticky top-0 z-40 flex h-14 items-center justify-between border-b border-slate-200 dark:border-white/10 bg-white/90 dark:bg-slate-950/90 backdrop-blur px-4 lg:hidden">
-        <Logo href="/users" />
+        <Logo href="/video" />
         <button
           className="inline-flex h-9 w-9 items-center justify-center rounded-xl text-slate-500 hover:bg-slate-100 dark:hover:bg-white/10 cursor-pointer"
           aria-label="Toggle menu"

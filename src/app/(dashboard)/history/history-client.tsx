@@ -46,6 +46,7 @@ export function HistoryClient({ rows }: { rows: Row[] }) {
   const [status, setStatus] = useState("all");
   const [showFilters, setShowFilters] = useState(false);
   const [analyticsRow, setAnalyticsRow] = useState<Row | null>(null);
+  const [publishing, setPublishing] = useState<string | null>(null);
 
   const platforms = useMemo(() => [...new Set(rows.map((r) => r.platform))], [rows]);
   const filtered = rows.filter(
@@ -58,6 +59,25 @@ export function HistoryClient({ rows }: { rows: Row[] }) {
       headers: { "content-type": "application/json" },
       body: JSON.stringify({ postId, action: "retry" }),
     });
+    router.refresh();
+  }
+
+  // A draft has one row per network but publishes as a whole.
+  async function publishDraft(postId: string) {
+    const names = rows
+      .filter((r) => r.postId === postId)
+      .map((r) => PLATFORM_MAP[r.platform]?.name ?? r.platform)
+      .join(", ");
+    if (!window.confirm(`Publish this draft to ${names} now?`)) return;
+    setPublishing(postId);
+    const res = await fetch("/api/internal/posts", {
+      method: "PATCH",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ postId, action: "publish-now" }),
+    }).catch(() => null);
+    const json = await res?.json().catch(() => null);
+    setPublishing(null);
+    if (!json?.success) window.alert(json?.error ?? "Couldn't publish the draft. Check your connection and try again.");
     router.refresh();
   }
 
@@ -152,6 +172,11 @@ export function HistoryClient({ rows }: { rows: Row[] }) {
                       <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M3 3v18h18M18 17V9M13 17V5M8 17v-3" /></svg>
                       Analytics
                     </button>
+                    {r.status === "draft" && (
+                      <button onClick={() => publishDraft(r.postId)} disabled={publishing === r.postId} className="btn-primary px-3 py-1 text-xs">
+                        {publishing === r.postId ? "Publishing…" : "Publish"}
+                      </button>
+                    )}
                     {r.status === "failed" && (
                       <button onClick={() => retry(r.postId)} className="rounded-lg border border-amber-300 dark:border-amber-700 px-3 py-1 text-xs font-semibold text-amber-700 dark:text-amber-400 hover:bg-amber-50 dark:hover:bg-amber-950 cursor-pointer">
                         Retry

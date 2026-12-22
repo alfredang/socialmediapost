@@ -10,6 +10,7 @@ import { StoredFile } from "./upload";
 import { REAL_PUBLISHERS, publicMediaUrl } from "./publishers";
 import { ensureFreshToken } from "./token-refresh";
 import { TokenExpiredError } from "./oauth-errors";
+import { parseOptions, PublishOptions } from "./publish-options";
 
 // A platform-specific content override: its own type + media, replacing the
 // post's base type/media for that one platform.
@@ -30,6 +31,8 @@ export interface CreatePostInput {
   // Per-platform content. A platform present here publishes its own type+media
   // instead of the base type/media above.
   perPlatform?: Record<string, PlatformContent>;
+  // Per-platform visibility / interaction settings (already sanitized).
+  options?: Record<string, PublishOptions>;
   scheduledAt?: Date | null;
   source?: string;
   draft?: boolean;
@@ -95,6 +98,7 @@ export async function createPost(input: CreatePostInput) {
             // Store the override only when this platform differs from the base.
             type: pp ? pp.type : null,
             mediaFiles: pp ? JSON.stringify(pp.media) : null,
+            options: input.options?.[platform] ? JSON.stringify(input.options[platform]) : null,
             status: "pending",
           };
         }),
@@ -155,6 +159,7 @@ export async function publishPost(postId: string) {
         title: target.adaptedTitle,
         body: target.adaptedBody,
         firstComment: target.firstComment,
+        options: parseOptions(target.platform, target.options),
       });
       await db.postTarget.update({
         where: { id: target.id },

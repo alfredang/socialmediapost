@@ -56,8 +56,11 @@ export function SettingsClient({
   const groups = useMemo(
     () => ({
       google: rows.filter((r) => r.group === "google"),
+      gmail: rows.filter((r) => r.group === "gmail"),
       smtp: rows.filter((r) => r.group === "smtp"),
       linkedin: rows.filter((r) => r.group === "linkedin"),
+      tiktok: rows.filter((r) => r.group === "tiktok"),
+      instagram: rows.filter((r) => r.group === "instagram"),
     }),
     [rows]
   );
@@ -79,7 +82,7 @@ export function SettingsClient({
       } else {
         setRows(data.settings);
         setEdits({});
-        setNotice({ kind: "ok", text: "Settings saved. Sign-in uses them immediately." });
+        setNotice({ kind: "ok", text: "Settings saved. They apply immediately." });
       }
     } catch {
       setNotice({ kind: "error", text: "Network error while saving." });
@@ -132,21 +135,42 @@ export function SettingsClient({
             </span>
           ) : null}
         </label>
-        <input
-          className="input mt-1 w-full"
-          type={row.secret ? "password" : "text"}
-          value={row.fromEnv ? "" : shown}
-          disabled={row.fromEnv}
-          autoComplete="off"
-          placeholder={
-            row.fromEnv
-              ? "Managed in your deployment environment"
-              : row.secret && row.configured
-                ? "•••••••• saved — type to replace"
-                : row.placeholder
-          }
-          onChange={(e) => setEdits({ ...edits, [row.key]: e.target.value })}
-        />
+        {row.multiline ? (
+          // Secrets are write-only either way, so a textarea (which cannot mask
+          // its content) is fine here — nothing saved is ever echoed back.
+          <textarea
+            className="input mt-1 w-full font-mono text-xs"
+            rows={5}
+            value={row.fromEnv ? "" : shown}
+            disabled={row.fromEnv}
+            autoComplete="off"
+            spellCheck={false}
+            placeholder={
+              row.fromEnv
+                ? "Managed in your deployment environment"
+                : row.secret && row.configured
+                  ? "•••••••• saved — paste to replace"
+                  : row.placeholder
+            }
+            onChange={(e) => setEdits({ ...edits, [row.key]: e.target.value })}
+          />
+        ) : (
+          <input
+            className="input mt-1 w-full"
+            type={row.secret ? "password" : "text"}
+            value={row.fromEnv ? "" : shown}
+            disabled={row.fromEnv}
+            autoComplete="off"
+            placeholder={
+              row.fromEnv
+                ? "Managed in your deployment environment"
+                : row.secret && row.configured
+                  ? "•••••••• saved — type to replace"
+                  : row.placeholder
+            }
+            onChange={(e) => setEdits({ ...edits, [row.key]: e.target.value })}
+          />
+        )}
         {row.hint ? (
           <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">{row.hint}</p>
         ) : null}
@@ -202,6 +226,51 @@ export function SettingsClient({
         <div className="grid gap-4 sm:grid-cols-2">{groups.google.map(field)}</div>
       </section>
 
+      <section id="tiktok" className="card space-y-4 p-6">
+        <div>
+          <h2 className="font-bold text-slate-900 dark:text-white">TikTok publishing</h2>
+          <p className="text-sm text-slate-500 dark:text-slate-400">
+            Needed before a TikTok account can be connected. While the app is in sandbox or
+            unaudited, only its target users can connect and every post is visible to
+            &ldquo;Only me&rdquo;.
+          </p>
+        </div>
+        <div className="space-y-3 rounded-xl bg-slate-50 dark:bg-slate-900/50 p-4">
+          <p className="text-xs text-slate-500 dark:text-slate-400">
+            In your app at{" "}
+            <a
+              href="https://developers.tiktok.com/apps"
+              target="_blank"
+              rel="noopener"
+              className="underline hover:text-emerald-600 dark:hover:text-emerald-400"
+            >
+              developers.tiktok.com/apps
+            </a>
+            , add <strong>Login Kit</strong> and <strong>Content Posting API</strong> (with Direct Post on), the
+            scopes user.info.basic, user.info.stats, video.publish and video.list, and this redirect URI:
+          </p>
+          <CopyField label="Redirect URI" value={`${jsOrigin}/api/auth/tiktok/callback`} />
+        </div>
+        <div className="grid gap-4 sm:grid-cols-2">{groups.tiktok.map(field)}</div>
+      </section>
+
+      <section id="instagram" className="card space-y-4 p-6">
+        <div>
+          <h2 className="font-bold text-slate-900 dark:text-white">Instagram publishing</h2>
+          <p className="text-sm text-slate-500 dark:text-slate-400">
+            Needed before an Instagram business or creator account can be connected.
+          </p>
+        </div>
+        <div className="space-y-3 rounded-xl bg-slate-50 dark:bg-slate-900/50 p-4">
+          <p className="text-xs text-slate-500 dark:text-slate-400">
+            In your Meta app, open <strong>Instagram &gt; API setup with Instagram login</strong>, copy the
+            Instagram app ID and secret, and register this redirect URL:
+          </p>
+          <CopyField label="Redirect URL" value={`${jsOrigin}/api/auth/instagram/callback`} />
+        </div>
+        <div className="grid gap-4 sm:grid-cols-2">{groups.instagram.map(field)}</div>
+      </section>
+
       <section className="card space-y-4 p-6">
         <div>
           <h2 className="font-bold text-slate-900 dark:text-white">LinkedIn publishing</h2>
@@ -231,10 +300,39 @@ export function SettingsClient({
 
       <section className="card space-y-4 p-6">
         <div>
-          <h2 className="font-bold text-slate-900 dark:text-white">Email (SMTP)</h2>
+          <h2 className="font-bold text-slate-900 dark:text-white">
+            Email — Gmail service account
+          </h2>
           <p className="text-sm text-slate-500 dark:text-slate-400">
-            Used for magic-link and one-time-code sign-in. Without it, email sign-in cannot
-            deliver codes.
+            Preferred transport for magic-link and one-time-code sign-in. Sends through the
+            Gmail API as a Workspace mailbox — and keeps working when that mailbox&rsquo;s
+            password changes, unlike an SMTP app password.
+          </p>
+        </div>
+        <div className="space-y-2 rounded-xl bg-slate-50 dark:bg-slate-900/50 p-4 text-xs text-slate-500 dark:text-slate-400">
+          <p className="font-semibold text-slate-600 dark:text-slate-300">One-time setup:</p>
+          <ol className="list-decimal space-y-1 pl-4">
+            <li>
+              In the Google Cloud console, create a <strong>service account</strong>, enable the{" "}
+              <strong>Gmail API</strong>, and download a JSON key for it.
+            </li>
+            <li>
+              In admin.google.com &rarr; Security &rarr; API controls &rarr;{" "}
+              <strong>Domain-wide delegation</strong>, authorize the service account&rsquo;s
+              client ID for the scope <code>https://www.googleapis.com/auth/gmail.send</code>.
+            </li>
+            <li>Enter the mailbox to send as and paste the JSON key below.</li>
+          </ol>
+        </div>
+        <div className="grid gap-4">{groups.gmail.map(field)}</div>
+      </section>
+
+      <section className="card space-y-4 p-6">
+        <div>
+          <h2 className="font-bold text-slate-900 dark:text-white">Email — SMTP (fallback)</h2>
+          <p className="text-sm text-slate-500 dark:text-slate-400">
+            Used when the Gmail service account is not configured or fails to send. Works with
+            any SMTP provider.
           </p>
         </div>
         <div className="grid gap-4 sm:grid-cols-2">{groups.smtp.map(field)}</div>
@@ -244,7 +342,9 @@ export function SettingsClient({
             Send a test email
           </label>
           <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
-            Save your changes first — the test uses the stored settings.
+            Save your changes first — the test uses the stored settings. It tries every
+            configured transport in order (Gmail service account, then Brevo, then SMTP) and
+            reports which one delivered.
           </p>
           <div className="mt-2 flex flex-wrap gap-2">
             <input

@@ -11,7 +11,7 @@
 // is Google's policy, not a bug here.
 
 import { appBaseUrl } from "./base-url";
-import { StoredFile, readStoredFile } from "./upload";
+import { StoredFile, openStoredFile } from "./upload";
 import { TokenExpiredError } from "./oauth-errors";
 
 const SCOPES = [
@@ -92,13 +92,14 @@ export interface YouTubePublishInput {
   video: StoredFile;
   title: string;
   description: string;
+  privacy?: string; // public|unlisted|private
 }
 
 // Uploads a video via the resumable protocol and returns the watch URL + id.
 export async function publishToYouTube(
   input: YouTubePublishInput
 ): Promise<{ url: string; externalId: string }> {
-  const bytes = await readStoredFile(input.video);
+  const video = await openStoredFile(input.video);
   const mime = input.video.mime && input.video.mime !== "url" ? input.video.mime : "video/*";
   const metadata = {
     snippet: {
@@ -106,7 +107,7 @@ export async function publishToYouTube(
       description: input.description.slice(0, 5000),
     },
     status: {
-      privacyStatus: process.env.YOUTUBE_PRIVACY ?? "public",
+      privacyStatus: input.privacy ?? process.env.YOUTUBE_PRIVACY ?? "public",
       selfDeclaredMadeForKids: false,
     },
   };
@@ -119,7 +120,7 @@ export async function publishToYouTube(
       headers: {
         authorization: `Bearer ${input.accessToken}`,
         "content-type": "application/json; charset=UTF-8",
-        "x-upload-content-length": String(bytes.length),
+        "x-upload-content-length": String(video.size),
         "x-upload-content-type": mime,
       },
       body: JSON.stringify(metadata),
@@ -137,7 +138,7 @@ export async function publishToYouTube(
   const uploadRes = await fetch(sessionUrl, {
     method: "PUT",
     headers: { "content-type": mime },
-    body: new Uint8Array(bytes),
+    body: video,
   });
   const data = await uploadRes.json().catch(() => ({}));
   if (!uploadRes.ok || !data.id) {

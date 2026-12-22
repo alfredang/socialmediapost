@@ -1,3 +1,4 @@
+import { openAsBlob } from "fs";
 import { mkdir, readFile, writeFile } from "fs/promises";
 import path from "path";
 import { randomBytes } from "crypto";
@@ -169,6 +170,17 @@ export async function readStoredFile(file: StoredFile): Promise<Buffer> {
   }
   try {
     return await readFile(path.join(UPLOAD_DIR, file.path));
+  } catch {
+    throw new Error(`Stored media file "${file.name}" is missing from the uploads directory`);
+  }
+}
+
+// Same bytes as readStoredFile, but a local file stays on disk: the Blob is read
+// as it is sent, so a 1 GB video never has to fit in memory.
+export async function openStoredFile(file: StoredFile): Promise<Blob> {
+  if (file.mime === "url") return new Blob([new Uint8Array(await readStoredFile(file))]);
+  try {
+    return await openAsBlob(path.join(UPLOAD_DIR, file.path));
   } catch {
     throw new Error(`Stored media file "${file.name}" is missing from the uploads directory`);
   }

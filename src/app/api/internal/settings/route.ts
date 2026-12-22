@@ -49,9 +49,9 @@ export async function PATCH(req: NextRequest) {
   return NextResponse.json({ success: true, settings: await settingsStatus() });
 }
 
-// POST — send a test email to the signed-in admin using the saved SMTP config,
-// so a wrong host or password surfaces here instead of silently breaking
-// sign-in for real users.
+// POST — send a test email using the saved email config (Gmail service
+// account / Brevo / SMTP, in that order), so a wrong key, host or password
+// surfaces here instead of silently breaking sign-in for real users.
 export async function POST(req: NextRequest) {
   const auth = await requireAdmin();
   if (auth instanceof NextResponse) return auth;
@@ -71,13 +71,13 @@ export async function POST(req: NextRequest) {
 
   const base = appBaseUrl(req.nextUrl.origin);
   try {
-    await sendMail(
+    const via = await sendMail(
       to,
       "SocialPost test email",
-      `Your SocialPost SMTP settings are working.\n\nSent from ${base}`,
-      `<p>Your SocialPost SMTP settings are working.</p><p>Sent from ${base}</p>`
+      `Your SocialPost email settings are working.\n\nSent from ${base}`,
+      `<p>Your SocialPost email settings are working.</p><p>Sent from ${base}</p>`
     );
-    return NextResponse.json({ success: true, message: `Test email sent to ${to}` });
+    return NextResponse.json({ success: true, message: `Test email sent to ${to} via ${via}` });
   } catch (err) {
     return NextResponse.json(
       { success: false, error: err instanceof Error ? err.message : "Send failed" },

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { PlatformIcon } from "@/components/PlatformIcon";
 import { Select } from "@/components/Select";
 import { PLATFORM_MAP } from "@/lib/platforms";
+import { useHydrated } from "@/lib/use-hydrated";
 
 interface CalEvent {
   id: string;
@@ -24,7 +25,16 @@ const STATUS_COLORS: Record<string, string> = {
   failed: "bg-red-100 dark:bg-red-950 text-red-700 dark:text-red-300 border-red-200 dark:border-red-800",
 };
 
-export function CalendarClient({
+// "Today" and every date here follow the visitor's clock, so the grid is drawn in
+// the browser only.
+export function CalendarClient(props: React.ComponentProps<typeof CalendarView>) {
+  if (!useHydrated()) {
+    return <h1 className="text-3xl font-extrabold text-slate-900 dark:text-white">Calendar</h1>;
+  }
+  return <CalendarView {...props} />;
+}
+
+function CalendarView({
   events,
   profiles,
   weekStart,

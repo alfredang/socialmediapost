@@ -15,8 +15,9 @@
 
 import { createHash, randomBytes } from "crypto";
 import { appBaseUrl } from "./base-url";
-import { StoredFile, readStoredFile } from "./upload";
+import { StoredFile, openStoredFile } from "./upload";
 import { TokenExpiredError } from "./oauth-errors";
+import type { PublishOptions } from "./publish-options";
 
 const API = "https://open.tiktokapis.com/v2";
 // Overridable for debugging scope grants (e.g. TIKTOK_SCOPES=user.info.basic
@@ -146,20 +147,46 @@ async function ttPost(accessToken: string, path: string, body: unknown) {
   return data.data;
 }
 
-// Pick the most public level the creator is allowed. Unaudited apps may only
-// post SELF_ONLY — never fall back to an intermediate level like
-// FOLLOWER_OF_CREATOR, which trips the "integration guidelines" rejection.
-async function pickPrivacyLevel(accessToken: string): Promise<string> {
-  const info = await ttPost(accessToken, "/post/publish/creator_info/query/", {});
-  const options: string[] = info?.privacy_level_options ?? [];
+export interface TikTokCreatorInfo {
+  creator_username?: string;
+  creator_nickname?: string;
+  creator_avatar_url?: string;
+  privacy_level_options?: string[];
+  comment_disabled?: boolean;
+  duet_disabled?: boolean;
+  stitch_disabled?: boolean;
+  max_video_post_duration_sec?: number;
+}
+
+// What this creator may do right now. TikTok requires a posting UI to show the
+// account name and offer only these privacy levels.
+export async function fetchCreatorInfo(accessToken: string): Promise<TikTokCreatorInfo> {
+  return (await ttPost(accessToken, "/post/publish/creator_info/query/", {})) ?? {};
+}
+
+// The author's own choice when they made one. Otherwise the most public level
+// the creator is allowed. Unaudited apps may only post SELF_ONLY — never fall
+// back to an intermediate level like FOLLOWER_OF_CREATOR, which trips the
+// "integration guidelines" rejection.
+function pickPrivacyLevel(info: TikTokCreatorInfo, requested?: string): string {
+  const options = info.privacy_level_options ?? [];
+  if (requested) {
+    if (options.length && !options.includes(requested)) {
+      // Never widen or narrow the audience behind the author's back.
+      throw new Error(
+        `TikTok doesn't allow "${requested}" for this account right now. Allowed: ${options.join(", ")}`
+      );
+    }
+    return requested;
+  }
   return options.includes("PUBLIC_TO_EVERYONE") ? "PUBLIC_TO_EVERYONE" : "SELF_ONLY";
 }
 
 const SINGLE_CHUNK_MAX = 64 * 1024 * 1024; // files up to 64MB upload as one chunk
 const CHUNK_SIZE = 10 * 1024 * 1024;
 
-async function uploadVideoChunks(uploadUrl: string, bytes: Buffer, mime: string) {
-  const total = bytes.length;
+async function uploadVideoChunks(uploadUrl: string, video: Blob, mime: string) {
+  const total = video.size;
   // TikTok chunk math: total_chunk_count = floor(size/chunk_size) and the
   // remainder MERGES INTO THE FINAL CHUNK (never a short extra chunk).
   const chunkSize = total <= SINGLE_CHUNK_MAX ? total : CHUNK_SIZE;
@@ -174,7 +201,7 @@ async function uploadVideoChunks(uploadUrl: string, bytes: Buffer, mime: string)
         "content-length": String(end - start + 1),
         "content-range": `bytes ${start}-${end}/${total}`,
       },
-      body: new Uint8Array(bytes.subarray(start, end + 1)),
+      body: video.slice(start, end + 1),
     });
     if (!res.ok) throw new Error(`TikTok video upload failed (chunk ${i + 1}, ${res.status})`);
   }
@@ -182,7 +209,8 @@ async function uploadVideoChunks(uploadUrl: string, bytes: Buffer, mime: string)
 
 // Poll until TikTok finishes processing the upload (mirrors IG's container poll).
 async function waitForPublish(accessToken: string, publishId: string): Promise<string | null> {
-  const deadline = Date.now() + 90_000;
+  // Long videos take minutes; giving up early reports a live post as failed.
+  const deadline = Date.now() + 5 * 60_000;
   for (;;) {
     const status = await ttPost(accessToken, "/post/publish/status/fetch/", {
       publish_id: publishId,
@@ -268,6 +296,7 @@ export interface TtPublishInput {
   media: StoredFile[];
   mediaUrls: string[]; // public https URLs, photos only (PULL_FROM_URL)
   caption: string;
+  options?: PublishOptions;
 }
 
 // Publishes a video (chunked direct upload) or photo post (pulled from
@@ -275,16 +304,30 @@ export interface TtPublishInput {
 export async function publishToTikTok(
   input: TtPublishInput
 ): Promise<{ url: string; externalId: string }> {
-  const { accessToken, handle, type, media, mediaUrls, caption } = input;
-  const privacy = await pickPrivacyLevel(accessToken);
+  const { accessToken, type, media, mediaUrls, caption, options = {} } = input;
+  const creator = await fetchCreatorInfo(accessToken);
+  // The stored handle is a display name; links need the @username.
+  const handle = creator.creator_username || input.handle;
+  const postInfo: Record<string, unknown> = {
+    title: caption,
+    privacy_level: pickPrivacyLevel(creator, options.privacy),
+  };
+  // Only sent when the author was asked, so older callers keep TikTok defaults.
+  if (options.allowComment !== undefined) postInfo.disable_comment = !options.allowComment;
+  if (type === "video") {
+    if (options.allowDuet !== undefined) postInfo.disable_duet = !options.allowDuet;
+    if (options.allowStitch !== undefined) postInfo.disable_stitch = !options.allowStitch;
+  }
+  if (options.brandOrganic !== undefined) postInfo.brand_organic_toggle = options.brandOrganic;
+  if (options.brandContent !== undefined) postInfo.brand_content_toggle = options.brandContent;
 
   let publishId: string;
   if (type === "video") {
-    const bytes = await readStoredFile(media[0]);
-    const total = bytes.length;
+    const video = await openStoredFile(media[0]);
+    const total = video.size;
     const single = total <= SINGLE_CHUNK_MAX;
     const init = await ttPost(accessToken, "/post/publish/video/init/", {
-      post_info: { title: caption, privacy_level: privacy },
+      post_info: postInfo,
       source_info: {
         source: "FILE_UPLOAD",
         video_size: total,
@@ -292,13 +335,15 @@ export async function publishToTikTok(
         total_chunk_count: single ? 1 : Math.floor(total / CHUNK_SIZE),
       },
     });
-    await uploadVideoChunks(init.upload_url, bytes, media[0].mime);
+    // URL-mode media carries the marker mime "url", which isn't a content type.
+    const mime = media[0].mime.startsWith("video/") ? media[0].mime : "video/mp4";
+    await uploadVideoChunks(init.upload_url, video, mime);
     publishId = init.publish_id;
   } else {
     // Photo posts can only PULL_FROM_URL — requires the media domain
     // (PUBLIC_BASE_URL) to be URL-verified in the TikTok developer app.
     const init = await ttPost(accessToken, "/post/publish/content/init/", {
-      post_info: { title: caption, privacy_level: privacy },
+      post_info: postInfo,
       source_info: {
         source: "PULL_FROM_URL",
         photo_cover_index: 0,

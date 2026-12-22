@@ -21,6 +21,7 @@ import {
   verifyProfileJwt,
 } from "./session";
 import { appBaseUrl } from "./base-url";
+import { applySettingsToEnv } from "./settings";
 
 // Carries the whitelabel connect token across the provider round-trip so the
 // callback can send the user back to their /connect link. Short-lived and
@@ -97,6 +98,8 @@ export async function startConnect(
   // Browser-facing redirects must use the public base URL — behind a tunnel or
   // proxy, req.url resolves to the internal address (localhost:3000).
   const base = appBaseUrl(req.nextUrl.origin);
+  // Client credentials may live in the database (/settings) rather than env.
+  await applySettingsToEnv();
 
   const initiator = await resolveInitiator(req);
   if (initiator.kind === "unauthorized") {
@@ -147,6 +150,7 @@ export async function resolveCallback(
   platform: string
 ): Promise<{ ok: false; res: NextResponse } | CallbackContext> {
   const base = appBaseUrl(req.nextUrl.origin);
+  await applySettingsToEnv(); // the token exchange needs the client secret
   const returnTo = req.cookies.get(RETURN_COOKIE)?.value ?? null;
   const fail = (status: string) => ({
     ok: false as const,

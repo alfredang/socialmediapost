@@ -1,0 +1,181 @@
+{
+  "name": "SocialPost — Topic → AI LinkedIn Post",
+  "meta": {
+    "instanceId": "socialpost-linkedin-demo"
+  },
+  "nodes": [
+    {
+      "parameters": {
+        "public": true,
+        "options": {
+          "responseMode": "lastNode"
+        }
+      },
+      "id": "b1f2c3d4-0001-4a00-8000-000000000001",
+      "name": "Chat: enter a topic",
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.1,
+      "position": [-220, 300],
+      "webhookId": "socialpost-topic-chat"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Write a LinkedIn post about this topic:\n\n{{ $json.chatInput }}",
+        "options": {
+          "systemMessage": "You write LinkedIn posts for a technology training company.\n\nRules:\n- Open with a hook in the first line — it is the only line shown before \"see more\".\n- 120-220 words. Short paragraphs, one idea each, blank line between them.\n- Concrete and specific. No hype, no \"game-changer\", no emoji spam (2 max).\n- End with one question inviting replies.\n- Add 3-5 relevant hashtags on the LAST line only.\n- Hard limit 3000 characters (LinkedIn rejects longer posts).\n\nReturn ONLY the post text. No preamble, no quotes, no markdown headings, no \"Here's your post:\"."
+        }
+      },
+      "id": "b1f2c3d4-0002-4a00-8000-000000000002",
+      "name": "AI Agent: write the post",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 1.7,
+      "position": [40, 300]
+    },
+    {
+      "parameters": {
+        "model": "MiniMax-Text-01",
+        "options": {
+          "temperature": 0.7,
+          "maxTokens": 900
+        }
+      },
+      "id": "b1f2c3d4-0003-4a00-8000-000000000003",
+      "name": "MiniMax",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [40, 520],
+      "credentials": {
+        "openAiApi": {
+          "id": "MINIMAX_CRED_ID",
+          "name": "MiniMax (OpenAI-compatible)"
+        }
+      },
+      "notes": "MiniMax has no dedicated n8n node. It exposes an OpenAI-compatible API, so this uses the OpenAI Chat Model node with the Base URL overridden in the credential:\n\n  API Key   = your MiniMax API key\n  Base URL  = https://api.minimax.io/v1\n\n(Use https://api.minimaxi.com/v1 for the mainland-China endpoint.)"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a1",
+              "name": "postText",
+              "value": "={{ $json.output.trim().slice(0, 3000) }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "b1f2c3d4-0004-4a00-8000-000000000004",
+      "name": "Trim to LinkedIn limit",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [300, 300],
+      "notes": "LinkedIn hard-rejects posts over 3000 characters, so clamp before sending."
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://socialmediapost.tertiaryinfotech.com/api/upload_text",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Apikey {{ $env.SOCIALPOST_API_KEY }}"
+            }
+          ]
+        },
+        "contentType": "multipart-form-data",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "user",
+              "value": "default"
+            },
+            {
+              "name": "platform[]",
+              "value": "linkedin"
+            },
+            {
+              "name": "title",
+              "value": "={{ $json.postText }}"
+            }
+          ]
+        },
+        "options": {
+          "response": {
+            "response": {
+              "neverError": true,
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "id": "b1f2c3d4-0005-4a00-8000-000000000005",
+      "name": "SocialPost → LinkedIn",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [560, 300],
+      "notes": "POST /api/upload_text (multipart/form-data).\n\nRequired: user, platform[], title.\n`user` is the PROFILE name from User Management — \"default\" unless you renamed it.\n`title` carries the body for LinkedIn (titleRole: caption).\n\nneverError:true so a 4xx/5xx reaches the summary node instead of\nkilling the run with an unhelpful message."
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "r1",
+              "name": "ok",
+              "value": "={{ $json.success === true }}",
+              "type": "boolean"
+            },
+            {
+              "id": "r2",
+              "name": "result",
+              "value": "={{ $json.success ? ('✅ Posted to LinkedIn: ' + ($json.results?.[0]?.url || $json.request_id || 'queued')) : ('❌ ' + ($json.error || 'Post failed')) }}",
+              "type": "string"
+            },
+            {
+              "id": "r3",
+              "name": "post",
+              "value": "={{ $('Trim to LinkedIn limit').item.json.postText }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "b1f2c3d4-0006-4a00-8000-000000000006",
+      "name": "Reply in chat",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [820, 300]
+    }
+  ],
+  "connections": {
+    "Chat: enter a topic": {
+      "main": [[{ "node": "AI Agent: write the post", "type": "main", "index": 0 }]]
+    },
+    "MiniMax": {
+      "ai_languageModel": [[{ "node": "AI Agent: write the post", "type": "ai_languageModel", "index": 0 }]]
+    },
+    "AI Agent: write the post": {
+      "main": [[{ "node": "Trim to LinkedIn limit", "type": "main", "index": 0 }]]
+    },
+    "Trim to LinkedIn limit": {
+      "main": [[{ "node": "SocialPost → LinkedIn", "type": "main", "index": 0 }]]
+    },
+    "SocialPost → LinkedIn": {
+      "main": [[{ "node": "Reply in chat", "type": "main", "index": 0 }]]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "active": false,
+  "versionId": "1",
+  "tags": []
+}

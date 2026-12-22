@@ -1,4 +1,6 @@
 import { CodeBlock } from "@/components/CodeBlock";
+import { McpConnect } from "@/components/McpConnect";
+import { listTools } from "@/lib/mcp-tools";
 import { PLATFORMS } from "@/lib/platforms";
 import { PlatformIcon } from "@/components/PlatformIcon";
 
@@ -17,7 +19,8 @@ const NAV = [
   ["#ffmpeg", "FFmpeg Processing"],
   ["#platforms", "Platform Matrix"],
   ["#sdks", "SDKs"],
-  ["#integrations", "Integrations (n8n · Copilot · Claude)"],
+  ["#integrations", "n8n"],
+  ["#mcp", "Claude and Codex (MCP)"],
 ];
 
 function Param({ name, required, children }: { name: string; required?: boolean; children: React.ReactNode }) {
@@ -279,30 +282,26 @@ await client.uploadText({ user: "test", platforms: ["x"], title: "Hello from Nod
             <strong>n8n</strong> — community node in <code className="font-mono text-xs">sdks/n8n</code>: add the
             SocialPost node, paste your API key, and drop &quot;Upload Video/Photos/Text&quot; steps into any workflow.
           </p>
+        </Section>
+
+        <Section id="mcp" title="MCP server for Claude and Codex">
           <p className="text-sm text-slate-500 dark:text-slate-400">
-            <strong>GitHub Copilot, Claude &amp; AI agents (MCP)</strong> — run the SocialPost MCP server and your
-            AI agent can post to every platform for you:
+            The endpoint is <code className="font-mono text-xs">{baseUrl}/api/mcp</code> (Streamable HTTP). Authenticate
+            with an API key from the <a href="/api-keys#mcp" className="text-emerald-600 dark:text-emerald-400 underline">API Keys</a> page
+            as <code className="font-mono text-xs">Authorization: Bearer</code>.
           </p>
-          <CodeBlock title="MCP server (works with Copilot, Claude Desktop, Cursor…)" code={`{
-  "mcpServers": {
-    "socialpost": {
-      "command": "node",
-      "args": ["sdks/mcp/server.mjs"],
-      "env": {
-        "SOCIALPOST_API_KEY": "your-api-key-here",
-        "SOCIALPOST_BASE_URL": "${baseUrl}"
-      }
-    }
-  }
-}`} />
+          <McpConnect baseUrl={baseUrl} />
+          <ul className="space-y-1.5 text-sm text-slate-600 dark:text-slate-300">
+            {listTools().map((t) => (
+              <li key={t.name}>
+                <code className="font-mono text-xs text-slate-900 dark:text-white">{t.name}</code>: {t.title}
+              </li>
+            ))}
+          </ul>
           <p className="text-sm text-slate-500 dark:text-slate-400">
-            Tools exposed: <code className="font-mono text-xs">upload_video</code>,{" "}
-            <code className="font-mono text-xs">upload_photos</code>,{" "}
-            <code className="font-mono text-xs">upload_text</code>,{" "}
-            <code className="font-mono text-xs">get_analytics</code>,{" "}
-            <code className="font-mono text-xs">list_history</code>,{" "}
-            <code className="font-mono text-xs">schedule_post</code>. Authorized agents appear on the{" "}
-            <a href="/connected-apps" className="text-emerald-600 dark:text-emerald-400 underline">Connected Apps</a> page.
+            For a file on your computer the agent calls <code className="font-mono text-xs">create_upload</code>, sends the
+            file with curl (up to 1 GB), then calls <code className="font-mono text-xs">upload_video</code>. Posting runs in
+            the background, and <code className="font-mono text-xs">get_post_status</code> returns the live links.
           </p>
         </Section>
       </div>

@@ -16,9 +16,8 @@ export default async function ConnectedAppsPage() {
         <Link href="/api-keys" className="text-sm text-slate-500 dark:text-slate-400 hover:text-emerald-600">← Back to API Keys</Link>
       </div>
       <p className="mt-3 text-sm text-slate-500 dark:text-slate-400">
-        External apps connected to your SocialPost account via OAuth (claude.ai Custom Connectors,
-        ChatGPT, GitHub Copilot, etc.). Revoke any to immediately cut off access — they&apos;ll need
-        re-authorization to come back.
+        Apps that signed in to your account through OAuth. Claude Code, Codex and other MCP clients
+        use an API key instead, so they are managed on the API Keys page.
       </p>
 
       <div className="card mt-6 p-10">
@@ -29,9 +28,8 @@ export default async function ConnectedAppsPage() {
             </svg>
             <h2 className="mt-4 text-lg font-bold text-slate-900 dark:text-white">No connected apps yet</h2>
             <p className="mx-auto mt-2 max-w-sm text-sm text-slate-500 dark:text-slate-400">
-              Add SocialPost as a Custom Connector inside claude.ai, GitHub Copilot or another
-              MCP-compatible AI agent — you&apos;ll see it listed here once authorized. See the{" "}
-              <Link href="/docs#integrations" className="text-emerald-600 dark:text-emerald-400 underline">integrations guide</Link>.
+              Want Claude or Codex to post for you?{" "}
+              <Link href="/api-keys#mcp" className="text-emerald-600 dark:text-emerald-400 underline">Connect them with an API key</Link>.
             </p>
           </div>
         ) : (

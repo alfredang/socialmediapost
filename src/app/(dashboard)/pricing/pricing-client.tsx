@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { LocalDate } from "@/components/LocalDate";
 import { PLANS, PLAN_PRICING, PlanId } from "@/lib/plans";
 import { redirectToStripe } from "@/lib/stripe-redirect";
 
@@ -173,7 +174,7 @@ export function PricingClient({
             </h2>
             {subscription.cancelAtPeriodEnd && subscription.currentPeriodEnd && (
               <p className="mt-1 text-xs text-amber-600 dark:text-amber-400">
-                Cancels on {new Date(subscription.currentPeriodEnd).toLocaleDateString()} — you keep this plan until then.
+                Cancels on <LocalDate value={subscription.currentPeriodEnd} /> — you keep this plan until then.
               </p>
             )}
             {!subscription.cancelAtPeriodEnd && subscription.status === "past_due" && (

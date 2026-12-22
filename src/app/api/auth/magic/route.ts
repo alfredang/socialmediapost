@@ -28,5 +28,5 @@ export async function GET(req: NextRequest) {
     });
   }
   await createSession(account.id);
-  return NextResponse.redirect(new URL("/users", base));
+  return NextResponse.redirect(new URL("/video", base));
 }

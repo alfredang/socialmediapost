@@ -67,7 +67,7 @@ function LoginForm() {
     const data = await res.json();
     setBusy(false);
     if (!data.success) return setError(data.error);
-    window.location.href = "/users";
+    window.location.href = "/video";
   }
 
   async function passwordAuth() {
@@ -82,7 +82,7 @@ function LoginForm() {
     const data = await res.json().catch(() => ({ success: false, error: "Something went wrong. Please try again." }));
     setBusy(false);
     if (!data.success) return setError(data.error);
-    window.location.href = "/users";
+    window.location.href = "/video";
   }
 
   return (
