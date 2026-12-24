@@ -7,7 +7,7 @@ function CopyField({ label, value }: { label: string; value: string }) {
   const [copied, setCopied] = useState(false);
   return (
     <div>
-      <label className="block text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
+      <label className="block text-xs font-semibold text-slate-600 dark:text-slate-400">
         {label}
       </label>
       <div className="mt-1 flex gap-2">
@@ -126,11 +126,11 @@ export function SettingsClient({
         <label className="flex items-center justify-between text-sm font-semibold text-slate-700 dark:text-slate-300">
           <span>{row.label}</span>
           {row.fromEnv ? (
-            <span className="rounded-full bg-amber-100 dark:bg-amber-950 px-2 py-0.5 text-[11px] font-medium text-amber-700 dark:text-amber-400">
+            <span className="text-xs font-medium text-amber-700 dark:text-amber-400">
               set by environment
             </span>
           ) : row.configured ? (
-            <span className="rounded-full bg-emerald-100 dark:bg-emerald-950 px-2 py-0.5 text-[11px] font-medium text-emerald-700 dark:text-emerald-400">
+            <span className="text-xs font-medium text-brand-700 dark:text-brand-400">
               configured
             </span>
           ) : null}
@@ -172,17 +172,17 @@ export function SettingsClient({
           />
         )}
         {row.hint ? (
-          <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">{row.hint}</p>
+          <p className="mt-1 text-xs text-slate-600 dark:text-slate-400">{row.hint}</p>
         ) : null}
       </div>
     );
   }
 
   return (
-    <div className="mx-auto w-full max-w-3xl space-y-6">
+    <div className="space-y-4">
       <header>
         <h1 className="text-2xl font-bold text-slate-900 dark:text-white">Instance settings</h1>
-        <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
+        <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
           Configure sign-in and email without redeploying. Values set in your deployment
           environment take precedence and are shown read-only here.
         </p>
@@ -192,7 +192,7 @@ export function SettingsClient({
         <div
           className={
             notice.kind === "ok"
-              ? "rounded-xl border border-emerald-200 dark:border-emerald-900 bg-emerald-50 dark:bg-emerald-950 px-4 py-3 text-sm text-emerald-800 dark:text-emerald-300"
+              ? "rounded-xl border border-brand-200 dark:border-brand-900 bg-brand-50 dark:bg-brand-950 px-4 py-3 text-sm text-brand-800 dark:text-brand-300"
               : "rounded-xl border border-red-200 dark:border-red-900 bg-red-50 dark:bg-red-950 px-4 py-3 text-sm text-red-800 dark:text-red-300"
           }
         >
@@ -208,16 +208,17 @@ export function SettingsClient({
         </div>
       ) : null}
 
-      <section className="card space-y-4 p-6">
+      <div className="gap-4 lg:columns-2 [&>section]:mb-4 [&>section]:break-inside-avoid">
+      <section className="card space-y-4 p-5">
         <div>
           <h2 className="font-bold text-slate-900 dark:text-white">Google sign-in</h2>
-          <p className="text-sm text-slate-500 dark:text-slate-400">
+          <p className="text-sm text-slate-600 dark:text-slate-400">
             Create a Web application client in the Google Cloud console, then paste its
             credentials here.
           </p>
         </div>
         <div className="space-y-3 rounded-xl bg-slate-50 dark:bg-slate-900/50 p-4">
-          <p className="text-xs text-slate-500 dark:text-slate-400">
+          <p className="text-xs text-slate-600 dark:text-slate-400">
             Register these two values in Google exactly as shown:
           </p>
           <CopyField label="Authorized JavaScript origin" value={jsOrigin} />
@@ -226,23 +227,23 @@ export function SettingsClient({
         <div className="grid gap-4 sm:grid-cols-2">{groups.google.map(field)}</div>
       </section>
 
-      <section id="tiktok" className="card space-y-4 p-6">
+      <section id="tiktok" className="card space-y-4 p-5">
         <div>
           <h2 className="font-bold text-slate-900 dark:text-white">TikTok publishing</h2>
-          <p className="text-sm text-slate-500 dark:text-slate-400">
+          <p className="text-sm text-slate-600 dark:text-slate-400">
             Needed before a TikTok account can be connected. While the app is in sandbox or
             unaudited, only its target users can connect and every post is visible to
             &ldquo;Only me&rdquo;.
           </p>
         </div>
         <div className="space-y-3 rounded-xl bg-slate-50 dark:bg-slate-900/50 p-4">
-          <p className="text-xs text-slate-500 dark:text-slate-400">
+          <p className="text-xs text-slate-600 dark:text-slate-400">
             In your app at{" "}
             <a
               href="https://developers.tiktok.com/apps"
               target="_blank"
               rel="noopener"
-              className="underline hover:text-emerald-600 dark:hover:text-emerald-400"
+              className="underline hover:text-brand-600 dark:hover:text-brand-400"
             >
               developers.tiktok.com/apps
             </a>
@@ -254,15 +255,15 @@ export function SettingsClient({
         <div className="grid gap-4 sm:grid-cols-2">{groups.tiktok.map(field)}</div>
       </section>
 
-      <section id="instagram" className="card space-y-4 p-6">
+      <section id="instagram" className="card space-y-4 p-5">
         <div>
           <h2 className="font-bold text-slate-900 dark:text-white">Instagram publishing</h2>
-          <p className="text-sm text-slate-500 dark:text-slate-400">
+          <p className="text-sm text-slate-600 dark:text-slate-400">
             Needed before an Instagram business or creator account can be connected.
           </p>
         </div>
         <div className="space-y-3 rounded-xl bg-slate-50 dark:bg-slate-900/50 p-4">
-          <p className="text-xs text-slate-500 dark:text-slate-400">
+          <p className="text-xs text-slate-600 dark:text-slate-400">
             In your Meta app, open <strong>Instagram &gt; API setup with Instagram login</strong>, copy the
             Instagram app ID and secret, and register this redirect URL:
           </p>
@@ -271,22 +272,22 @@ export function SettingsClient({
         <div className="grid gap-4 sm:grid-cols-2">{groups.instagram.map(field)}</div>
       </section>
 
-      <section className="card space-y-4 p-6">
+      <section className="card space-y-4 p-5">
         <div>
           <h2 className="font-bold text-slate-900 dark:text-white">LinkedIn publishing</h2>
-          <p className="text-sm text-slate-500 dark:text-slate-400">
+          <p className="text-sm text-slate-600 dark:text-slate-400">
             Needed before a LinkedIn account can be connected on the Users page. Without it,
             posts fail with &ldquo;LinkedIn account isn&rsquo;t OAuth-connected&rdquo;.
           </p>
         </div>
         <div className="space-y-3 rounded-xl bg-slate-50 dark:bg-slate-900/50 p-4">
-          <p className="text-xs text-slate-500 dark:text-slate-400">
+          <p className="text-xs text-slate-600 dark:text-slate-400">
             Create an app at{" "}
             <a
               href="https://www.linkedin.com/developers/apps"
               target="_blank"
               rel="noopener"
-              className="underline hover:text-emerald-600 dark:hover:text-emerald-400"
+              className="underline hover:text-brand-600 dark:hover:text-brand-400"
             >
               linkedin.com/developers/apps
             </a>
@@ -298,18 +299,18 @@ export function SettingsClient({
         <div className="grid gap-4 sm:grid-cols-2">{groups.linkedin.map(field)}</div>
       </section>
 
-      <section className="card space-y-4 p-6">
+      <section className="card space-y-4 p-5">
         <div>
           <h2 className="font-bold text-slate-900 dark:text-white">
             Email — Gmail service account
           </h2>
-          <p className="text-sm text-slate-500 dark:text-slate-400">
+          <p className="text-sm text-slate-600 dark:text-slate-400">
             Preferred transport for magic-link and one-time-code sign-in. Sends through the
             Gmail API as a Workspace mailbox — and keeps working when that mailbox&rsquo;s
             password changes, unlike an SMTP app password.
           </p>
         </div>
-        <div className="space-y-2 rounded-xl bg-slate-50 dark:bg-slate-900/50 p-4 text-xs text-slate-500 dark:text-slate-400">
+        <div className="space-y-2 rounded-xl bg-slate-50 dark:bg-slate-900/50 p-4 text-xs text-slate-600 dark:text-slate-400">
           <p className="font-semibold text-slate-600 dark:text-slate-300">One-time setup:</p>
           <ol className="list-decimal space-y-1 pl-4">
             <li>
@@ -327,10 +328,10 @@ export function SettingsClient({
         <div className="grid gap-4">{groups.gmail.map(field)}</div>
       </section>
 
-      <section className="card space-y-4 p-6">
+      <section className="card space-y-4 p-5">
         <div>
           <h2 className="font-bold text-slate-900 dark:text-white">Email — SMTP (fallback)</h2>
-          <p className="text-sm text-slate-500 dark:text-slate-400">
+          <p className="text-sm text-slate-600 dark:text-slate-400">
             Used when the Gmail service account is not configured or fails to send. Works with
             any SMTP provider.
           </p>
@@ -341,7 +342,7 @@ export function SettingsClient({
           <label className="text-sm font-semibold text-slate-700 dark:text-slate-300">
             Send a test email
           </label>
-          <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+          <p className="mt-1 text-xs text-slate-600 dark:text-slate-400">
             Save your changes first — the test uses the stored settings. It tries every
             configured transport in order (Gmail service account, then Brevo, then SMTP) and
             reports which one delivered.
@@ -362,7 +363,7 @@ export function SettingsClient({
             <p
               className={
                 testResult.kind === "ok"
-                  ? "mt-2 text-sm font-medium text-emerald-700 dark:text-emerald-400"
+                  ? "mt-2 text-sm font-medium text-brand-700 dark:text-brand-400"
                   : "mt-2 text-sm font-medium text-red-700 dark:text-red-400"
               }
             >
@@ -372,6 +373,7 @@ export function SettingsClient({
           ) : null}
         </div>
       </section>
+      </div>
 
       <div className="flex items-center gap-3">
         <button type="button" className="btn-primary" onClick={save} disabled={!dirty || saving}>
@@ -395,7 +397,7 @@ export function SettingsClient({
           <span
             className={
               notice.kind === "ok"
-                ? "text-sm font-medium text-emerald-700 dark:text-emerald-400"
+                ? "text-sm font-medium text-brand-700 dark:text-brand-400"
                 : "text-sm font-medium text-red-700 dark:text-red-400"
             }
           >
@@ -404,7 +406,7 @@ export function SettingsClient({
           </span>
         ) : null}
       </div>
-      <p className="text-xs text-slate-500 dark:text-slate-400">
+      <p className="text-xs text-slate-600 dark:text-slate-400">
         Saved settings take effect immediately — no redeploy needed.
       </p>
     </div>

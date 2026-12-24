@@ -1,6 +1,8 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
+import { EmptyGuide } from "@/components/EmptyGuide";
 import { PlatformIcon } from "@/components/PlatformIcon";
 import { PLATFORM_MAP } from "@/lib/platforms";
 
@@ -94,24 +96,29 @@ export function CommentsClient({ posts }: { posts: PostRow[] }) {
     <div>
       <div>
         <h1 className="text-3xl font-extrabold text-slate-900 dark:text-white">Comments</h1>
-        <p className="mt-2 max-w-xl text-sm text-slate-500 dark:text-slate-400">
+        <p className="mt-2 max-w-3xl text-sm text-slate-600 dark:text-slate-400">
           Read and reply to comments on your published Facebook and Instagram posts. Replies are
           sent live through each platform&apos;s API.
         </p>
       </div>
 
-      <div className="mt-6 grid gap-5 lg:grid-cols-[minmax(0,340px)_1fr]">
+      {posts.length === 0 ? (
+        <div className="mt-4">
+          <EmptyGuide
+            title="Answer your followers from one place"
+            body="Comments show up here once you have a published Facebook or Instagram post. You can read them and reply without opening either app."
+            steps={["Connect a Facebook Page or Instagram account.", "Publish a post to it.", "Come back here, pick the post and reply."]}
+            action={<><Link href="/video" className="btn-primary">Post a video</Link><Link href="/users" className="btn-secondary">Connect an account</Link></>}
+          />
+        </div>
+      ) : (
+      <div className="mt-4 grid gap-4 lg:grid-cols-[minmax(0,340px)_minmax(0,1fr)]">
         {/* Post picker */}
         <div className="card overflow-hidden">
-          <div className="border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/50 px-4 py-3 text-xs font-semibold uppercase tracking-wide text-slate-400">
+          <div className="border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/50 px-4 py-3 text-xs font-semibold text-slate-400">
             Published posts
           </div>
           <div className="max-h-[70vh] overflow-y-auto">
-            {posts.length === 0 && (
-              <p className="px-4 py-10 text-center text-sm text-slate-400">
-                No published Facebook or Instagram posts yet.
-              </p>
-            )}
             {posts.map((p) => {
               const active = selected?.requestId === p.requestId && selected?.platform === p.platform;
               return (
@@ -120,7 +127,7 @@ export function CommentsClient({ posts }: { posts: PostRow[] }) {
                   onClick={() => loadComments(p)}
                   className={`flex w-full items-start gap-3 border-b border-slate-100 dark:border-slate-800 px-4 py-3 text-left transition-colors cursor-pointer ${
                     active
-                      ? "bg-emerald-50 dark:bg-emerald-950/40"
+                      ? "bg-brand-50 dark:bg-brand-950/40"
                       : "hover:bg-slate-50 dark:hover:bg-slate-800/50"
                   }`}
                 >
@@ -159,7 +166,7 @@ export function CommentsClient({ posts }: { posts: PostRow[] }) {
                     href={selected.url}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex shrink-0 items-center gap-1 text-xs font-medium text-emerald-600 dark:text-emerald-400 hover:underline"
+                    className="inline-flex shrink-0 items-center gap-1 text-xs font-medium text-brand-600 dark:text-brand-400 hover:underline"
                   >
                     <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14 21 3" /></svg>
                     View post
@@ -168,7 +175,7 @@ export function CommentsClient({ posts }: { posts: PostRow[] }) {
               </div>
 
               <div className="max-h-[60vh] overflow-y-auto p-4">
-                {loading && <p className="py-8 text-center text-sm text-slate-400">Loading comments…</p>}
+                {loading && <p className="py-8 text-center text-sm text-slate-600 dark:text-slate-400">Loading comments…</p>}
 
                 {error && !loading && (
                   <div className="rounded-lg border border-amber-300 dark:border-amber-800 bg-amber-50 dark:bg-amber-950/40 px-4 py-3 text-sm text-amber-800 dark:text-amber-300">
@@ -180,7 +187,7 @@ export function CommentsClient({ posts }: { posts: PostRow[] }) {
                 )}
 
                 {!loading && !error && comments.length === 0 && (
-                  <p className="py-8 text-center text-sm text-slate-400">No comments on this post yet.</p>
+                  <p className="py-8 text-center text-sm text-slate-600 dark:text-slate-400">No comments on this post yet.</p>
                 )}
 
                 <ul className="space-y-3">
@@ -211,13 +218,13 @@ export function CommentsClient({ posts }: { posts: PostRow[] }) {
                             onChange={(e) => setReplyText(e.target.value)}
                             rows={2}
                             placeholder="Write a reply…"
-                            className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 text-sm text-slate-900 dark:text-slate-100 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/30"
+                            className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 text-sm text-slate-900 dark:text-slate-100 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/30"
                           />
                           <div className="mt-2 flex gap-2">
                             <button
                               onClick={() => sendReply(c.id)}
                               disabled={sending || !replyText.trim()}
-                              className="btn-primary px-3 py-1.5 text-xs disabled:cursor-not-allowed disabled:opacity-50"
+                              className="btn-primary px-3 py-1.5 text-xs disabled:cursor-not-allowed"
                             >
                               {sending ? "Sending…" : "Send reply"}
                             </button>
@@ -232,7 +239,7 @@ export function CommentsClient({ posts }: { posts: PostRow[] }) {
                       ) : (
                         <button
                           onClick={() => { setReplyTo(c.id); setReplyText(""); setError(null); }}
-                          className="mt-2 inline-flex items-center gap-1 text-xs font-medium text-emerald-600 dark:text-emerald-400 hover:underline cursor-pointer"
+                          className="mt-2 inline-flex items-center gap-1 text-xs font-medium text-brand-600 dark:text-brand-400 hover:underline cursor-pointer"
                         >
                           <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M9 17l-5-5 5-5M4 12h11a4 4 0 0 1 4 4v2" /></svg>
                           Reply
@@ -246,6 +253,7 @@ export function CommentsClient({ posts }: { posts: PostRow[] }) {
           )}
         </div>
       </div>
+      )}
     </div>
   );
 }

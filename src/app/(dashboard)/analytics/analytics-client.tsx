@@ -217,9 +217,8 @@ export function AnalyticsClient({
     <div>
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <p className="text-xs font-bold uppercase tracking-widest text-emerald-600 dark:text-emerald-400">Analytics</p>
-          <h1 className="text-3xl font-extrabold text-slate-900 dark:text-white">User Analytics</h1>
-          <p className="mt-2 max-w-xl text-sm text-slate-500 dark:text-slate-400">
+          <h1 className="text-3xl font-extrabold text-slate-900 dark:text-white">Analytics</h1>
+          <p className="mt-2 max-w-3xl text-sm text-slate-600 dark:text-slate-400">
             These figures come from each platform directly and refresh every few hours. You&apos;ll
             see data from the day you connected an account onwards, since platforms don&apos;t let
             us fetch their past numbers. A dash instead of a number means that platform doesn&apos;t
@@ -228,10 +227,10 @@ export function AnalyticsClient({
         </div>
         <div className="flex gap-2">
           <button onClick={syncNow} disabled={syncing} className="btn-secondary text-sm">
-            {syncing ? "Syncing…" : "⟳ Sync now"}
+            {syncing ? "Syncing…" : "Sync now"}
           </button>
-          <button onClick={exportCsv} className="btn-secondary text-sm">⬇ Export CSV</button>
-          <button onClick={() => setOrder(profiles.map((p) => p.id))} title="Restore the original profile order" className="btn-secondary text-sm">↺ Reset Order</button>
+          <button onClick={exportCsv} className="btn-secondary text-sm">Export CSV</button>
+          <button onClick={() => setOrder(profiles.map((p) => p.id))} title="Restore the original profile order" className="btn-secondary text-sm">Reset order</button>
         </div>
       </div>
 
@@ -241,43 +240,31 @@ export function AnalyticsClient({
         </p>
       )}
 
-      {/* Period — relative z-20 lifts this card (and the Period dropdown inside
-          it) above the following cards, whose dark:backdrop-blur each start a
-          new stacking context that would otherwise paint over the dropdown. */}
-      <section className="card relative z-20 mt-6 p-5">
-        <p className="text-xs font-semibold uppercase tracking-wide text-slate-400">Period</p>
-        <div className="mt-2 flex flex-wrap items-center gap-3">
-          <Select
-            ariaLabel="Period"
-            className="w-44"
-            value={String(days)}
-            onChange={(v) => setDays(+v)}
-            options={PERIODS.map((p) => ({ value: String(p.days), label: p.label }))}
-          />
-          <span className="rounded-lg bg-emerald-50 dark:bg-emerald-950 px-3 py-1.5 text-xs font-medium text-emerald-700 dark:text-emerald-300">
-            📅 {cutoff} to {toDate}
-          </span>
-        </div>
-      </section>
-
       {/* Global analytics */}
-      <section className="card mt-6 p-6">
+      <section className="card relative z-20 mt-4 p-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h2 className="text-xl font-bold text-slate-900 dark:text-white">Global Analytics</h2>
-            <p className="text-sm text-slate-400">
-              Aggregated analytics for all selected profiles <span className="text-xs">({cutoff} to {toDate})</span>
+            <h2 className="text-xl font-bold text-slate-900 dark:text-white">All profiles</h2>
+            <p className="text-sm text-slate-600 dark:text-slate-400">
+              {cutoff} to {toDate}
             </p>
           </div>
-          <div className="flex items-center gap-2 text-sm">
-            <span className="text-slate-500 dark:text-slate-400">{selectedProfiles.size} / {profiles.length} selected</span>
+          <div className="flex flex-wrap items-center gap-2 text-sm">
+            <Select
+              ariaLabel="Period"
+              className="w-40"
+              value={String(days)}
+              onChange={(v) => setDays(+v)}
+              options={PERIODS.map((p) => ({ value: String(p.days), label: p.label }))}
+            />
+            <span className="text-slate-600 dark:text-slate-400">{selectedProfiles.size} / {profiles.length} selected</span>
             <button onClick={() => setSelectedProfiles(new Set(profiles.map((p) => p.id)))} disabled={selectedProfiles.size === profiles.length} className="btn-secondary px-3 py-1 text-xs">Select All</button>
             <button onClick={() => setSelectedProfiles(new Set())} className="btn-secondary px-3 py-1 text-xs">Deselect All</button>
           </div>
         </div>
 
         <div className="mt-4 flex items-center gap-2 rounded-lg bg-slate-50 dark:bg-slate-800/60 px-4 py-2">
-          <span className="text-xs font-semibold uppercase tracking-wide text-slate-400">Sources:</span>
+          <span className="text-xs font-semibold text-slate-400">Sources:</span>
           {sources.map((p) => (
             <PlatformIcon key={p} platform={p} size={16} />
           ))}
@@ -287,30 +274,30 @@ export function AnalyticsClient({
         {/* Audience (followers, summed across platforms) + engagement totals.
             Each tile selects what the chart below plots. Reach/impressions are
             deliberately NOT aggregated here — see the note. */}
-        <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+        <div className="mt-4 grid gap-4 grid-cols-2 lg:grid-cols-5 [&>*:last-child]:col-span-2 lg:[&>*:last-child]:col-span-1">
           <button
             onClick={() => setChartMetric("followers")}
             aria-pressed={chartMetric === "followers"}
             className={`rounded-xl border p-4 text-left transition-colors cursor-pointer ${
               chartMetric === "followers"
-                ? "border-emerald-500 ring-2 ring-emerald-200 dark:ring-emerald-900"
-                : "border-slate-200 dark:border-slate-800 hover:border-emerald-300"
+                ? "border-brand-500 ring-2 ring-brand-200 dark:ring-brand-900"
+                : "border-slate-200 dark:border-slate-800 hover:border-brand-300"
             }`}
           >
             <div className="flex items-center justify-between">
-              <span className="text-xs font-semibold uppercase tracking-wide text-slate-400">Total audience</span>
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-emerald-500">
+              <span className="text-xs font-semibold text-slate-400">Total audience</span>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-brand-500">
                 <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" />
               </svg>
             </div>
             <p className="mt-1 text-3xl font-extrabold text-slate-900 dark:text-white">
               {audienceTotal === null ? (
-                <span className="text-slate-300 dark:text-slate-600" title="No connected account reports followers yet">—</span>
+                <span className="text-slate-600 dark:text-slate-400" title="No connected account reports followers yet">—</span>
               ) : (
                 audienceTotal.toLocaleString()
               )}
             </p>
-            <p className="text-[10px] text-slate-400">followers across all platforms</p>
+            <p className="text-xs text-slate-600 dark:text-slate-400">followers across all platforms</p>
           </button>
 
           {ENGAGEMENT.map((m) => (
@@ -320,29 +307,29 @@ export function AnalyticsClient({
               aria-pressed={chartMetric === m.key}
               className={`rounded-xl border p-4 text-left transition-colors cursor-pointer ${
                 chartMetric === m.key
-                  ? "border-emerald-500 ring-2 ring-emerald-200 dark:ring-emerald-900"
-                  : "border-slate-200 dark:border-slate-800 hover:border-emerald-300"
+                  ? "border-brand-500 ring-2 ring-brand-200 dark:ring-brand-900"
+                  : "border-slate-200 dark:border-slate-800 hover:border-brand-300"
               }`}
             >
               <div className="flex items-center justify-between">
-                <span className="text-xs font-semibold uppercase tracking-wide text-slate-400">{m.label}</span>
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-emerald-500">
+                <span className="text-xs font-semibold text-slate-400">{m.label}</span>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-brand-500">
                   <path d={m.icon} />
                 </svg>
               </div>
               <p className="mt-1 text-3xl font-extrabold text-slate-900 dark:text-white">
                 {engagementTotals.posts === 0 ? (
-                  <span className="text-slate-300 dark:text-slate-600" title="No post metrics collected for this period yet">—</span>
+                  <span className="text-slate-600 dark:text-slate-400" title="No post metrics collected for this period yet">—</span>
                 ) : (
                   engagementTotals[m.key].toLocaleString()
                 )}
               </p>
-              <p className="text-[10px] text-slate-400">this period</p>
+              <p className="text-xs text-slate-600 dark:text-slate-400">this period</p>
             </button>
           ))}
         </div>
 
-        <p className="mt-2 text-[11px] text-slate-400">
+        <p className="mt-2 text-xs text-slate-600 dark:text-slate-400">
           Pick a tile to chart it below. Audience is summed followers; engagement is summed across{" "}
           {engagementTotals.posts} post{engagementTotals.posts === 1 ? "" : "s"}{" "}
           published in this period. Reach and impressions aren&apos;t totalled here — they count
@@ -350,7 +337,7 @@ export function AnalyticsClient({
           they live in each platform&apos;s panel below.
         </p>
 
-        <div className="mt-5 h-72">
+        <div className={`mt-4 ${globalSeries.length === 0 ? "h-28" : "h-72"}`}>
           {globalSeries.length === 0 ? (
             <div className="flex h-full flex-col items-center justify-center text-slate-400">
               <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"><path d="M3 3v18h18M18.5 8l-5 5-3-3L7 13.5" /></svg>
@@ -365,8 +352,8 @@ export function AnalyticsClient({
               <AreaChart data={globalSeries} margin={{ top: 10, right: 10, bottom: 0, left: 0 }}>
                 <defs>
                   <linearGradient id="metricFill" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor="#22C55E" stopOpacity={0.3} />
-                    <stop offset="100%" stopColor="#22C55E" stopOpacity={0} />
+                    <stop offset="0%" stopColor="#1d5bf0" stopOpacity={0.3} />
+                    <stop offset="100%" stopColor="#1d5bf0" stopOpacity={0} />
                   </linearGradient>
                 </defs>
                 <CartesianGrid strokeDasharray="3 3" stroke="currentColor" opacity={0.1} />
@@ -378,7 +365,7 @@ export function AnalyticsClient({
                   formatter={(v) => [Number(v).toLocaleString(), chartLabel]}
                 />
                 <Legend />
-                <Area type="monotone" dataKey="value" name={chartLabel} stroke="#22C55E" strokeWidth={2} fill="url(#metricFill)" />
+                <Area type="monotone" dataKey="value" name={chartLabel} stroke="#1d5bf0" strokeWidth={2} fill="url(#metricFill)" />
               </AreaChart>
             </ResponsiveContainer>
           )}
@@ -408,7 +395,7 @@ export function AnalyticsClient({
         const chartKey = (accountKeys.includes("followers") ? "followers" : accountKeys[0]) as MetricKey | undefined;
         const hasData = Boolean(latest || agg);
         return (
-          <section key={p.id} className="card mt-6 p-6">
+          <section key={p.id} className="card mt-4 p-5">
             <div className="flex items-center gap-3">
               <input
                 type="checkbox"
@@ -420,14 +407,14 @@ export function AnalyticsClient({
                   setSelectedProfiles(next);
                 }}
                 aria-label={`Include ${p.name} in global analytics`}
-                className="h-4 w-4 accent-emerald-600 cursor-pointer"
+                className="h-4 w-4 accent-brand-600 cursor-pointer"
               />
               <div>
                 <h3 className="font-bold text-slate-900 dark:text-white">{p.name}</h3>
-                <p className="text-xs text-slate-400">Platform performance</p>
+                <p className="text-xs text-slate-600 dark:text-slate-400">Platform performance</p>
               </div>
               <div className="ml-auto flex items-center gap-1.5">
-                <span className="hidden text-[10px] font-medium uppercase tracking-wide text-slate-400 sm:inline">
+                <span className="hidden text-xs font-medium text-slate-400 sm:inline">
                   Reorder
                 </span>
                 <button
@@ -480,15 +467,14 @@ export function AnalyticsClient({
                   <PlatformIcon platform={acc.platform} size={22} />
                   <div>
                     <p className="font-semibold text-slate-900 dark:text-white">{PLATFORM_MAP[acc.platform]?.name}</p>
-                    <p className="text-xs text-slate-400">{acc.handle}</p>
+                    <p className="text-xs text-slate-600 dark:text-slate-400">{acc.handle}</p>
                   </div>
                 </div>
 
                 {acc.status === "needs_reauth" ? (
                   <div className="mt-4 flex items-center justify-between rounded-lg border border-red-200 dark:border-red-800 bg-red-50 dark:bg-red-950 px-4 py-3">
                     <div className="flex items-center gap-2 text-sm">
-                      <span className="text-red-500">⚠</span>
-                      <span>
+                                            <span>
                         <span className="block font-semibold text-red-700 dark:text-red-300">Could not load data</span>
                         <span className="block text-xs text-red-500 dark:text-red-400">
                           This account&apos;s authorization expired — reconnect it to resume collecting metrics.
@@ -498,7 +484,7 @@ export function AnalyticsClient({
                     <Link href="/users" className="btn-secondary px-3 py-1 text-xs">Reconnect</Link>
                   </div>
                 ) : metricDefs.length === 0 ? (
-                  <p className="mt-4 text-sm text-slate-400">
+                  <p className="mt-4 text-sm text-slate-600 dark:text-slate-400">
                     SocialPost doesn&apos;t collect analytics for {PLATFORM_MAP[acc.platform]?.name} yet.
                   </p>
                 ) : hasData ? (
@@ -511,7 +497,7 @@ export function AnalyticsClient({
                             <p className="text-lg font-extrabold text-slate-900 dark:text-white">
                               {value === null ? (
                                 <span
-                                  className="text-slate-300 dark:text-slate-600"
+                                  className="text-slate-600 dark:text-slate-400"
                                   title={`Not collected yet — connect the account and run Sync now`}
                                 >
                                   —
@@ -520,13 +506,13 @@ export function AnalyticsClient({
                                 value.toLocaleString()
                               )}
                             </p>
-                            <p className="text-[10px] uppercase tracking-wide text-slate-400">{def.label}</p>
+                            <p className="text-xs text-slate-600 dark:text-slate-400">{def.label}</p>
                           </div>
                         );
                       })}
                     </div>
                     {agg && (
-                      <p className="mt-2 text-[10px] text-slate-400">
+                      <p className="mt-2 text-xs text-slate-600 dark:text-slate-400">
                         Engagement summed across {agg.posts} published post{agg.posts === 1 ? "" : "s"} in this period.
                       </p>
                     )}
@@ -537,21 +523,21 @@ export function AnalyticsClient({
                             <XAxis dataKey="date" tick={{ fontSize: 10 }} stroke="#94a3b8" />
                             <YAxis tick={{ fontSize: 10 }} stroke="#94a3b8" width={48} />
                             <Tooltip contentStyle={{ borderRadius: 12, fontSize: 12 }} labelStyle={{ color: "#0f172a", fontWeight: 600 }} />
-                            <Area type="monotone" dataKey={chartKey} stroke={PLATFORM_MAP[acc.platform]?.color ?? "#22C55E"} strokeWidth={2} fillOpacity={0.12} fill={PLATFORM_MAP[acc.platform]?.color ?? "#22C55E"} />
+                            <Area type="monotone" dataKey={chartKey} stroke={PLATFORM_MAP[acc.platform]?.color ?? "#1d5bf0"} strokeWidth={2} fillOpacity={0.12} fill={PLATFORM_MAP[acc.platform]?.color ?? "#1d5bf0"} />
                           </AreaChart>
                         </ResponsiveContainer>
                       </div>
                     )}
                   </>
                 ) : (
-                  <p className="mt-4 text-sm text-slate-400">
+                  <p className="mt-4 text-sm text-slate-600 dark:text-slate-400">
                     No data collected yet for this period — use <span className="font-semibold">Sync now</span> once the account is connected.
                   </p>
                 )}
               </div>
             )}
             {p.accounts.length === 0 && (
-              <p className="mt-4 text-sm text-slate-400">No connected accounts on this profile.</p>
+              <p className="mt-4 text-sm text-slate-600 dark:text-slate-400">No connected accounts on this profile.</p>
             )}
           </section>
         );

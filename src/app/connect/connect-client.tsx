@@ -54,7 +54,7 @@ export function ConnectClient({
   return (
     <>
       <h1 className="text-2xl font-extrabold text-slate-900 dark:text-white">Connect your accounts</h1>
-      <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">
+      <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
         Link your social media accounts to profile <strong>{profile}</strong>. Your content manager
         will be able to publish on your behalf. You&apos;ll sign in with each platform directly —
         SocialPost never sees your password.
@@ -64,7 +64,7 @@ export function ConnectClient({
         <p
           className={`mt-4 rounded-lg px-3 py-2 text-sm ${
             notice.kind === "ok"
-              ? "bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300"
+              ? "bg-brand-50 dark:bg-brand-950 text-brand-700 dark:text-brand-300"
               : "bg-red-50 dark:bg-red-950 text-red-700 dark:text-red-300"
           }`}
         >
@@ -78,7 +78,7 @@ export function ConnectClient({
           return isConnected ? (
             <span
               key={p.id}
-              className="flex items-center gap-2 rounded-lg border border-emerald-300 dark:border-emerald-800 bg-emerald-50 dark:bg-emerald-950 px-3 py-2.5 text-sm font-medium text-emerald-700 dark:text-emerald-400"
+              className="flex items-center gap-2 rounded-lg border border-brand-300 dark:border-brand-800 bg-brand-50 dark:bg-brand-950 px-3 py-2.5 text-sm font-medium text-brand-700 dark:text-brand-400"
             >
               <PlatformIcon platform={p.id} size={16} />
               {p.name} ✓
@@ -87,7 +87,7 @@ export function ConnectClient({
             <a
               key={p.id}
               href={`/api/auth/${p.id}?connect_token=${encodeURIComponent(token)}`}
-              className="flex items-center gap-2 rounded-lg border border-slate-200 dark:border-slate-700 px-3 py-2.5 text-sm font-medium text-slate-700 dark:text-slate-200 transition-colors hover:border-emerald-400 hover:bg-emerald-50/50 dark:hover:bg-emerald-950/40"
+              className="flex items-center gap-2 rounded-lg border border-slate-200 dark:border-slate-700 px-3 py-2.5 text-sm font-medium text-slate-700 dark:text-slate-200 transition-colors hover:border-brand-400 hover:bg-brand-50/50 dark:hover:bg-brand-950/40"
             >
               <PlatformIcon platform={p.id} size={16} />
               Connect {p.name}
@@ -96,7 +96,7 @@ export function ConnectClient({
         })}
       </div>
 
-      <p className="mt-4 text-xs text-slate-400">
+      <p className="mt-4 text-xs text-slate-600 dark:text-slate-400">
         Other platforms aren&apos;t available to connect yet.
       </p>
     </>

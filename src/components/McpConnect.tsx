@@ -59,7 +59,7 @@ export function McpConnect({ baseUrl, apiKey }: { baseUrl: string; apiKey?: stri
             onClick={() => setClient(c)}
             className={`-mb-px cursor-pointer border-b-2 pb-2 text-sm font-semibold transition-colors ${
               client === c
-                ? "border-emerald-500 text-slate-900 dark:text-white"
+                ? "border-brand-500 text-slate-900 dark:text-white"
                 : "border-transparent text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
             }`}
           >

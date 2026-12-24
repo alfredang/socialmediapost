@@ -1,62 +1,46 @@
 import Link from "next/link";
+import { Mascot } from "@/components/Mascot";
+import { SUPPORT_EMAIL, WHATSAPP_LABEL, whatsappLink } from "@/lib/contact";
 
 export const metadata = { title: "Support" };
 
+const FIXES = [
+  { q: "A post failed", a: "Open History. The reason is under the post, with a Retry button.", href: "/history", label: "Open History" },
+  { q: "An account says Reauth required", a: "The network ended the connection. Connect the account again.", href: "/users", label: "Reconnect an account" },
+  { q: "Claude or Codex can't find SocialPost", a: "Copy the setup command again. It needs your API key.", href: "/api-keys#mcp", label: "Get the command" },
+  { q: "A video was rejected", a: "Each network limits length, size and shape. The docs list every limit.", href: "/docs", label: "See the limits" },
+  { q: "You reached your monthly limit", a: "It resets on the 1st. A bigger plan lifts it straight away.", href: "/pricing", label: "Compare plans" },
+];
+
 export default function SupportPage() {
   return (
-    <div className="mx-auto max-w-2xl text-center">
-      <p className="text-xs font-bold uppercase tracking-widest text-emerald-600 dark:text-emerald-400">Support</p>
-      <h1 className="mt-2 text-4xl font-extrabold text-slate-900 dark:text-white">How can we help?</h1>
-      <p className="mt-3 text-slate-500 dark:text-slate-400">
-        We&apos;re here to help you with any questions or issues. Chat with our AI assistant, reach
-        out via email, or check our docs.
-      </p>
-
-      <div className="mt-8 space-y-4 text-left">
-        <section className="card p-6">
-          <div className="flex items-start gap-4">
-            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-emerald-50 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-400">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10Z" /></svg>
-            </span>
-            <div>
-              <h2 className="text-lg font-bold text-slate-900 dark:text-white">Chat with our AI assistant</h2>
-              <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
-                Get instant answers about the API, integrations, and features. Available 24/7 in our docs.
-              </p>
-              <Link href="/docs" className="btn-primary mt-3">💬 Open the docs &amp; AI chat</Link>
-              <p className="mt-2 text-xs text-slate-400">⚡ Instant answers, no waiting</p>
-            </div>
-          </div>
+    <div>
+      <h1 className="text-3xl font-extrabold text-slate-900 dark:text-white">How can we help?</h1>
+      <div className="mt-4 grid gap-4 lg:min-h-[calc(100vh-150px)] lg:grid-cols-[340px_minmax(0,1fr)]">
+        <section className="card flex flex-col p-5">
+          <h2 className="text-xl font-bold text-slate-900 dark:text-white">Talk to a person</h2>
+          <p className="mt-2 text-slate-600 dark:text-slate-300">
+            Send the post link or a screenshot of the error, and say which network it was for.
+          </p>
+          <div className="posty flex flex-1 items-center justify-center py-4"><Mascot className="h-64 w-auto" /></div>
+          <a href={whatsappLink("Hi, I need help with SocialPost.")} target="_blank" rel="noopener noreferrer" className="btn-primary w-full justify-center py-3">
+            WhatsApp {WHATSAPP_LABEL}
+          </a>
+          <a href={`mailto:${SUPPORT_EMAIL}`} className="btn-secondary mt-3 w-full justify-center py-3">{SUPPORT_EMAIL}</a>
         </section>
-
-        <section className="card p-6">
-          <div className="flex items-start gap-4">
-            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-emerald-50 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-400">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><rect x="2" y="4" width="20" height="16" rx="2" /><path d="m22 7-10 5L2 7" /></svg>
-            </span>
-            <div>
-              <h2 className="text-lg font-bold text-slate-900 dark:text-white">Contact us by email</h2>
-              <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
-                For more complex issues, drop us a line and we&apos;ll get back to you.
-              </p>
-              <a href="mailto:support@socialpost.local" className="btn-secondary mt-3">✉ support@socialpost.local</a>
-            </div>
-          </div>
-        </section>
-
-        <section className="card p-6">
-          <div className="flex items-start gap-4">
-            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-emerald-50 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-400">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M4 19.5A2.5 2.5 0 0 0 6.5 22H20V2H6.5A2.5 2.5 0 0 0 4 4.5v15Z" /></svg>
-            </span>
-            <div>
-              <h2 className="text-lg font-bold text-slate-900 dark:text-white">Browse the documentation</h2>
-              <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
-                Endpoints, parameters, SDKs, integrations and platform requirements.
-              </p>
-              <Link href="/docs" className="btn-secondary mt-3">📚 Open documentation</Link>
-            </div>
-          </div>
+        <section className="card flex flex-col p-5">
+          <h2 className="text-xl font-bold text-slate-900 dark:text-white">Fix it yourself</h2>
+          <ul className="mt-2 grid flex-1 auto-rows-fr divide-y divide-slate-200 dark:divide-white/10">
+            {FIXES.map((f) => (
+              <li key={f.q} className="flex flex-wrap items-center justify-between gap-x-6 gap-y-1 py-4">
+                <div className="min-w-0">
+                  <h3 className="font-bold text-slate-900 dark:text-white">{f.q}</h3>
+                  <p className="mt-0.5 text-slate-600 dark:text-slate-300">{f.a}</p>
+                </div>
+                <Link href={f.href} className="font-semibold text-brand-600 underline underline-offset-4 dark:text-brand-400">{f.label}</Link>
+              </li>
+            ))}
+          </ul>
         </section>
       </div>
     </div>

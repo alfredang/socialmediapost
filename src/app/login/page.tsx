@@ -3,7 +3,7 @@
 import { Suspense, useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
-import { LogoMark } from "@/components/Logo";
+import { Mascot } from "@/components/Mascot";
 
 const URL_ERRORS: Record<string, string> = {
   "expired-link": "That magic link has expired or was already used. Request a new code.",
@@ -39,7 +39,7 @@ function LoginForm() {
   }, [resendIn]);
 
   async function sendLink() {
-    if (!accepted) return setError("Please accept the Terms of Use and Privacy Policy first.");
+    if (!accepted) return setError("Please accept the Terms of Service and Privacy Policy first.");
     setBusy(true);
     setError(null);
     const res = await fetch("/api/auth/request-otp", {
@@ -71,7 +71,7 @@ function LoginForm() {
   }
 
   async function passwordAuth() {
-    if (!accepted) return setError("Please accept the Terms of Use and Privacy Policy first.");
+    if (!accepted) return setError("Please accept the Terms of Service and Privacy Policy first.");
     setBusy(true);
     setError(null);
     const res = await fetch(pwMode === "signin" ? "/api/auth/login" : "/api/auth/register", {
@@ -86,20 +86,23 @@ function LoginForm() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-slate-950 flex flex-col items-center justify-center px-4 py-12"
-      style={{ backgroundImage: "radial-gradient(circle at 1px 1px, rgba(99,102,241,0.08) 1px, transparent 0)", backgroundSize: "24px 24px" }}>
-      <div className="mb-6 flex flex-col items-center gap-2">
-        <span className="rounded-2xl bg-white dark:bg-slate-900 p-2 shadow-md">
-          <LogoMark size={52} />
-        </span>
-        <span className="text-lg font-bold text-slate-900 dark:text-white">SocialPost</span>
-      </div>
+    <main className="hero-sky flex flex-1 items-center px-4 py-6">
+      <div className="mx-auto grid w-full max-w-5xl overflow-hidden rounded-2xl border border-brand-200 bg-white shadow-[0_24px_60px_-30px_rgba(20,50,120,0.5)] dark:border-white/10 dark:bg-slate-900 lg:grid-cols-2">
+        <div className="flex items-center gap-5 bg-brand-950 p-5 text-white sm:p-7 lg:flex-col lg:items-start lg:justify-between">
+          <div>
+            <h1 className="text-balance text-2xl font-bold tracking-tight sm:text-4xl">Your next video is a few clicks away</h1>
+            <ul className="mt-4 hidden space-y-2.5 text-brand-100 sm:block">
+              <li>Post one file to YouTube, Instagram and TikTok</li>
+              <li>Schedule it, or save a draft for later</li>
+              <li>Let Claude or Codex post for you</li>
+            </ul>
+          </div>
+          <div className="posty shrink-0 lg:self-center"><Mascot className="h-24 w-auto lg:h-44" /></div>
+          <p className="hidden text-sm text-brand-100 lg:block">New here? Signing in creates your free account.</p>
+        </div>
 
-      <div className="card w-full max-w-md p-8">
-        <h1 className="text-3xl font-extrabold text-center text-slate-900 dark:text-white">Welcome back</h1>
-        <p className="mt-2 text-center text-slate-500 dark:text-slate-400">
-          Sign in to manage and publish your content across every platform.
-        </p>
+        <div className="flex flex-col justify-center p-5 sm:p-7">
+        <h2 className="text-2xl font-bold text-slate-900 dark:text-white">Sign in or start free</h2>
 
         {error && (
           <p className="mt-4 rounded-lg bg-red-50 dark:bg-red-950 border border-red-200 dark:border-red-800 px-3 py-2 text-sm text-red-700 dark:text-red-300">
@@ -107,23 +110,23 @@ function LoginForm() {
           </p>
         )}
 
-        <label className="mt-6 flex items-start gap-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50 p-4 cursor-pointer">
+        <label className="mt-3 flex items-start gap-3 cursor-pointer">
           <input
             type="checkbox"
             checked={accepted}
             onChange={(e) => setAccepted(e.target.checked)}
-            className="mt-0.5 h-4 w-4 rounded accent-emerald-600"
+            className="mt-0.5 h-4 w-4 rounded accent-brand-600"
           />
           <span className="text-sm text-slate-700 dark:text-slate-300">
             I accept the{" "}
-            <Link href="/docs" className="text-emerald-600 dark:text-emerald-400 underline">Terms of Use</Link> and{" "}
-            <Link href="/docs" className="text-emerald-600 dark:text-emerald-400 underline">Privacy Policy</Link>.
+            <Link href="/terms" className="text-brand-600 dark:text-brand-400 underline">Terms of Service</Link> and{" "}
+            <Link href="/privacy" className="text-brand-600 dark:text-brand-400 underline">Privacy Policy</Link>.
           </span>
         </label>
 
         <a
           href="/api/auth/google"
-          onClick={(e) => { if (!accepted) { e.preventDefault(); setError("Please accept the Terms of Use and Privacy Policy first."); } }}
+          onClick={(e) => { if (!accepted) { e.preventDefault(); setError("Please accept the Terms of Service and Privacy Policy first."); } }}
           className="mt-4 flex w-full items-center justify-between rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-4 py-3 text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors"
         >
           <span>Sign in with Google</span>
@@ -135,9 +138,9 @@ function LoginForm() {
           </svg>
         </a>
 
-        <div className="my-6 flex items-center gap-3">
+        <div className="my-4 flex items-center gap-3">
           <span className="h-px flex-1 bg-slate-200 dark:bg-slate-700" />
-          <span className="text-xs font-semibold tracking-widest text-slate-400">OR CONTINUE WITH EMAIL</span>
+          <span className="text-sm text-slate-600 dark:text-slate-400">or use your email</span>
           <span className="h-px flex-1 bg-slate-200 dark:bg-slate-700" />
         </div>
 
@@ -172,13 +175,13 @@ function LoginForm() {
             <div className="mt-3 flex items-center justify-between text-sm">
               <button
                 onClick={() => { setPwMode(pwMode === "signin" ? "signup" : "signin"); setError(null); }}
-                className="text-slate-500 hover:text-emerald-600 cursor-pointer"
+                className="text-slate-600 dark:text-slate-300 hover:text-brand-600 cursor-pointer"
               >
                 {pwMode === "signin" ? "New here? Create account" : "Have an account? Sign in"}
               </button>
               <button
                 onClick={() => { setMethod("code"); setError(null); }}
-                className="text-slate-500 hover:text-emerald-600 cursor-pointer"
+                className="text-slate-600 dark:text-slate-300 hover:text-brand-600 cursor-pointer"
               >
                 Use email code instead
               </button>
@@ -197,13 +200,12 @@ function LoginForm() {
               onKeyDown={(e) => e.key === "Enter" && sendLink()}
             />
             <button onClick={sendLink} disabled={busy || !email} className="btn-primary mt-4 w-full py-3">
-              {busy ? "Sending…" : "Send magic link →"}
+              {busy ? "Sending…" : "Email me a code"}
             </button>
-            <div className="mt-3 flex items-center justify-between text-xs">
-              <span className="text-slate-400">New here? Signing in creates your free account.</span>
+            <div className="mt-3 text-sm">
               <button
                 onClick={() => { setMethod("password"); setError(null); }}
-                className="text-slate-500 hover:text-emerald-600 cursor-pointer shrink-0"
+                className="text-slate-600 dark:text-slate-300 hover:text-brand-600 cursor-pointer shrink-0"
               >
                 Use a password instead
               </button>
@@ -234,21 +236,22 @@ function LoginForm() {
               {busy ? "Verifying…" : "Verify & sign in"}
             </button>
             <div className="mt-3 flex items-center justify-between text-sm">
-              <button onClick={() => setStep("email")} className="text-slate-500 hover:text-emerald-600 cursor-pointer">
+              <button onClick={() => setStep("email")} className="text-slate-600 dark:text-slate-300 hover:text-brand-600 cursor-pointer">
                 ← Use a different email
               </button>
               <button
                 onClick={sendLink}
                 disabled={busy || resendIn > 0}
-                className="text-slate-500 hover:text-emerald-600 disabled:opacity-50 disabled:hover:text-slate-500 cursor-pointer disabled:cursor-default"
+                className="text-slate-500 hover:text-brand-600 disabled:hover:text-slate-500 cursor-pointer disabled:cursor-default"
               >
                 {resendIn > 0 ? `Resend code (${resendIn}s)` : "Resend code"}
               </button>
             </div>
           </>
         )}
+        </div>
       </div>
-    </div>
+    </main>
   );
 }
 

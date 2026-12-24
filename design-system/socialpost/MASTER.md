@@ -216,9 +216,16 @@ Before delivering any UI code, verify:
 
 - **Theme**: light is the default on the landing page and the dashboard. Dark is a choice in the
   theme toggle and must stay fully supported.
-- **Colour**: white and slate-50 surfaces, mint `#e4f5ec` hero, emerald-500 primary actions with
-  slate-950 text, emerald-700 for links on white. Network colours appear only in their own icons.
-  No indigo.
+- **Colour** (light blue since 23 Dec 2026, following exams.tertiaryinfotech.com): page `#f4f8ff`, white
+  cards, pale blue `.hero-sky` gradient with dots, ink `#0e1a33`, actions `brand-600` `#1d5bf0` with white
+  text. Dark mode is navy `#070f22`. Use the `brand-*` scale in `globals.css`. Green, amber and red mean
+  success, waiting and failed only. Network colours appear only in their own icons.
+- **Spacing**: landing sections `py-6 lg:py-8`, cards `p-5`, card grids `gap-4`, dashboard full width up to
+  1400px. No pills, no small label above a heading; status is a dot and coloured text (`StatusBadge`).
+- **Shared parts**: `PublicHeader`, `Footer` (public), `AppFooter` (dashboard), `EmptyGuide` for a page with
+  no data yet.
+- **Mascot**: Posty the courier bird (`Mascot`, `.posty` wrapper for its loops). `ChatMascot` opens WhatsApp
+  on the landing, legal and 404 pages only.
 - **Typography**: Space Grotesk for everything, JetBrains Mono for code only.
 - **Signature**: the clip stage (`src/app/clip-stage.tsx`): one clip dealt into YouTube, Instagram and
   TikTok frames. It is the one bold element, so keep everything around it quiet.

@@ -258,15 +258,15 @@ ${selected.map((p) => `  -F 'platform[]=${p}' \\`).join("\n")}${selected.length 
     (!scheduledAt || isNaN(Date.parse(scheduledAt)) || Date.parse(scheduledAt) <= Date.now());
 
   return (
-    <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_340px]">
-      <div className="space-y-6 min-w-0">
+    <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_340px]">
+      <div className="space-y-4 min-w-0">
         <div className="flex rounded-xl bg-slate-100 dark:bg-slate-800 p-1 w-fit">
           {(["manual", "shorts"] as const).map((t) => (
             <button
               key={t}
               onClick={() => setTab(t)}
               className={`rounded-lg px-4 py-1.5 text-sm font-medium transition-colors cursor-pointer ${
-                tab === t ? "bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-sm" : "text-slate-500 dark:text-slate-400"
+                tab === t ? "bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-sm" : "text-slate-600 dark:text-slate-400"
               }`}
             >
               {t === "manual" ? "Manual" : "Shorts Uploader"}
@@ -278,21 +278,21 @@ ${selected.map((p) => `  -F 'platform[]=${p}' \\`).join("\n")}${selected.length 
           <h1 className="text-3xl font-extrabold text-slate-900 dark:text-white">
             Upload to all platforms with one click
           </h1>
-          <p className="mt-2 text-sm text-slate-500 dark:text-slate-400 max-w-2xl">
+          <p className="mt-2 text-sm text-slate-600 dark:text-slate-400 max-w-2xl">
             {tab === "manual"
-              ? <>Manually upload content to multiple social media platforms at once. As you configure your upload, the equivalent cURL command is generated below — copy it into automation workflows with tools like n8n or Make. For full automation, use our <Link href="/docs" className="text-emerald-600 dark:text-emerald-400 underline">API</Link>.</>
+              ? <>Manually upload content to multiple social media platforms at once. As you configure your upload, the equivalent cURL command is generated below — copy it into automation workflows with tools like n8n or Make. For full automation, use our <Link href="/docs" className="text-brand-600 dark:text-brand-400 underline">API</Link>.</>
               : "Shorts mode: pick one vertical video and blast it to TikTok, Instagram Reels and YouTube Shorts in one shot."}
           </p>
         </div>
 
         {/* Core content */}
-        <section className="card p-6">
+        <section className="card p-5">
           <div className="flex items-center justify-between">
             <div>
               <h2 className="text-lg font-bold text-slate-900 dark:text-white">Set up core content</h2>
-              <p className="text-sm text-slate-500 dark:text-slate-400">Pick the profile, content source, and primary copy.</p>
+              <p className="text-sm text-slate-600 dark:text-slate-400">Pick the profile, content source, and primary copy.</p>
             </div>
-            <span className="rounded-full bg-slate-100 dark:bg-slate-800 px-2.5 py-0.5 text-xs text-slate-500 dark:text-slate-400">
+            <span className="shrink-0 whitespace-nowrap text-xs text-slate-600 dark:text-slate-400">
               {preview.ready ? "Ready" : "Media pending"}
             </span>
           </div>
@@ -308,7 +308,7 @@ ${selected.map((p) => `  -F 'platform[]=${p}' \\`).join("\n")}${selected.length 
               onChange={(v) => { setProfileId(v); setSelected([]); }}
               options={profiles.map((p) => ({ value: p.id, label: p.name }))}
             />
-            <p className="mt-1 text-xs text-slate-400">
+            <p className="mt-1 text-xs text-slate-600 dark:text-slate-400">
               Connected: {profile?.connected.map((c) => c.platform).join(", ") || "none — connect accounts in User Management"}
             </p>
           </div>
@@ -318,7 +318,7 @@ ${selected.map((p) => `  -F 'platform[]=${p}' \\`).join("\n")}${selected.length 
             <div className="flex flex-wrap gap-4">
               {([["file", "Upload Media File"], ["url", "Use Media URL(s)"], ["text", "Text-Only Post"]] as [Method, string][]).map(([m, label]) => (
                 <label key={m} className="flex items-center gap-2 text-sm text-slate-700 dark:text-slate-300 cursor-pointer">
-                  <input type="radio" name="method" checked={method === m} onChange={() => setMethod(m)} className="accent-emerald-600" />
+                  <input type="radio" name="method" checked={method === m} onChange={() => setMethod(m)} className="accent-brand-600" />
                   {label}
                 </label>
               ))}
@@ -332,10 +332,10 @@ ${selected.map((p) => `  -F 'platform[]=${p}' \\`).join("\n")}${selected.length 
                 <span className="text-xs text-slate-400">Images, Videos or Documents (LinkedIn)</span>
               </div>
               <div className="flex items-center rounded-lg border border-slate-300 dark:border-slate-700 overflow-hidden">
-                <button onClick={() => fileInput.current?.click()} className="bg-slate-900 dark:bg-slate-700 px-4 py-2.5 text-xs font-bold uppercase tracking-wide text-white cursor-pointer">
+                <button onClick={() => fileInput.current?.click()} className="bg-slate-900 dark:bg-slate-700 px-4 py-2.5 text-xs font-bold text-white cursor-pointer">
                   Choose files
                 </button>
-                <span className="px-3 text-sm text-slate-500 dark:text-slate-400 truncate">
+                <span className="px-3 text-sm text-slate-600 dark:text-slate-400 truncate">
                   {files.length ? files.map((f) => f.name).join(", ") : "No file chosen"}
                 </span>
                 <input ref={fileInput} type="file" multiple accept="video/*,image/*,.pdf,.ppt,.pptx,.doc,.docx" className="hidden"
@@ -347,10 +347,10 @@ ${selected.map((p) => `  -F 'platform[]=${p}' \\`).join("\n")}${selected.length 
             <div className="mt-5">
               <span className="label">Vertical video (9:16)</span>
               <div className="flex items-center rounded-lg border border-slate-300 dark:border-slate-700 overflow-hidden">
-                <button onClick={() => fileInput.current?.click()} className="bg-slate-900 dark:bg-slate-700 px-4 py-2.5 text-xs font-bold uppercase tracking-wide text-white cursor-pointer">
+                <button onClick={() => fileInput.current?.click()} className="bg-slate-900 dark:bg-slate-700 px-4 py-2.5 text-xs font-bold text-white cursor-pointer">
                   Choose video
                 </button>
-                <span className="px-3 text-sm text-slate-500 dark:text-slate-400 truncate">
+                <span className="px-3 text-sm text-slate-600 dark:text-slate-400 truncate">
                   {files[0]?.name ?? "No video chosen"}
                 </span>
                 <input ref={fileInput} type="file" accept="video/*" className="hidden"
@@ -359,7 +359,7 @@ ${selected.map((p) => `  -F 'platform[]=${p}' \\`).join("\n")}${selected.length 
                     setSelected(["tiktok", "instagram", "youtube"].filter((p) => connectedMap.has(p)));
                   }} />
               </div>
-              <p className="mt-1 text-xs text-slate-400">Auto-selects TikTok, Instagram Reels and YouTube Shorts.</p>
+              <p className="mt-1 text-xs text-slate-600 dark:text-slate-400">Auto-selects TikTok, Instagram Reels and YouTube Shorts.</p>
             </div>
           )}
           {method === "url" && (
@@ -383,13 +383,13 @@ ${selected.map((p) => `  -F 'platform[]=${p}' \\`).join("\n")}${selected.length 
               </div>
             </div>
             <div className="mt-2 flex items-center gap-3 text-xs">
-              <span className="font-semibold text-slate-500 dark:text-slate-400">AI copy:</span>
-              <button onClick={generateAI} disabled={aiBusy} className="rounded-md bg-emerald-50 dark:bg-emerald-950 px-2.5 py-1 font-medium text-emerald-700 dark:text-emerald-300 hover:bg-emerald-100 dark:hover:bg-emerald-900 transition-colors cursor-pointer disabled:opacity-50">
-                {aiBusy ? "Generating…" : "✦ Generate now"}
+              <span className="font-semibold text-slate-600 dark:text-slate-400">AI copy:</span>
+              <button onClick={generateAI} disabled={aiBusy} className="rounded-md bg-brand-50 dark:bg-brand-950 px-2.5 py-1 font-medium text-brand-700 dark:text-brand-300 hover:bg-brand-100 dark:hover:bg-brand-900 transition-colors cursor-pointer">
+                {aiBusy ? "Generating…" : "Generate now"}
               </button>
               <span className="text-slate-400">Improves your title, writes a caption and suggests hashtags.</span>
             </div>
-            <p className="mt-3 text-xs text-slate-400 leading-relaxed">
+            <p className="mt-3 text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
               This {titleLabel} is a global field used across all platforms during upload. By default it also
               serves as the description/caption when a platform-specific description is not provided.
               Mind that each network has different character limits and rules — you can override per
@@ -422,20 +422,20 @@ ${selected.map((p) => `  -F 'platform[]=${p}' \\`).join("\n")}${selected.length 
                 <EmojiPicker onPick={addEmoji(setFirstComment)} />
               </div>
             </div>
-            <p className="mt-1 text-xs text-slate-400">
+            <p className="mt-1 text-xs text-slate-600 dark:text-slate-400">
               Works on: Instagram, Facebook, Threads, Bluesky, Reddit, X, YouTube, and LinkedIn.
             </p>
           </div>
         </section>
 
         {/* Platform-specific settings */}
-        <section className="card p-6">
+        <section className="card p-5">
           <div className="flex items-center justify-between">
             <div>
               <h2 className="text-lg font-bold text-slate-900 dark:text-white">Platform-specific settings</h2>
-              <p className="text-sm text-slate-500 dark:text-slate-400">Enable each network and fine-tune channel options.</p>
+              <p className="text-sm text-slate-600 dark:text-slate-400">Enable each network and fine-tune channel options.</p>
             </div>
-            <span className="rounded-full bg-slate-100 dark:bg-slate-800 px-2.5 py-0.5 text-xs text-slate-500 dark:text-slate-400">
+            <span className="shrink-0 whitespace-nowrap text-xs text-slate-600 dark:text-slate-400">
               {selected.length ? `${selected.length} selected` : "None selected"}
             </span>
           </div>
@@ -453,7 +453,7 @@ ${selected.map((p) => `  -F 'platform[]=${p}' \\`).join("\n")}${selected.length 
                   : "Post caption/message platforms separately from titled platforms (YouTube, Reddit, blogs)"
                 : undefined;
               return (
-                <div key={pl.id} title={reason} className={`rounded-xl border p-3 transition-colors ${isSelected ? "border-emerald-400 dark:border-emerald-600 bg-emerald-50/50 dark:bg-emerald-950/40" : "border-slate-200 dark:border-slate-800"} ${disabled ? "opacity-60" : ""}`}>
+                <div key={pl.id} title={reason} className={`rounded-xl border p-3 transition-colors ${isSelected ? "border-brand-400 dark:border-brand-600 bg-brand-50/50 dark:bg-brand-950/40" : "border-slate-200 dark:border-slate-800"} ${disabled ? "border-dashed" : ""}`}>
                   <div className="flex items-center justify-between gap-2">
                     <button
                       onClick={() => !disabled && toggle(pl.id)}
@@ -473,7 +473,7 @@ ${selected.map((p) => `  -F 'platform[]=${p}' \\`).join("\n")}${selected.length 
                         <button
                           onClick={() => setExpandedPlatform(expandedPlatform === pl.id ? null : pl.id)}
                           aria-label={`${pl.name} settings`}
-                          className="text-slate-400 hover:text-emerald-600 cursor-pointer"
+                          className="text-slate-400 hover:text-brand-600 cursor-pointer"
                         >
                           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                             <circle cx="12" cy="12" r="3" />
@@ -487,13 +487,13 @@ ${selected.map((p) => `  -F 'platform[]=${p}' \\`).join("\n")}${selected.length 
                         disabled={disabled}
                         onChange={() => toggle(pl.id)}
                         aria-label={`Select ${pl.name}`}
-                        className="h-4 w-4 accent-emerald-600 cursor-pointer"
+                        className="h-4 w-4 accent-brand-600 cursor-pointer"
                       />
                     </span>
                   </div>
                   {expandedPlatform === pl.id && acc && (
                     <div className="mt-3 space-y-2 border-t border-slate-100 dark:border-slate-800 pt-3">
-                      <label className="block text-xs font-medium text-slate-500 dark:text-slate-400">
+                      <label className="block text-xs font-medium text-slate-600 dark:text-slate-400">
                         {pl.id}_title <span className="text-slate-300">(max {pl.titleMax})</span>
                         <input
                           className="input mt-1 text-xs"
@@ -502,7 +502,7 @@ ${selected.map((p) => `  -F 'platform[]=${p}' \\`).join("\n")}${selected.length 
                           onChange={(e) => setOverrides({ ...overrides, [`${pl.id}_title`]: e.target.value })}
                         />
                       </label>
-                      <label className="block text-xs font-medium text-slate-500 dark:text-slate-400">
+                      <label className="block text-xs font-medium text-slate-600 dark:text-slate-400">
                         {pl.id}_description
                         <input
                           className="input mt-1 text-xs"
@@ -518,7 +518,7 @@ ${selected.map((p) => `  -F 'platform[]=${p}' \\`).join("\n")}${selected.length 
                         const ov = mediaOverrides[pl.id];
                         return (
                           <div className="border-t border-slate-100 dark:border-slate-800 pt-2">
-                            <label className="flex items-center gap-2 text-xs font-medium text-slate-500 dark:text-slate-400 cursor-pointer">
+                            <label className="flex items-center gap-2 text-xs font-medium text-slate-600 dark:text-slate-400 cursor-pointer">
                               <input
                                 type="checkbox"
                                 checked={Boolean(ov)}
@@ -530,7 +530,7 @@ ${selected.map((p) => `  -F 'platform[]=${p}' \\`).join("\n")}${selected.length 
                                     return next;
                                   })
                                 }
-                                className="accent-emerald-600"
+                                className="accent-brand-600"
                               />
                               Use different media for {pl.name}
                             </label>
@@ -541,8 +541,8 @@ ${selected.map((p) => `  -F 'platform[]=${p}' \\`).join("\n")}${selected.length 
                                     <button
                                       key={t}
                                       onClick={() => setMediaOverrides((m) => ({ ...m, [pl.id]: { ...m[pl.id], type: t } }))}
-                                      className={`rounded-md px-2.5 py-0.5 text-[11px] font-semibold capitalize transition-colors cursor-pointer ${
-                                        ov.type === t ? "bg-emerald-600 text-white" : "text-slate-500 dark:text-slate-400"
+                                      className={`rounded-md px-2.5 py-0.5 text-xs font-semibold capitalize transition-colors cursor-pointer ${
+                                        ov.type === t ? "bg-brand-600 text-white" : "text-slate-600 dark:text-slate-400"
                                       }`}
                                     >
                                       {t}
@@ -571,24 +571,24 @@ ${selected.map((p) => `  -F 'platform[]=${p}' \\`).join("\n")}${selected.length 
         </section>
 
         {/* Scheduling & submission */}
-        <section className="card p-6">
+        <section className="card p-5">
           <div className="flex items-center justify-between">
             <div>
               <h2 className="text-lg font-bold text-slate-900 dark:text-white">Scheduling &amp; submission</h2>
-              <p className="text-sm text-slate-500 dark:text-slate-400">Choose when to publish and finalize the request.</p>
+              <p className="text-sm text-slate-600 dark:text-slate-400">Choose when to publish and finalize the request.</p>
             </div>
-            <span className="rounded-full bg-slate-100 dark:bg-slate-800 px-2.5 py-0.5 text-xs text-slate-500 dark:text-slate-400 capitalize">
+            <span className="shrink-0 whitespace-nowrap text-xs text-slate-600 dark:text-slate-400 capitalize">
               {submission === "now" ? "Immediate" : submission}
             </span>
           </div>
 
           <div className="mt-4 space-y-3">
             <label className="flex items-start gap-2.5 text-sm cursor-pointer">
-              <input type="radio" name="submission" checked={submission === "now"} onChange={() => setSubmission("now")} className="mt-1 accent-emerald-600" />
+              <input type="radio" name="submission" checked={submission === "now"} onChange={() => setSubmission("now")} className="mt-1 accent-brand-600" />
               <span className="text-slate-700 dark:text-slate-300"><strong>Post immediately</strong></span>
             </label>
             <label className="flex items-start gap-2.5 text-sm cursor-pointer">
-              <input type="radio" name="submission" checked={submission === "schedule"} onChange={() => setSubmission("schedule")} className="mt-1 accent-emerald-600" />
+              <input type="radio" name="submission" checked={submission === "schedule"} onChange={() => setSubmission("schedule")} className="mt-1 accent-brand-600" />
               <span className="text-slate-700 dark:text-slate-300"><strong>Schedule Post</strong></span>
             </label>
             {submission === "schedule" && (
@@ -601,7 +601,7 @@ ${selected.map((p) => `  -F 'platform[]=${p}' \\`).join("\n")}${selected.length 
                       key={p.label}
                       type="button"
                       onClick={() => setScheduledAt(toLocalInput(p.get()))}
-                      className="rounded-full border border-slate-200 dark:border-slate-700 px-2.5 py-2 sm:py-1 text-xs font-medium text-slate-600 dark:text-slate-300 hover:border-emerald-400 hover:text-emerald-700 dark:hover:border-emerald-600 dark:hover:text-emerald-300 transition-colors cursor-pointer"
+                      className="rounded-full border border-slate-200 dark:border-slate-700 px-2.5 py-2 sm:py-1 text-xs font-medium text-slate-600 dark:text-slate-300 hover:border-brand-400 hover:text-brand-700 dark:hover:border-brand-600 dark:hover:text-brand-300 transition-colors cursor-pointer"
                     >
                       {p.label}
                     </button>
@@ -617,7 +617,7 @@ ${selected.map((p) => `  -F 'platform[]=${p}' \\`).join("\n")}${selected.length 
                         That time is in the past — pick a future time.
                       </p>
                     ) : (
-                      <p className="mt-1 text-xs font-medium text-emerald-700 dark:text-emerald-300">
+                      <p className="mt-1 text-xs font-medium text-brand-700 dark:text-brand-300">
                         Publishes{" "}
                         {new Date(scheduledAt).toLocaleString(undefined, {
                           weekday: "short",
@@ -630,28 +630,28 @@ ${selected.map((p) => `  -F 'platform[]=${p}' \\`).join("\n")}${selected.length 
                       </p>
                     )
                   ) : (
-                    <p className="mt-1 text-xs text-slate-400">
+                    <p className="mt-1 text-xs text-slate-600 dark:text-slate-400">
                       Tap a preset or pick a date and time.
                     </p>
                   )}
                 </div>
-                <p className="mt-1 text-xs text-slate-400">
+                <p className="mt-1 text-xs text-slate-600 dark:text-slate-400">
                   Times are in your timezone ({Intl.DateTimeFormat().resolvedOptions().timeZone}).
                 </p>
               </div>
             )}
             <label className="flex items-start gap-2.5 text-sm cursor-pointer">
-              <input type="radio" name="submission" checked={submission === "queue"} onChange={() => setSubmission("queue")} className="mt-1 accent-emerald-600" />
+              <input type="radio" name="submission" checked={submission === "queue"} onChange={() => setSubmission("queue")} className="mt-1 accent-brand-600" />
               <span className="text-slate-700 dark:text-slate-300">
                 <strong>Add to Queue</strong>
                 <span className="block text-xs text-slate-400">
                   Automatically schedule to your next available queue slot.{" "}
-                  <Link href="/calendar/queue" className="text-emerald-600 dark:text-emerald-400 underline">Configure queue</Link>
+                  <Link href="/calendar/queue" className="text-brand-600 dark:text-brand-400 underline">Configure queue</Link>
                 </span>
               </span>
             </label>
             <label className="flex items-start gap-2.5 text-sm cursor-pointer">
-              <input type="radio" name="submission" checked={submission === "draft"} onChange={() => setSubmission("draft")} className="mt-1 accent-emerald-600" />
+              <input type="radio" name="submission" checked={submission === "draft"} onChange={() => setSubmission("draft")} className="mt-1 accent-brand-600" />
               <span className="text-slate-700 dark:text-slate-300"><strong>Save as Draft</strong></span>
             </label>
           </div>
@@ -685,7 +685,7 @@ ${selected.map((p) => `  -F 'platform[]=${p}' \\`).join("\n")}${selected.length 
                   : `Schedule ${typeLabel} for ${selected.length} Platform${selected.length === 1 ? "" : "s"}`}
           </button>
           {mediaMissing && (
-            <p className="mt-2 text-center text-xs font-medium text-amber-600 dark:text-amber-400">
+            <p className="mt-2 text-center text-xs font-medium text-amber-700 dark:text-amber-400">
               Attach a media file (or media URL) before {submission === "now" ? "publishing" : "scheduling"}.
             </p>
           )}
@@ -693,27 +693,27 @@ ${selected.map((p) => `  -F 'platform[]=${p}' \\`).join("\n")}${selected.length 
       </div>
 
       {/* Right rail: preview + cURL */}
-      <div className="space-y-4">
-        <section className="card p-5 lg:sticky lg:top-20">
+      <div className="space-y-4 lg:sticky lg:top-4 lg:self-start">
+        <section className="card p-5">
           <h3 className="text-sm font-bold text-slate-900 dark:text-white">Post preview</h3>
           <p className="mt-1 font-semibold text-slate-900 dark:text-white">{profile?.name ?? "—"}</p>
           <div className="mt-1 flex flex-wrap gap-1">
             {selected.length === 0 ? (
-              <span className="rounded bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 text-[11px] text-slate-500 dark:text-slate-400">No platforms selected</span>
+              <span className="text-xs text-slate-600 dark:text-slate-400">No platforms selected</span>
             ) : (
               selected.map((p) => (
-                <span key={p} className="flex items-center gap-1 rounded bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 text-[11px] text-slate-600 dark:text-slate-300">
+                <span key={p} className="flex items-center gap-1 rounded bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 text-xs text-slate-600 dark:text-slate-300">
                   <PlatformIcon platform={p} size={11} /> {PLATFORM_MAP[p]?.name}
                 </span>
               ))
             )}
           </div>
-          <p className="mt-2 text-xs text-slate-400">
+          <p className="mt-2 text-xs text-slate-600 dark:text-slate-400">
             {submission === "now" ? "Post immediately" : submission === "queue" ? "Queued to next slot" : submission === "draft" ? "Draft" : scheduledAt ? `Scheduled ${new Date(scheduledAt).toLocaleString(undefined, { weekday: "short", day: "numeric", month: "short", hour: "numeric", minute: "2-digit" })}` : "Scheduled"}
             {" · "}{preview.mediaSummary}
           </p>
           <div className="mt-3 border-t border-slate-100 dark:border-slate-800 pt-3">
-            <p className="text-[10px] font-semibold uppercase tracking-wide text-slate-400">Title</p>
+            <p className="text-xs font-semibold text-slate-600 dark:text-slate-400">Title</p>
             <p className="text-sm text-slate-700 dark:text-slate-200 break-words">
               {title || <span className="italic text-slate-400">No title set</span>}
             </p>
@@ -730,7 +730,7 @@ ${selected.map((p) => `  -F 'platform[]=${p}' \\`).join("\n")}${selected.length 
                   <svg className="mx-auto text-slate-300 dark:text-slate-600" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
                     <rect x="3" y="3" width="18" height="18" rx="2" /><circle cx="8.5" cy="8.5" r="1.5" /><path d="m21 15-5-5L5 21" />
                   </svg>
-                  <p className="mt-2 text-xs text-slate-400">Add media to see preview</p>
+                  <p className="mt-2 text-xs text-slate-600 dark:text-slate-400">Add media to see preview</p>
                 </>
               )}
             </div>
@@ -739,7 +739,7 @@ ${selected.map((p) => `  -F 'platform[]=${p}' \\`).join("\n")}${selected.length 
           {/* Per-platform adaptation preview */}
           {selected.length > 0 && (title || description) && (
             <div className="mt-4 border-t border-slate-100 dark:border-slate-800 pt-3">
-              <p className="text-[10px] font-semibold uppercase tracking-wide text-slate-400">Auto-adapted per platform</p>
+              <p className="text-xs font-semibold text-slate-600 dark:text-slate-400">Auto-adapted per platform</p>
               <ul className="mt-2 space-y-2">
                 {selected.slice(0, 5).map((p) => {
                   const adapted = adaptContent(p, { type: postType, title, description: effectiveDescription, firstComment, overrides });
@@ -752,9 +752,9 @@ ${selected.map((p) => `  -F 'platform[]=${p}' \\`).join("\n")}${selected.length 
                           {graphemeLength(adapted.title)}/{def.titleMax}
                         </span>
                       </p>
-                      <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400 break-words line-clamp-2">{adapted.title}</p>
+                      <p className="mt-0.5 text-xs text-slate-600 dark:text-slate-400 break-words line-clamp-2">{adapted.title}</p>
                       {adapted.warnings.map((w) => (
-                        <p key={w} className="mt-0.5 text-[10px] text-amber-600 dark:text-amber-400">⚠ {w}</p>
+                        <p key={w} className="mt-0.5 text-xs text-amber-700 dark:text-amber-400">{w}</p>
                       ))}
                     </li>
                   );

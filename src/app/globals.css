@@ -3,28 +3,44 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --background: #f3f7f6;
-  --foreground: #0b1220;
+  --background: #f4f8ff;
+  --foreground: #0e1a33;
 }
 
 .dark {
-  --background: #050a14;
-  --foreground: #e6edf7;
+  --background: #070f22;
+  --color-slate-950: #070f22;
+  --color-slate-900: #0f1c38;
+  --foreground: #e9f0fb;
+}
+
+/* Brand blue, shared with exams.tertiaryinfotech.com. Green is for success only. */
+@theme {
+  --color-brand-50: #eff5ff;
+  --color-brand-100: #dbe8ff;
+  --color-brand-200: #bfd6ff;
+  --color-brand-300: #93b9ff;
+  --color-brand-400: #6fa3ff;
+  --color-brand-500: #2f6df6;
+  --color-brand-600: #1d5bf0;
+  --color-brand-700: #1748c4;
+  --color-brand-800: #163a99;
+  --color-brand-900: #15306f;
+  --color-brand-950: #0c1f4a;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --color-primary: #22c55e;
+  --color-primary: #1d5bf0;
   --font-sans: var(--font-grotesk);
   --font-mono: var(--font-jbmono);
 }
 
 /* Two palette steps are too faint as small text on white (slate-400 is 2.6:1,
-   emerald-600 is 3.8:1). Darkened here so every page meets 4.5:1 in light. */
+   brand-600 is 3.8:1). Darkened here so every page meets 4.5:1 in light. */
 html:not(.dark) {
   --color-slate-400: #64748b;
-  --color-emerald-600: #047857;
 }
 
 html {
@@ -56,13 +72,13 @@ code, pre, kbd {
   @apply bg-white dark:bg-white/[0.04] dark:backdrop-blur rounded-2xl border border-slate-200 dark:border-white/10 shadow-sm dark:shadow-none;
 }
 .btn-primary {
-  @apply inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-500 px-4 py-2 text-sm font-bold text-slate-950 transition duration-150 active:scale-[0.98] hover:bg-emerald-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-500 disabled:opacity-50 disabled:pointer-events-none cursor-pointer;
+  @apply inline-flex items-center justify-center gap-2 rounded-xl bg-brand-600 px-4 py-2 text-sm font-bold text-white transition duration-150 active:scale-[0.98] hover:bg-brand-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500 cursor-pointer disabled:cursor-not-allowed disabled:bg-slate-200 disabled:text-slate-600 dark:disabled:bg-slate-800 dark:disabled:text-slate-300;
 }
 .btn-secondary {
-  @apply inline-flex items-center justify-center gap-2 rounded-xl border border-slate-300 dark:border-white/15 bg-white dark:bg-white/5 px-4 py-2 text-sm font-semibold text-slate-700 dark:text-slate-200 transition-colors duration-200 hover:bg-slate-50 dark:hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-500 cursor-pointer;
+  @apply inline-flex items-center justify-center gap-2 rounded-xl border border-slate-300 dark:border-white/15 bg-white dark:bg-white/5 px-4 py-2 text-sm font-semibold text-slate-700 dark:text-slate-200 transition-colors duration-200 hover:bg-slate-50 dark:hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500 cursor-pointer disabled:cursor-not-allowed disabled:border-slate-200 disabled:bg-slate-100 disabled:text-slate-600 dark:disabled:border-white/10 dark:disabled:bg-slate-800 dark:disabled:text-slate-300;
 }
 .input {
-  @apply w-full rounded-xl border border-slate-300 dark:border-white/15 bg-white dark:bg-white/5 px-3 py-2 text-sm text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/25 outline-none transition-colors;
+  @apply w-full rounded-xl border border-slate-300 dark:border-white/15 bg-white dark:bg-white/5 px-3 py-2 text-sm text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:border-brand-500 focus:ring-2 focus:ring-brand-500/25 outline-none transition-colors;
 }
 .label {
   @apply block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1;
@@ -82,7 +98,7 @@ code, pre, kbd {
   100% { opacity: 1; transform: none; }
 }
 @keyframes word-on {
-  0%, 24% { background: #10b981; color: #04261b; }
+  0%, 24% { background: #1d5bf0; color: #ffffff; }
   25%, 100% { background: transparent; color: inherit; }
 }
 @keyframes playhead { from { transform: scaleX(0); } to { transform: scaleX(1); } }
@@ -94,3 +110,36 @@ code, pre, kbd {
 .anim-playhead { transform-origin: left; animation: playhead 6s linear infinite; }
 .anim-word { border-radius: 4px; padding: 0 4px; animation: word-on 2.4s linear infinite; }
 .anim-sweep { animation: sweep 1.4s ease-in-out infinite; }
+
+/* Pale blue hero with a fine dot grid. */
+.hero-sky {
+  background:
+    radial-gradient(circle at 1px 1px, rgba(29, 91, 240, 0.13) 1px, transparent 0) 0 0 / 22px 22px,
+    linear-gradient(115deg, #dbe8ff, #eff5ff 45%, #cfe6ff);
+}
+.dark .hero-sky {
+  background:
+    radial-gradient(circle at 1px 1px, rgba(147, 185, 255, 0.1) 1px, transparent 0) 0 0 / 22px 22px,
+    linear-gradient(115deg, #0f1c38, #0a1530 45%, #102a5c);
+}
+
+/* Sections rise as they scroll in, where the browser supports it. */
+@keyframes rise { from { opacity: 0; translate: 0 24px; } to { opacity: 1; translate: 0 0; } }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .rise { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 45%; }
+  }
+}
+
+/* Posty: hops, blinks and waves. Separate properties, so hover never fights a loop. */
+@keyframes posty-hop { 0%, 86%, 100% { translate: 0 0; scale: 1 1; } 89% { scale: 1.05 0.93; } 93% { translate: 0 -9px; scale: 0.98 1.03; } 97% { translate: 0 0; scale: 1.03 0.96; } }
+@keyframes posty-blink { 0%, 93%, 100% { scale: 1 1; } 96% { scale: 1 0.1; } }
+@keyframes posty-wave { 0%, 60%, 100% { rotate: 0deg; } 66%, 78% { rotate: 28deg; } 72%, 84% { rotate: -8deg; } }
+.posty svg { overflow: visible; filter: drop-shadow(0 6px 12px rgba(29, 91, 240, 0.3)); }
+.posty-body { transform-origin: 60px 122px; animation: posty-hop 6s ease-in-out infinite; }
+.posty-eyes { transform-origin: 60px 56px; animation: posty-blink 4.3s linear infinite; }
+.posty-wing { transform-origin: 24px 64px; animation: posty-wave 5s ease-in-out infinite; }
+.posty:hover .posty-wing { animation-duration: 1.4s; }
+@media (prefers-reduced-motion: reduce) {
+  .posty-body, .posty-eyes, .posty-wing { animation: none !important; }
+}

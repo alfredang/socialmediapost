@@ -114,10 +114,10 @@ export function ApiKeysClient({
   const uploadsLeft = Math.max(0, plan.uploads - usage.uploadsUsed);
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4">
       <div>
         <h1 className="text-3xl font-extrabold text-slate-900 dark:text-white">API Keys</h1>
-        <p className="mt-2 text-sm text-slate-500 dark:text-slate-400 max-w-2xl">
+        <p className="mt-2 text-sm text-slate-600 dark:text-slate-400 max-w-2xl">
           Generate and manage API keys to authenticate requests against the SocialPost API. Keep
           them secret — anyone with a key can post on your behalf.
         </p>
@@ -160,18 +160,18 @@ export function ApiKeysClient({
       )}
 
       {/* Keys table */}
-      <section className="card p-6">
+      <section className="card p-5">
         <div className="flex items-center justify-between">
           <div>
             <h2 className="text-xl font-bold text-slate-900 dark:text-white">Your API keys</h2>
-            <p className="text-sm text-slate-500 dark:text-slate-400">Manage your authentication credentials.</p>
+            <p className="text-sm text-slate-600 dark:text-slate-400">Manage your authentication credentials.</p>
           </div>
           <button onClick={createKey} className="btn-primary">+ Create Key</button>
         </div>
         <div className="mt-4 overflow-x-auto">
           <table className="w-full min-w-[640px] text-left text-sm">
             <thead>
-              <tr className="border-b border-slate-200 dark:border-slate-800 text-xs font-semibold uppercase tracking-wide text-slate-400">
+              <tr className="border-b border-slate-200 dark:border-slate-800 text-xs font-semibold text-slate-400">
                 <th className="py-2.5 pr-4">Name</th>
                 <th className="py-2.5 pr-4">Status</th>
                 <th className="py-2.5 pr-4">Key</th>
@@ -213,7 +213,7 @@ export function ApiKeysClient({
                         className="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 cursor-pointer"
                       >
                         {copied === k.id ? (
-                          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="text-emerald-500">
+                          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="text-brand-500">
                             <path d="M20 6 9 17l-5-5" />
                           </svg>
                         ) : (
@@ -225,7 +225,7 @@ export function ApiKeysClient({
                       </button>
                     </span>
                   </td>
-                  <td className="py-3 pr-4 text-slate-500 dark:text-slate-400">
+                  <td className="py-3 pr-4 text-slate-600 dark:text-slate-400">
                     <LocalDate value={k.createdAt} />
                   </td>
                   <td className="py-3">
@@ -248,9 +248,9 @@ export function ApiKeysClient({
         </div>
       </section>
 
-      <section id="mcp" className="card p-6">
+      <section id="mcp" className="card p-5">
         <h2 className="text-xl font-bold text-slate-900 dark:text-white">Post from Claude or Codex</h2>
-        <p className="mt-1 mb-4 max-w-2xl text-sm text-slate-500 dark:text-slate-400">
+        <p className="mt-1 mb-4 max-w-2xl text-sm text-slate-600 dark:text-slate-400">
           Connect SocialPost as an MCP server, then ask in plain words: &ldquo;Post launch.mp4 to YouTube,
           Instagram and TikTok tomorrow at 9am.&rdquo;
           {newKey ? " Your new key is already filled in below." : " Create a key above and it is filled in for you."}
@@ -259,50 +259,50 @@ export function ApiKeysClient({
       </section>
 
       {/* API usage */}
-      <section className="card p-6">
+      <section className="card p-5">
         <div className="flex items-center justify-between">
           <h2 className="flex items-center gap-2 text-xl font-bold text-slate-900 dark:text-white">
             API Usage
-            <span className="rounded-md bg-emerald-100 dark:bg-emerald-950 px-2 py-0.5 text-xs font-bold text-emerald-700 dark:text-emerald-300 uppercase">{plan.name}</span>
+            <span className="text-xs font-bold text-brand-700 dark:text-brand-300 capitalize">{plan.name}</span>
           </h2>
-          <Link href="/pricing" className="text-sm font-medium text-emerald-600 dark:text-emerald-400 hover:underline">View plans →</Link>
+          <Link href="/pricing" className="text-sm font-medium text-brand-600 dark:text-brand-400 hover:underline">View plans →</Link>
         </div>
         <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           <div className="rounded-xl border border-slate-200 dark:border-slate-800 p-4">
-            <p className="text-xs font-semibold uppercase tracking-wide text-slate-400">Uploads used</p>
+            <p className="text-xs font-semibold text-slate-600 dark:text-slate-400">Uploads used</p>
             <p className="mt-1 text-3xl font-extrabold text-slate-900 dark:text-white">
               {usage.uploadsUsed.toLocaleString()}
               <span className="text-lg font-bold text-slate-400"> / {plan.uploads.toLocaleString()}</span>
             </p>
-            <p className="text-xs text-slate-500 dark:text-slate-400">
+            <p className="text-xs text-slate-600 dark:text-slate-400">
               {uploadsLeft > 0 ? `${uploadsLeft.toLocaleString()} left this cycle` : "Quota reached — upgrade to continue"}
             </p>
           </div>
           <div className="rounded-xl border border-slate-200 dark:border-slate-800 p-4">
-            <p className="text-xs font-semibold uppercase tracking-wide text-slate-400">Monthly quota</p>
+            <p className="text-xs font-semibold text-slate-600 dark:text-slate-400">Monthly quota</p>
             <p className="mt-1 text-3xl font-extrabold text-slate-900 dark:text-white">{plan.uploads.toLocaleString()}</p>
-            <p className="text-xs text-slate-500 dark:text-slate-400">uploads / month on {plan.name}</p>
+            <p className="text-xs text-slate-600 dark:text-slate-400">uploads / month on {plan.name}</p>
           </div>
           <div className="rounded-xl border border-slate-200 dark:border-slate-800 p-4">
-            <p className="text-xs font-semibold uppercase tracking-wide text-slate-400">Time saved</p>
+            <p className="text-xs font-semibold text-slate-600 dark:text-slate-400">Time saved</p>
             <p className="mt-1 text-3xl font-extrabold text-slate-900 dark:text-white">
               {Math.floor(timeSavedMin / 60)}h {timeSavedMin % 60}m
             </p>
-            <p className="text-xs text-slate-500 dark:text-slate-400">Compared to manual posting</p>
+            <p className="text-xs text-slate-600 dark:text-slate-400">Compared to manual posting</p>
           </div>
         </div>
         <div className="mt-4">
-          <div className="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
+          <div className="flex items-center justify-between text-xs text-slate-600 dark:text-slate-400">
             <span>Upload Quota Usage</span>
             <span>{usage.uploadsUsed.toLocaleString()} / {plan.uploads.toLocaleString()} uploads</span>
           </div>
           <div className="mt-1 h-2 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
             <div
-              className={`h-full rounded-full transition-all ${uploadsLeft > 0 ? "bg-emerald-500" : "bg-red-500"}`}
+              className={`h-full rounded-full transition-all ${uploadsLeft > 0 ? "bg-brand-500" : "bg-red-500"}`}
               style={{ width: `${Math.min(100, (usage.uploadsUsed / plan.uploads) * 100)}%` }}
             />
           </div>
-          <p className="mt-2 text-xs text-slate-400">
+          <p className="mt-2 text-xs text-slate-600 dark:text-slate-400">
             Counts every published, scheduled or queued post this cycle — from the API and the dashboard alike.
             Drafts don&apos;t count. {usage.apiCalls.toLocaleString()} of these came through the API.
           </p>
@@ -310,13 +310,13 @@ export function ApiKeysClient({
       </section>
 
       {/* FFmpeg processing */}
-      <section className="card p-6">
+      <section className="card p-5">
         <div className="flex items-center justify-between">
           <h2 className="flex items-center gap-2 text-xl font-bold text-slate-900 dark:text-white">
             FFmpeg Video Processing
-            <span className="rounded-md bg-emerald-100 dark:bg-emerald-950 px-2 py-0.5 text-xs font-bold text-emerald-700 dark:text-emerald-300 uppercase">{plan.name}</span>
+            <span className="text-xs font-bold text-brand-700 dark:text-brand-300 capitalize">{plan.name}</span>
           </h2>
-          <Link href="/docs#ffmpeg" className="text-sm font-medium text-emerald-600 dark:text-emerald-400 hover:underline">Docs</Link>
+          <Link href="/docs#ffmpeg" className="text-sm font-medium text-brand-600 dark:text-brand-400 hover:underline">Docs</Link>
         </div>
         <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {[
@@ -326,20 +326,20 @@ export function ApiKeysClient({
             { label: "Total requests", value: String(usage.ffmpegRequests), sub: "Videos processed this month" },
           ].map((s) => (
             <div key={s.label} className="rounded-xl border border-slate-200 dark:border-slate-800 p-4">
-              <p className="text-xs font-semibold uppercase tracking-wide text-slate-400">{s.label}</p>
+              <p className="text-xs font-semibold text-slate-600 dark:text-slate-400">{s.label}</p>
               <p className={`mt-1 text-2xl font-extrabold ${s.accent ? "text-green-600 dark:text-green-400" : "text-slate-900 dark:text-white"}`}>{s.value}</p>
-              <p className="text-xs text-slate-500 dark:text-slate-400">{s.sub}</p>
+              <p className="text-xs text-slate-600 dark:text-slate-400">{s.sub}</p>
             </div>
           ))}
         </div>
         <div className="mt-4">
-          <div className="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
+          <div className="flex items-center justify-between text-xs text-slate-600 dark:text-slate-400">
             <span>Video Processing Usage</span>
             <span>{usage.ffmpegUsed.toFixed(1)} / {plan.ffmpegMinutes} min</span>
           </div>
           <div className="mt-1 h-2 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
             <div
-              className="h-full rounded-full bg-emerald-500 transition-all"
+              className="h-full rounded-full bg-brand-500 transition-all"
               style={{ width: `${Math.min(100, (usage.ffmpegUsed / plan.ffmpegMinutes) * 100)}%` }}
             />
           </div>
@@ -347,9 +347,9 @@ export function ApiKeysClient({
       </section>
 
       {/* Usage instructions */}
-      <section className="card p-6" id="usage">
+      <section className="card p-5" id="usage">
         <h2 className="text-xl font-bold text-slate-900 dark:text-white">Usage Instructions</h2>
-        <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
+        <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
           Use any of your active API keys in the{" "}
           <code className="rounded bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 font-mono text-xs">Authorization</code> header.
         </p>
@@ -359,7 +359,7 @@ export function ApiKeysClient({
               key={t}
               onClick={() => setSnippetTab(t)}
               className={`rounded-full px-5 py-1.5 text-sm font-medium transition-colors cursor-pointer ${
-                snippetTab === t ? "bg-emerald-600 text-white" : "text-slate-600 dark:text-slate-300"
+                snippetTab === t ? "bg-brand-600 text-white" : "text-slate-600 dark:text-slate-300"
               }`}
             >
               {t}
@@ -374,8 +374,8 @@ export function ApiKeysClient({
       {/* Parameters documentation */}
       <section>
         <h2 className="text-xl font-bold text-slate-900 dark:text-white">API Parameters Documentation</h2>
-        <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
-          For more details, see the <Link href="/docs" className="text-emerald-600 dark:text-emerald-400 underline">API Parameters Documentation</Link>.
+        <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
+          For more details, see the <Link href="/docs" className="text-brand-600 dark:text-brand-400 underline">API Parameters Documentation</Link>.
         </p>
         <div className="mt-4 grid gap-4 sm:grid-cols-2">
           {[
@@ -387,11 +387,11 @@ export function ApiKeysClient({
             <div key={p.name} className="card p-5">
               <div className="flex items-center gap-2">
                 <code className="font-mono text-sm font-semibold text-slate-900 dark:text-white">{p.name}</code>
-                <span className="rounded bg-red-50 dark:bg-red-950 px-1.5 py-0.5 text-[10px] font-semibold text-red-600 dark:text-red-400 border border-red-100 dark:border-red-900">required</span>
+                <span className="text-xs font-semibold text-red-600 dark:text-red-400">required</span>
               </div>
-              <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">{p.desc}</p>
+              <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">{p.desc}</p>
               {p.link && (
-                <Link href={p.link.href} className="mt-2 inline-block text-sm font-medium text-emerald-600 dark:text-emerald-400 hover:underline">
+                <Link href={p.link.href} className="mt-2 inline-block text-sm font-medium text-brand-600 dark:text-brand-400 hover:underline">
                   {p.link.label}
                 </Link>
               )}
@@ -401,9 +401,9 @@ export function ApiKeysClient({
       </section>
 
       {/* Video format requirements */}
-      <section className="card p-6">
+      <section className="card p-5">
         <h2 className="text-xl font-bold text-slate-900 dark:text-white">Video Format Requirements</h2>
-        <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">Platform-specific limits for uploaded video files.</p>
+        <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">Platform-specific limits for uploaded video files.</p>
         <div className="mt-4 flex flex-wrap gap-1 border-b border-slate-200 dark:border-slate-800">
           {Object.keys(VIDEO_REQUIREMENTS).map((k) => (
             <button
@@ -411,8 +411,8 @@ export function ApiKeysClient({
               onClick={() => setReqTab(k)}
               className={`rounded-t-lg px-4 py-2 text-sm font-medium transition-colors cursor-pointer ${
                 reqTab === k
-                  ? "bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 border-b-2 border-emerald-600"
-                  : "text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200"
+                  ? "bg-brand-50 dark:bg-brand-950 text-brand-700 dark:text-brand-300 border-b-2 border-brand-600"
+                  : "text-slate-600 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200"
               }`}
             >
               {PLATFORM_MAP[k]?.name ?? k}
@@ -425,7 +425,7 @@ export function ApiKeysClient({
               {VIDEO_REQUIREMENTS[reqTab].rows.map(([k, v]) => (
                 <tr key={k} className="border-b border-slate-100 dark:border-slate-800">
                   <td className="py-2.5 pr-6 font-medium text-slate-700 dark:text-slate-300 w-48">{k}</td>
-                  <td className="py-2.5 text-slate-500 dark:text-slate-400">{v}</td>
+                  <td className="py-2.5 text-slate-600 dark:text-slate-400">{v}</td>
                 </tr>
               ))}
             </tbody>
@@ -434,7 +434,7 @@ export function ApiKeysClient({
       </section>
 
       <div className="text-sm">
-        <Link href="/connected-apps" className="text-emerald-600 dark:text-emerald-400 font-medium hover:underline">
+        <Link href="/connected-apps" className="text-brand-600 dark:text-brand-400 font-medium hover:underline">
           Connected Apps (OAuth / MCP integrations) →
         </Link>
       </div>

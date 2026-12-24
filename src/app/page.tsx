@@ -1,6 +1,6 @@
 import Link from "next/link";
-import { Logo } from "@/components/Logo";
-import { ThemeToggle } from "@/components/ThemeToggle";
+import { ChatMascot } from "@/components/ChatMascot";
+import { PublicHeader } from "@/components/PublicHeader";
 import { Footer } from "@/components/Footer";
 import { McpConnect } from "@/components/McpConnect";
 import { PlatformIcon } from "@/components/PlatformIcon";
@@ -39,148 +39,157 @@ const PER_CHANNEL = [
   },
 ];
 
+const SDKS = [
+  { name: "Python", dir: "python", does: "SocialPostClient for scripts and back ends" },
+  { name: "Node.js", dir: "node", does: "No dependencies, Node 18 or later" },
+  { name: "n8n", dir: "n8n", does: "A node, plus ready-made workflows" },
+  { name: "VS Code", dir: "vscode", does: "Post a selection or file from the editor" },
+];
+
+const H2 = "text-balance text-3xl font-bold tracking-tight text-slate-950 dark:text-white sm:text-4xl";
+
 export default async function LandingPage() {
   const signedIn = Boolean(await getSessionAccountId());
   const start = signedIn ? "/video" : "/login";
   const baseUrl = process.env.PUBLIC_BASE_URL?.replace(/\/$/, "") || "https://socialmediapost.tertiaryinfotech.com";
-  const link = "transition-colors hover:text-emerald-600 dark:hover:text-emerald-400";
 
   return (
-    <div className="flex min-h-screen flex-col bg-white dark:bg-slate-950">
-      <header className="sticky top-0 z-40 border-b border-emerald-950/10 bg-[#e4f5ec]/90 backdrop-blur dark:border-white/10 dark:bg-slate-950/80">
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4">
-          <Logo href="/" />
-          <nav className="hidden items-center gap-7 text-sm font-medium text-slate-700 dark:text-slate-300 md:flex" aria-label="Landing">
-            <a href="#channels" className={link}>Channels</a>
-            <a href="#agents" className={link}>Claude and Codex</a>
-            <a href="#api" className={link}>API</a>
-            <a href="#pricing" className={link}>Pricing</a>
-          </nav>
-          <div className="flex items-center gap-2">
-            <ThemeToggle />
-            {signedIn ? (
-              <Link href="/video" className="btn-primary">Post a video</Link>
-            ) : (
-              <>
-                <Link href="/login" className="hidden px-3 py-2 text-sm font-semibold text-slate-800 hover:text-emerald-600 dark:text-slate-200 sm:block">Sign in</Link>
-                <Link href="/login" className="btn-primary">Start free</Link>
-              </>
-            )}
-          </div>
-        </div>
-      </header>
+    <div className="flex min-h-screen flex-col">
+      <PublicHeader />
 
       <main className="flex-1">
-        <section className="overflow-hidden bg-[#e4f5ec] dark:bg-slate-900">
-          <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 py-14 lg:grid-cols-[1fr_520px] lg:py-20">
+        <section className="hero-sky overflow-hidden">
+          <div className="mx-auto grid max-w-7xl items-center gap-8 px-4 py-6 lg:grid-cols-[minmax(0,1fr)_520px] lg:py-8">
             <div>
-              <h1 className="max-w-xl text-balance text-5xl font-bold leading-[1.04] tracking-[-0.03em] text-slate-950 dark:text-white sm:text-6xl">
+              <h1 className="max-w-2xl text-balance text-5xl font-bold leading-[1.04] tracking-[-0.03em] text-slate-950 dark:text-white sm:text-6xl xl:text-7xl">
                 Post one video to YouTube, Instagram and TikTok
               </h1>
-              <p className="mt-6 max-w-md text-lg leading-relaxed text-slate-700 dark:text-slate-300">
+              <p className="mt-4 max-w-lg text-lg leading-relaxed text-slate-700 dark:text-slate-300">
                 Drop the file in, write one caption and press publish. SocialPost fits it to each
                 channel and gives you the links.
               </p>
-              <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
+              <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
                 <Link href={start} className="btn-primary px-7 py-3.5 text-base">Post your first video</Link>
-                <a href="#agents" className="font-semibold text-slate-900 underline decoration-emerald-500 decoration-2 underline-offset-4 hover:text-emerald-600 dark:text-white">
+                <a href="#agents" className="font-semibold text-slate-900 underline decoration-brand-500 decoration-2 underline-offset-4 hover:text-brand-600 dark:text-white">
                   Post from Claude or Codex
                 </a>
               </div>
-              <p className="mt-5 text-sm text-slate-600 dark:text-slate-400">Free for {PLANS[0].uploadsPerMonth} posts a month. No card needed.</p>
+              <p className="mt-4 text-sm text-slate-700 dark:text-slate-300">Free for {PLANS[0].uploadsPerMonth} posts a month. No card needed.</p>
             </div>
             <ClipStage />
           </div>
         </section>
 
-        <section id="channels" className="scroll-mt-16 py-20">
-          <div className="mx-auto max-w-6xl px-4">
-            <h2 className="max-w-2xl text-3xl font-bold tracking-tight text-slate-950 dark:text-white sm:text-4xl">
-              You write it once. Each channel gets its own version.
-            </h2>
-            <div className="mt-10 border-t border-slate-200 dark:border-white/10">
+        <section id="channels" className="scroll-mt-16 bg-white py-6 dark:bg-slate-950 lg:py-8">
+          <div className="rise mx-auto grid max-w-7xl gap-6 px-4 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-10">
+            <div className="flex flex-col justify-between gap-5">
+              <h2 className={H2}>You write it once. Each channel gets its own version.</h2>
+              <div>
+                <p className="font-semibold text-slate-900 dark:text-white">Also connects to</p>
+                <ul className="mt-3 grid grid-cols-2 gap-x-4 gap-y-2.5 sm:grid-cols-3">
+                  {NETWORKS.filter((p) => !PER_CHANNEL.some((c) => c.id === p.id)).map((p) => (
+                    <li key={p.id} className="flex items-center gap-2 text-slate-700 dark:text-slate-300">
+                      <PlatformIcon platform={p.id} size={18} /> {p.name}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+            <div className="divide-y divide-brand-200 border-y border-brand-200 dark:divide-white/10 dark:border-white/10">
               {PER_CHANNEL.map((c) => (
-                <div key={c.id} className="grid gap-x-8 gap-y-2 border-b border-slate-200 py-6 dark:border-white/10 md:grid-cols-[200px_1fr_300px]">
+                <div key={c.id} className="group grid gap-x-6 gap-y-1 py-4 sm:grid-cols-[150px_minmax(0,1fr)]">
                   <h3 className="flex items-center gap-3 text-xl font-bold text-slate-950 dark:text-white">
-                    <PlatformIcon platform={c.id} size={26} /> {c.name}
+                    <span className="transition duration-200 group-hover:-rotate-6 group-hover:scale-110"><PlatformIcon platform={c.id} size={26} /></span> {c.name}
                   </h3>
-                  <p className="text-slate-700 dark:text-slate-300">{c.does}</p>
-                  <p className="text-slate-600 dark:text-slate-400">
-                    <span className="font-semibold text-slate-900 dark:text-white">You choose: </span>
-                    {c.choose.charAt(0).toLowerCase() + c.choose.slice(1)}
+                  <p className="text-slate-700 dark:text-slate-300">
+                    {c.does}
+                    <span className="mt-1 block">
+                      <span className="font-semibold text-slate-900 dark:text-white">You choose: </span>
+                      {c.choose.charAt(0).toLowerCase() + c.choose.slice(1)}
+                    </span>
                   </p>
                 </div>
               ))}
             </div>
-            <p className="mt-10 font-semibold text-slate-900 dark:text-white">Also connects to</p>
-            <ul className="mt-4 flex flex-wrap gap-x-7 gap-y-4">
-              {NETWORKS.filter((p) => !PER_CHANNEL.some((c) => c.id === p.id)).map((p) => (
-                <li key={p.id} className="flex items-center gap-2 text-slate-700 dark:text-slate-300">
-                  <PlatformIcon platform={p.id} size={18} /> {p.name}
-                </li>
-              ))}
-            </ul>
           </div>
         </section>
 
-        <section id="agents" className="scroll-mt-16 bg-slate-50 py-20 dark:bg-white/[0.03]">
-          <div className="mx-auto grid max-w-6xl items-start gap-12 px-4 lg:grid-cols-2">
-            <div>
-              <h2 className="text-3xl font-bold tracking-tight text-slate-950 dark:text-white sm:text-4xl">Ask Claude or Codex to post it</h2>
-              <p className="mt-4 max-w-md text-lg text-slate-700 dark:text-slate-300">
+        <section id="agents" className="scroll-mt-16 bg-brand-50 py-6 dark:bg-slate-900 lg:py-8">
+          <div className="rise mx-auto grid max-w-7xl gap-6 px-4 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-10">
+            <div className="min-w-0">
+              <h2 className={H2}>Ask Claude or Codex to post it</h2>
+              <p className="mb-4 mt-3 max-w-xl text-lg text-slate-700 dark:text-slate-300">
                 SocialPost has a built-in MCP server. Connect it once with your API key, then ask in
                 plain words.
               </p>
-              <div className="mt-8 max-w-md space-y-3">
-                <p className="ml-auto w-fit max-w-[85%] rounded-2xl rounded-br-sm bg-emerald-500 px-4 py-2.5 font-medium text-slate-950">
-                  Post launch.mp4 to YouTube, Instagram and TikTok tomorrow at 9am
-                </p>
-                <p className="w-fit max-w-[85%] rounded-2xl rounded-bl-sm border border-slate-200 bg-white px-4 py-2.5 text-slate-800 dark:border-white/10 dark:bg-slate-900 dark:text-slate-200">
-                  Uploaded and scheduled on all three for 9:00 am. Want a different caption for TikTok?
-                </p>
-              </div>
+              <McpConnect baseUrl={baseUrl} />
             </div>
-            <McpConnect baseUrl={baseUrl} />
+            <div className="flex flex-col justify-center gap-3 rounded-2xl bg-brand-950 p-5 text-[15px]" aria-label="Example conversation">
+              <p className="ml-auto w-fit max-w-[88%] rounded-2xl rounded-br-sm bg-brand-600 px-4 py-2.5 font-medium text-white">
+                Post launch.mp4 to YouTube, Instagram and TikTok tomorrow at 9am
+              </p>
+              <div className="w-fit max-w-[88%] rounded-2xl rounded-bl-sm bg-white px-4 py-3 text-slate-800 dark:bg-slate-800 dark:text-slate-100">
+                <p>Uploaded. It goes out tomorrow at 9:00 am:</p>
+                <ul className="mt-2 space-y-1.5">
+                  {PER_CHANNEL.map((c) => (
+                    <li key={c.id} className="flex items-center gap-2 font-medium"><PlatformIcon platform={c.id} size={18} /> {c.name}, scheduled</li>
+                  ))}
+                </ul>
+              </div>
+              <p className="ml-auto w-fit max-w-[88%] rounded-2xl rounded-br-sm bg-brand-600 px-4 py-2.5 font-medium text-white">Make the TikTok caption shorter</p>
+            </div>
           </div>
         </section>
 
-        <section id="api" className="scroll-mt-16 py-20">
-          <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 lg:grid-cols-2">
+        <section id="api" className="scroll-mt-16 bg-white py-6 dark:bg-slate-950 lg:py-8">
+          <div className="rise mx-auto grid max-w-7xl gap-6 px-4 lg:grid-cols-[minmax(0,6fr)_minmax(0,6fr)] lg:gap-10">
             <div className="min-w-0 lg:order-2">
-              <h2 className="text-3xl font-bold tracking-tight text-slate-950 dark:text-white sm:text-4xl">Or build it into your own tools</h2>
-              <p className="mt-4 max-w-md text-lg text-slate-700 dark:text-slate-300">
-                One request posts everywhere and returns a result for each network. There are Python
-                and Node.js SDKs, an n8n node and a VS Code extension.
+              <h2 className={H2}>Or build it into your own tools</h2>
+              <p className="mt-3 text-lg text-slate-700 dark:text-slate-300">
+                One request posts everywhere and returns a result for each network.
               </p>
-              <Link href="/docs" className="btn-secondary mt-6">Read the API docs</Link>
+              <ul className="mt-3 divide-y divide-brand-200 border-y border-brand-200 dark:divide-white/10 dark:border-white/10">
+                {SDKS.map((s) => (
+                  <li key={s.dir}>
+                    <a href={`https://github.com/alfredang/socialmediapost/tree/main/sdks/${s.dir}`} target="_blank" rel="noopener noreferrer" className="group grid grid-cols-[90px_minmax(0,1fr)] gap-x-4 py-2.5 transition hover:translate-x-1">
+                      <span className="font-bold text-slate-950 group-hover:text-brand-600 dark:text-white dark:group-hover:text-brand-400">{s.name}</span>
+                      <span className="text-slate-700 dark:text-slate-300">{s.does}</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+              <Link href="/docs" className="btn-secondary mt-4">{signedIn ? "Read the API docs" : "Sign in to read the API docs"}</Link>
             </div>
             <div className="min-w-0"><CurlTabs /></div>
           </div>
         </section>
 
-        <section id="pricing" className="scroll-mt-16 border-t border-slate-200 py-20 dark:border-white/10">
-          <div className="mx-auto max-w-6xl px-4">
-            <h2 className="text-3xl font-bold tracking-tight text-slate-950 dark:text-white sm:text-4xl">Start free, pay when you post more</h2>
-            <dl className="mt-10 grid gap-y-8 sm:grid-cols-3">
-              {PLANS.slice(0, 3).map((p, i) => (
-                <div key={p.id} className={i ? "sm:border-l sm:border-slate-200 sm:pl-8 sm:dark:border-white/10" : ""}>
+        <section id="pricing" className="scroll-mt-16 bg-brand-50 py-6 dark:bg-slate-900 lg:py-8">
+          <div className="rise mx-auto max-w-7xl px-4">
+            <div className="flex flex-wrap items-center justify-between gap-4">
+              <h2 className={H2}>Start free, pay when you post more</h2>
+              <Link href={start} className="btn-primary px-7 py-3.5 text-base">Post your first video</Link>
+            </div>
+            <dl className="mt-5 grid gap-px overflow-hidden rounded-2xl border border-brand-200 bg-brand-200 dark:border-white/10 dark:bg-white/10 sm:grid-cols-2 lg:grid-cols-5">
+              {PLANS.map((p) => (
+                <div key={p.id} className="bg-white p-5 transition-colors last:sm:col-span-2 last:lg:col-span-1 hover:bg-brand-100 dark:bg-slate-950 dark:hover:bg-brand-950">
                   <dt className="font-semibold text-slate-900 dark:text-white">{p.name}</dt>
                   <dd className="mt-1 text-4xl font-bold tracking-tight text-slate-950 dark:text-white">
                     ${p.monthly}<span className="text-base font-medium text-slate-600 dark:text-slate-400"> a month</span>
                   </dd>
-                  <dd className="mt-3 text-slate-700 dark:text-slate-300">
-                    {p.uploadsPerMonth} posts a month, {p.profiles} {p.profiles === 1 ? "profile" : "profiles"}
+                  <dd className="mt-2 text-slate-700 dark:text-slate-300">
+                    {p.uploadsPerMonth.toLocaleString("en-US")} posts a month, {p.profiles} {p.profiles === 1 ? "profile" : "profiles"}
                     {p.team ? `, ${p.team} teammates` : ""}
                   </dd>
                 </div>
               ))}
             </dl>
-            <Link href={start} className="btn-primary mt-10 px-7 py-3.5 text-base">Post your first video</Link>
           </div>
         </section>
       </main>
 
       <Footer />
+      <ChatMascot />
     </div>
   );
 }

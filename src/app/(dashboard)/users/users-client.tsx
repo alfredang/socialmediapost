@@ -313,11 +313,11 @@ export function UsersClient({
   }
 
   return (
-    <div className="card p-6 sm:p-8">
+    <div className="card p-5 sm:p-8">
       <h1 className="text-3xl font-extrabold text-slate-900 dark:text-white">User Management</h1>
-      <p className="mt-2 max-w-2xl text-sm text-slate-500 dark:text-slate-400">
+      <p className="mt-2 max-w-2xl text-sm text-slate-600 dark:text-slate-400">
         Create profiles to manage your social media accounts. The profile name you choose will be
-        used as the <code className="rounded bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 text-emerald-600 dark:text-emerald-400 font-mono text-xs">user</code>{" "}
+        used as the <code className="rounded bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 text-brand-600 dark:text-brand-400 font-mono text-xs">user</code>{" "}
         parameter in the API. Each profile can be linked to multiple social media accounts, allowing
         you to manage different sets of accounts separately.
       </p>
@@ -325,7 +325,7 @@ export function UsersClient({
       {/* The {" "} below is load-bearing: a JSX text node that contains an HTML
           entity loses its leading space, so "Share button" would render as
           "Sharebutton". Keep it whenever an entity follows an inline element. */}
-      <div className="mt-4 rounded-lg border-l-4 border-emerald-500 bg-emerald-50 dark:bg-emerald-950/50 px-4 py-3 text-sm text-slate-700 dark:text-slate-300">
+      <div className="mt-4 rounded-lg border-l-4 border-brand-500 bg-brand-50 dark:bg-brand-950/50 px-4 py-3 text-sm text-slate-700 dark:text-slate-300">
         Want to let your own users connect their social media accounts? Generate a shareable
         connect link with the <strong>Share</strong>{" "}
         button — that&apos;s the whitelabel profile API in action.
@@ -366,14 +366,14 @@ export function UsersClient({
             + Add Profile
           </button>
         </div>
-        <p className="mt-1 text-xs text-slate-400">
+        <p className="mt-1 text-xs text-slate-600 dark:text-slate-400">
           Allowed characters: letters, numbers, underscores, hyphens, and @
         </p>
       </div>
 
       <div className="mt-8 flex items-center gap-3">
         <h2 className="text-xl font-bold text-slate-900 dark:text-white">Registered Users</h2>
-        <span className="rounded-full bg-emerald-50 dark:bg-emerald-950 px-2.5 py-0.5 text-xs font-medium text-emerald-700 dark:text-emerald-300">
+        <span className="text-xs font-medium text-brand-700 dark:text-brand-300">
           {profiles.length}/{plan.profiles} Profiles ({plan.name} plan)
         </span>
       </div>
@@ -381,7 +381,7 @@ export function UsersClient({
       <div className="mt-4 overflow-x-auto">
         <table className="w-full min-w-[760px] text-left">
           <thead>
-            <tr className="border-b border-slate-200 dark:border-slate-800 text-xs font-semibold uppercase tracking-wide text-slate-400">
+            <tr className="border-b border-slate-200 dark:border-slate-800 text-xs font-semibold text-slate-400">
               <th className="py-3 pr-4">Profile</th>
               <th className="py-3 pr-4">Status</th>
               <th className="py-3 pr-4">Social Accounts</th>
@@ -471,7 +471,7 @@ export function UsersClient({
                                     <button
                                       onClick={() => selectPage(acc.id, pageIdInput.trim())}
                                       disabled={!pageIdInput.trim()}
-                                      className="shrink-0 rounded bg-amber-100 dark:bg-amber-900 px-1.5 py-0.5 text-[10px] font-bold text-amber-700 dark:text-amber-300 disabled:opacity-40 cursor-pointer transition-colors hover:bg-amber-200 dark:hover:bg-amber-800"
+                                      className="shrink-0 rounded bg-amber-100 dark:bg-amber-900 px-1.5 py-0.5 text-xs font-bold text-amber-700 dark:text-amber-300 cursor-pointer transition-colors hover:bg-amber-200 dark:hover:bg-amber-800"
                                     >
                                       Link
                                     </button>
@@ -491,18 +491,18 @@ export function UsersClient({
                         return acc ? (
                           <span
                             key={pl.id}
-                            className="flex items-center justify-between gap-2 rounded-lg border border-emerald-200 dark:border-emerald-800 bg-emerald-50 dark:bg-emerald-950/60 px-2.5 py-1.5"
+                            className="flex items-center justify-between gap-2 rounded-lg border border-brand-200 dark:border-brand-800 bg-brand-50 dark:bg-brand-950/60 px-2.5 py-1.5"
                           >
                             <span className="flex items-center gap-1.5 min-w-0">
                               <PlatformIcon platform={pl.id} size={15} />
-                              <span className="truncate text-xs font-medium text-emerald-700 dark:text-emerald-300">
+                              <span className="truncate text-xs font-medium text-brand-700 dark:text-brand-300">
                                 {acc.displayName}
                               </span>
                             </span>
                             <button
                               onClick={() => disconnect(acc.id)}
                               aria-label={`Disconnect ${pl.name}`}
-                              className="text-emerald-300 hover:text-red-500 text-sm font-bold transition-colors cursor-pointer"
+                              className="text-brand-300 hover:text-red-500 text-sm font-bold transition-colors cursor-pointer"
                             >
                               ✕
                             </button>
@@ -518,8 +518,8 @@ export function UsersClient({
                             disabled={unavailable}
                             className={`flex items-center justify-between gap-2 rounded-lg border px-2.5 py-1.5 transition-colors ${
                               unavailable
-                                ? "border-slate-200 dark:border-slate-800 opacity-50 cursor-not-allowed"
-                                : "border-slate-200 dark:border-slate-700 hover:border-emerald-400 hover:bg-emerald-50/50 dark:hover:bg-emerald-950/40 cursor-pointer"
+                                ? "border-dashed border-slate-200 dark:border-slate-800 cursor-not-allowed"
+                                : "border-slate-200 dark:border-slate-700 hover:border-brand-400 hover:bg-brand-50/50 dark:hover:bg-brand-950/40 cursor-pointer"
                             }`}
                           >
                             <span className="flex items-center gap-1.5">
@@ -527,7 +527,7 @@ export function UsersClient({
                               <span className="text-xs font-medium text-slate-600 dark:text-slate-300">{pl.name}</span>
                             </span>
                             {unavailable && (
-                              <span className="rounded bg-amber-100 dark:bg-amber-950 px-1.5 py-0.5 text-[10px] font-medium text-amber-700 dark:text-amber-400">
+                              <span className="text-xs font-medium text-amber-700 dark:text-amber-400">
                                 Coming soon
                               </span>
                             )}
@@ -557,7 +557,7 @@ export function UsersClient({
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4"
           onClick={() => setCredModal(null)}
         >
-          <div className="card w-full max-w-md p-6" onClick={(e) => e.stopPropagation()}>
+          <div className="card w-full max-w-md p-5" onClick={(e) => e.stopPropagation()}>
             <div className="flex items-center justify-between">
               <h2 className="flex items-center gap-2 text-lg font-bold text-slate-900 dark:text-white">
                 <PlatformIcon platform={credModal.platform} size={18} />
@@ -589,7 +589,7 @@ export function UsersClient({
                     onKeyDown={(e) => e.key === "Enter" && submitCred()}
                     autoFocus={i === 0}
                   />
-                  <p className="mt-1.5 text-xs text-slate-400">{field.hint}</p>
+                  <p className="mt-1.5 text-xs text-slate-600 dark:text-slate-400">{field.hint}</p>
                 </div>
               );
             })}
@@ -599,12 +599,12 @@ export function UsersClient({
                 <button
                   onClick={detectTelegramChats}
                   disabled={detecting || !credFields.botToken?.trim()}
-                  className="text-xs font-medium text-emerald-600 dark:text-emerald-400 hover:underline disabled:opacity-50 disabled:no-underline cursor-pointer"
+                  className="text-xs font-medium text-brand-600 dark:text-brand-400 hover:underline disabled:no-underline cursor-pointer"
                 >
                   {detecting ? "Detecting…" : "↻ Detect my channels"}
                 </button>
                 {detected?.length === 0 && (
-                  <p className="mt-1 text-xs text-slate-400">
+                  <p className="mt-1 text-xs text-slate-600 dark:text-slate-400">
                     None found — add the bot to your channel as admin, post a message there, then retry.
                   </p>
                 )}
@@ -618,7 +618,7 @@ export function UsersClient({
                           onClick={() => setCredFields((f) => ({ ...f, chatId: c.id }))}
                           className={`rounded-lg border px-2 py-1 text-xs cursor-pointer transition-colors ${
                             active
-                              ? "border-emerald-400 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300"
+                              ? "border-brand-400 bg-brand-50 dark:bg-brand-950/40 text-brand-700 dark:text-brand-300"
                               : "border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800"
                           }`}
                         >
@@ -644,7 +644,7 @@ export function UsersClient({
               <button
                 onClick={submitCred}
                 disabled={busy || (CREDENTIAL_FIELDS[credModal.platform] ?? []).some((f) => !credFields[f.key]?.trim())}
-                className="btn-primary text-sm disabled:opacity-50 disabled:cursor-not-allowed"
+                className="btn-primary text-sm disabled:cursor-not-allowed"
               >
                 {busy ? "Connecting…" : "Connect"}
               </button>

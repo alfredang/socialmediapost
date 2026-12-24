@@ -76,7 +76,7 @@ export function TikTokSettings({
       </p>
     );
   }
-  if (!creator) return <p className="text-sm text-slate-500 dark:text-slate-400">Getting your TikTok account details…</p>;
+  if (!creator) return <p className="text-sm text-slate-600 dark:text-slate-400">Getting your TikTok account details…</p>;
 
   const interactions = [
     { key: "allowComment", label: "Comment", off: creator.commentDisabled },
@@ -107,7 +107,7 @@ export function TikTokSettings({
             ))}
           </select>
           {options.brandContent && (
-            <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">Branded content can&apos;t be set to Only me.</p>
+            <p className="mt-1 text-xs text-slate-600 dark:text-slate-400">Branded content can&apos;t be set to Only me.</p>
           )}
         </div>
         <fieldset>
@@ -117,7 +117,7 @@ export function TikTokSettings({
               <label key={i.key} className={`flex items-center gap-2 text-sm ${i.off ? "opacity-50" : "cursor-pointer"}`}>
                 <input
                   type="checkbox"
-                  className="h-4 w-4 accent-emerald-600"
+                  className="h-4 w-4 accent-brand-600"
                   disabled={i.off}
                   checked={!i.off && Boolean(options[i.key])}
                   onChange={(e) => set({ [i.key]: e.target.checked })}
@@ -132,7 +132,7 @@ export function TikTokSettings({
         <label className="flex cursor-pointer items-center gap-2 text-sm font-semibold text-slate-700 dark:text-slate-300">
           <input
             type="checkbox"
-            className="h-4 w-4 accent-emerald-600"
+            className="h-4 w-4 accent-brand-600"
             checked={disclose}
             onChange={(e) => {
               const on = e.target.checked;
@@ -150,7 +150,7 @@ export function TikTokSettings({
             <label className="flex cursor-pointer items-start gap-2">
               <input
                 type="checkbox"
-                className="mt-0.5 h-4 w-4 accent-emerald-600"
+                className="mt-0.5 h-4 w-4 accent-brand-600"
                 checked={Boolean(options.brandOrganic)}
                 onChange={(e) => set({ brandOrganic: e.target.checked })}
               />
@@ -159,7 +159,7 @@ export function TikTokSettings({
             <label className="flex cursor-pointer items-start gap-2">
               <input
                 type="checkbox"
-                className="mt-0.5 h-4 w-4 accent-emerald-600"
+                className="mt-0.5 h-4 w-4 accent-brand-600"
                 checked={Boolean(options.brandContent)}
                 onChange={(e) =>
                   set({
@@ -171,14 +171,14 @@ export function TikTokSettings({
               <span><strong>Branded content.</strong> You are promoting another brand or a third party.</span>
             </label>
             {(options.brandOrganic || options.brandContent) && (
-              <p className="text-xs text-slate-500 dark:text-slate-400">
+              <p className="text-xs text-slate-600 dark:text-slate-400">
                 TikTok will label your video &ldquo;{options.brandContent ? "Paid partnership" : "Promotional content"}&rdquo;.
               </p>
             )}
           </div>
         )}
       </div>
-      <p className="text-xs text-slate-500 dark:text-slate-400">
+      <p className="text-xs text-slate-600 dark:text-slate-400">
         By posting, you agree to TikTok&apos;s{" "}
         {options.brandContent && (
           <>

@@ -19,7 +19,8 @@
 - **AI copy assistant** — captions + hashtags (uses `ANTHROPIC_API_KEY` if set, offline heuristic otherwise)
 - **Video page** (`/video`) — one video to YouTube, Instagram, TikTok and more: drop the file, pick channels, publish, schedule or save a draft, with live per-network progress
 - **Remote MCP server** (`/api/mcp`) — Claude, Codex and other agents upload videos and post with an API key; nothing to install
-- **Light theme by default**, dark optional, sidebar dashboard, notifications, team management, simulated billing with invoices
+- **WhatsApp chat mascot** on the public pages; the number and support email live in `src/lib/contact.ts` (change them if you self-host)
+- **Light blue theme by default**, navy dark mode optional, sidebar dashboard, notifications, team management, simulated billing with invoices
 
 > **What's real:** fifteen of the 22 networks publish for real — Instagram, Facebook, LinkedIn, TikTok, YouTube and Threads over OAuth, plus Discord, Slack, Telegram, Bluesky, Dev.to, Hashnode, WordPress, Mastodon and Listmonk via a pasted credential. Every connected platform authenticates with a credential you can revoke on its own; the one platform-imposed caveat is surfaced rather than hidden — Hashnode's API requires a paid Pro plan on the publication. The remaining registry entries carry constraints/adaptation rules only and fail with a clear "integration is not yet available" rather than pretending to post. Analytics are collected from the Instagram, Facebook, TikTok and LinkedIn APIs — nothing is generated, and a metric a platform won't expose is stored as `NULL`, not `0`. Billing is still **simulated** (plan switches mint invoices without charging anything).
 
@@ -165,7 +166,7 @@ LinkedIn + Facebook. See [tests/README.md](tests/README.md) for details.
 
 ## Acknowledgements
 
-- Feature set inspired by multi-platform posting APIs; UI is an original design (light-first, emerald on mint, Space Grotesk + JetBrains Mono)
+- Feature set inspired by multi-platform posting APIs; UI is an original design (light-first, light blue, Space Grotesk + JetBrains Mono)
 - Built with [Next.js](https://nextjs.org), [Prisma](https://prisma.io), [Tailwind CSS](https://tailwindcss.com), [Recharts](https://recharts.org)
 
 ---

@@ -28,16 +28,16 @@ function Param({ name, required, children }: { name: string; required?: boolean;
     <tr className="border-b border-slate-100 dark:border-slate-800">
       <td className="py-2.5 pr-4 align-top">
         <code className="font-mono text-sm font-semibold text-slate-900 dark:text-white">{name}</code>
-        {required && <span className="ml-2 rounded bg-red-50 dark:bg-red-950 px-1.5 py-0.5 text-[10px] font-semibold text-red-600 dark:text-red-400">required</span>}
+        {required && <span className="ml-2 text-xs font-semibold text-red-600 dark:text-red-400">required</span>}
       </td>
-      <td className="py-2.5 text-sm text-slate-500 dark:text-slate-400">{children}</td>
+      <td className="py-2.5 text-sm text-slate-600 dark:text-slate-400">{children}</td>
     </tr>
   );
 }
 
 function Section({ id, title, children }: { id: string; title: string; children: React.ReactNode }) {
   return (
-    <section id={id} className="card scroll-mt-20 p-6">
+    <section id={id} className="card scroll-mt-20 p-5">
       <h2 className="text-2xl font-extrabold text-slate-900 dark:text-white">{title}</h2>
       <div className="mt-3 space-y-4">{children}</div>
     </section>
@@ -49,11 +49,11 @@ export default function DocsPage() {
   return (
     <div className="grid gap-8 lg:grid-cols-[220px_1fr]">
       <nav className="lg:sticky lg:top-20 h-fit" aria-label="Docs">
-        <p className="text-xs font-bold uppercase tracking-widest text-slate-400">Documentation</p>
+        <p className="text-xs font-bold text-slate-600 dark:text-slate-400">Documentation</p>
         <ul className="mt-3 space-y-1 text-sm">
           {NAV.map(([href, label]) => (
             <li key={href}>
-              <a href={href} className="block rounded-lg px-2.5 py-1.5 text-slate-600 dark:text-slate-300 hover:bg-emerald-50 dark:hover:bg-emerald-950 hover:text-emerald-700 dark:hover:text-emerald-300 transition-colors">
+              <a href={href} className="block rounded-lg px-2.5 py-1.5 text-slate-600 dark:text-slate-300 hover:bg-brand-50 dark:hover:bg-brand-950 hover:text-brand-700 dark:hover:text-brand-300 transition-colors">
                 {label}
               </a>
             </li>
@@ -61,27 +61,27 @@ export default function DocsPage() {
         </ul>
       </nav>
 
-      <div className="min-w-0 space-y-6">
+      <div className="min-w-0 space-y-4">
         <div>
           <h1 className="text-3xl font-extrabold text-slate-900 dark:text-white">SocialPost API</h1>
-          <p className="mt-2 text-sm text-slate-500 dark:text-slate-400 max-w-2xl">
+          <p className="mt-2 text-sm text-slate-600 dark:text-slate-400 max-w-2xl">
             One API call to post on all platforms. RESTful, multipart-friendly, emoji-safe. Base URL:{" "}
             <code className="rounded bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 font-mono text-xs">{`${baseUrl}/api`}</code>
           </p>
         </div>
 
         <Section id="auth" title="Authentication">
-          <p className="text-sm text-slate-500 dark:text-slate-400">
-            Every request needs an API key from the <a href="/api-keys" className="text-emerald-600 dark:text-emerald-400 underline">API Keys page</a>, sent in the Authorization header:
+          <p className="text-sm text-slate-600 dark:text-slate-400">
+            Every request needs an API key from the <a href="/api-keys" className="text-brand-600 dark:text-brand-400 underline">API Keys page</a>, sent in the Authorization header:
           </p>
           <CodeBlock code={`Authorization: Apikey your-api-key-here`} />
-          <p className="text-sm text-slate-500 dark:text-slate-400">
+          <p className="text-sm text-slate-600 dark:text-slate-400">
             Optional <code className="font-mono text-xs">Idempotency-Key</code> header prevents duplicate posts on retries. Quotas are enforced per plan (429 when exceeded).
           </p>
         </Section>
 
         <Section id="upload" title="POST /api/upload — Video">
-          <p className="text-sm text-slate-500 dark:text-slate-400">
+          <p className="text-sm text-slate-600 dark:text-slate-400">
             Upload one video to any combination of platforms. <code className="font-mono text-xs">/api/upload_video</code> is an alias.
           </p>
           <CodeBlock title="Upload a video everywhere" code={`curl \\
@@ -120,7 +120,7 @@ export default function DocsPage() {
   -F 'title="My Awesome Photo Album 📸"' \\
   -F 'description="Check out these cool photos!"' \\
   -X POST ${baseUrl}/api/upload_photos`} />
-          <p className="text-sm text-slate-500 dark:text-slate-400">Multiple photos become a carousel where supported (Instagram ≤10, LinkedIn ≤9, X ≤4…).</p>
+          <p className="text-sm text-slate-600 dark:text-slate-400">Multiple photos become a carousel where supported (Instagram ≤10, LinkedIn ≤9, X ≤4…).</p>
         </Section>
 
         <Section id="upload-text" title="POST /api/upload_text — Text">
@@ -131,7 +131,7 @@ export default function DocsPage() {
   -F 'title="This is my amazing post! 🎉"' \\
   -F 'caption="Optional: a caption for stats & tracking."' \\
   -X POST ${baseUrl}/api/upload_text`} />
-          <p className="text-sm text-slate-500 dark:text-slate-400">
+          <p className="text-sm text-slate-600 dark:text-slate-400">
             Supports X, LinkedIn, Facebook, Threads, Reddit, Bluesky, Discord, Telegram, Google
             Business, Slack, Mastodon, Nostr, Lemmy, Dev.to, Hashnode, WordPress, Whop and Listmonk.
           </p>
@@ -145,7 +145,7 @@ export default function DocsPage() {
   -F 'user="test"' \\
   -F 'platform[]=linkedin' \\
   -X POST ${baseUrl}/api/uploadposts/upload-document`} />
-          <p className="text-sm text-slate-500 dark:text-slate-400">PDF, PPT, PPTX, DOC, DOCX — displayed as a native LinkedIn document carousel.</p>
+          <p className="text-sm text-slate-600 dark:text-slate-400">PDF, PPT, PPTX, DOC, DOCX — displayed as a native LinkedIn document carousel.</p>
         </Section>
 
         <Section id="manage" title="Status · History · Schedule">
@@ -195,7 +195,7 @@ GET /api/uploadposts/media?user=test&platform=instagram`} />
         </Section>
 
         <Section id="users" title="User Management & JWT (Whitelabel)">
-          <p className="text-sm text-slate-500 dark:text-slate-400">
+          <p className="text-sm text-slate-600 dark:text-slate-400">
             Manage profiles programmatically and generate connect-links so <em>your</em> users can
             link their own social accounts under your brand.
           </p>
@@ -234,7 +234,7 @@ GET /api/uploadposts/ffmpeg/usage`} />
           <div className="overflow-x-auto">
             <table className="w-full min-w-[640px] text-left text-sm">
               <thead>
-                <tr className="border-b border-slate-200 dark:border-slate-800 text-xs font-semibold uppercase tracking-wide text-slate-400">
+                <tr className="border-b border-slate-200 dark:border-slate-800 text-xs font-semibold text-slate-400">
                   <th className="py-2 pr-4">Platform</th>
                   <th className="py-2 pr-4">Video</th>
                   <th className="py-2 pr-4">Photos</th>
@@ -251,11 +251,11 @@ GET /api/uploadposts/ffmpeg/usage`} />
                         <PlatformIcon platform={p.id} size={15} /> {p.name}
                       </span>
                     </td>
-                    <td className="py-2 pr-4">{p.supports.includes("video") ? "✅" : "—"}</td>
-                    <td className="py-2 pr-4">{p.supports.includes("photos") ? "✅" : "—"}</td>
-                    <td className="py-2 pr-4">{p.supports.includes("text") ? "✅" : "—"}</td>
-                    <td className="py-2 pr-4 text-slate-500 dark:text-slate-400">{p.titleMax.toLocaleString()}</td>
-                    <td className="py-2">{p.firstComment ? "✅" : "—"}</td>
+                    <td className="py-2 pr-4">{p.supports.includes("video") ? "Yes" : "—"}</td>
+                    <td className="py-2 pr-4">{p.supports.includes("photos") ? "Yes" : "—"}</td>
+                    <td className="py-2 pr-4">{p.supports.includes("text") ? "Yes" : "—"}</td>
+                    <td className="py-2 pr-4 text-slate-600 dark:text-slate-400">{p.titleMax.toLocaleString()}</td>
+                    <td className="py-2">{p.firstComment ? "Yes" : "—"}</td>
                   </tr>
                 ))}
               </tbody>
@@ -264,7 +264,7 @@ GET /api/uploadposts/ffmpeg/usage`} />
         </Section>
 
         <Section id="sdks" title="SDKs">
-          <p className="text-sm text-slate-500 dark:text-slate-400">First-party SDKs live in the repo under <code className="font-mono text-xs">sdks/</code>.</p>
+          <p className="text-sm text-slate-600 dark:text-slate-400">First-party SDKs live in the repo under <code className="font-mono text-xs">sdks/</code>.</p>
           <CodeBlock title="Python" code={`pip install -e sdks/python   # local install
 
 from socialpost import SocialPostClient
@@ -278,16 +278,16 @@ await client.uploadText({ user: "test", platforms: ["x"], title: "Hello from Nod
         </Section>
 
         <Section id="integrations" title="Integrations">
-          <p className="text-sm text-slate-500 dark:text-slate-400">
+          <p className="text-sm text-slate-600 dark:text-slate-400">
             <strong>n8n</strong> — community node in <code className="font-mono text-xs">sdks/n8n</code>: add the
             SocialPost node, paste your API key, and drop &quot;Upload Video/Photos/Text&quot; steps into any workflow.
           </p>
         </Section>
 
         <Section id="mcp" title="MCP server for Claude and Codex">
-          <p className="text-sm text-slate-500 dark:text-slate-400">
+          <p className="text-sm text-slate-600 dark:text-slate-400">
             The endpoint is <code className="font-mono text-xs">{baseUrl}/api/mcp</code> (Streamable HTTP). Authenticate
-            with an API key from the <a href="/api-keys#mcp" className="text-emerald-600 dark:text-emerald-400 underline">API Keys</a> page
+            with an API key from the <a href="/api-keys#mcp" className="text-brand-600 dark:text-brand-400 underline">API Keys</a> page
             as <code className="font-mono text-xs">Authorization: Bearer</code>.
           </p>
           <McpConnect baseUrl={baseUrl} />
@@ -298,7 +298,7 @@ await client.uploadText({ user: "test", platforms: ["x"], title: "Hello from Nod
               </li>
             ))}
           </ul>
-          <p className="text-sm text-slate-500 dark:text-slate-400">
+          <p className="text-sm text-slate-600 dark:text-slate-400">
             For a file on your computer the agent calls <code className="font-mono text-xs">create_upload</code>, sends the
             file with curl (up to 1 GB), then calls <code className="font-mono text-xs">upload_video</code>. Posting runs in
             the background, and <code className="font-mono text-xs">get_post_status</code> returns the live links.

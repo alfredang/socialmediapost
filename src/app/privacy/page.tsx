@@ -65,7 +65,7 @@ export default function PrivacyPage() {
           with each platform&apos;s developer terms, including{" "}
           <a
             href="https://developers.tiktok.com/terms"
-            className="text-emerald-600 dark:text-emerald-400 underline transition-colors hover:text-emerald-700 dark:hover:text-emerald-300"
+            className="text-brand-600 dark:text-brand-400 underline transition-colors hover:text-brand-700 dark:hover:text-brand-300"
             target="_blank"
             rel="noopener"
           >
@@ -88,7 +88,7 @@ export default function PrivacyPage() {
           Disconnecting a social account from the Users page deletes its stored tokens immediately.
           Deleting a profile deletes its posts and connected accounts. To delete your entire account
           and associated data, contact us via the{" "}
-          <Link href="/support" className="text-emerald-600 dark:text-emerald-400 underline transition-colors hover:text-emerald-700 dark:hover:text-emerald-300">
+          <Link href="/support" className="text-brand-600 dark:text-brand-400 underline transition-colors hover:text-brand-700 dark:hover:text-brand-300">
             Help Center
           </Link>{" "}
           and we will complete the deletion within 30 days. You can also revoke SocialPost&apos;s
@@ -108,7 +108,7 @@ export default function PrivacyPage() {
         <p>
           We will update this policy as the service evolves and change the date above when we do.
           Questions or requests can be sent through the{" "}
-          <Link href="/support" className="text-emerald-600 dark:text-emerald-400 underline transition-colors hover:text-emerald-700 dark:hover:text-emerald-300">
+          <Link href="/support" className="text-brand-600 dark:text-brand-400 underline transition-colors hover:text-brand-700 dark:hover:text-brand-300">
             Help Center
           </Link>
           .

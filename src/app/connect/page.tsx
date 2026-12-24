@@ -29,13 +29,13 @@ export default async function ConnectPage({
     profileRow?.socialAccounts.filter((a) => a.status === "connected").map((a) => a.platform) ?? [];
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-slate-950 flex flex-col items-center justify-center px-4 py-12">
+    <div className="min-h-screen hero-sky flex flex-col items-center justify-center px-4 py-6">
       <LogoMark size={48} />
-      <div className="card mt-6 w-full max-w-md p-8 text-center">
+      <div className="card mt-4 w-full max-w-md p-5 bg-white dark:bg-slate-900 text-center">
         {!payload ? (
           <>
             <h1 className="text-2xl font-extrabold text-slate-900 dark:text-white">Link expired</h1>
-            <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">
+            <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
               This connect link is invalid or has expired. Ask the sender for a fresh link.
             </p>
           </>

@@ -238,12 +238,12 @@ export function VideoClient({ profiles }: { profiles: Profile[] }) {
       </div>
 
       {!profile ? (
-        <div className="card mt-6 p-8">
+        <div className="card mt-4 p-8">
           <p className="text-slate-700 dark:text-slate-300">A profile holds your social accounts. Create one to start posting.</p>
           <Link href="/users" className="btn-primary mt-4">Create a profile</Link>
         </div>
       ) : (
-        <div className="mt-6 grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_300px]">
+        <div className="mt-4 grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_300px]">
           <div className="min-w-0 space-y-8">
             {/* Video */}
             <section aria-label="Video">
@@ -260,15 +260,15 @@ export function VideoClient({ profiles }: { profiles: Profile[] }) {
                 onDragOver={(e) => { e.preventDefault(); setDragging(true); }}
                 onDragLeave={() => setDragging(false)}
                 onDrop={(e) => { e.preventDefault(); setDragging(false); takeFile(e.dataTransfer.files[0]); }}
-                className={`relative flex cursor-pointer items-center gap-5 overflow-hidden rounded-2xl border-2 p-5 transition-colors peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-emerald-500 ${
+                className={`relative flex cursor-pointer items-center gap-5 overflow-hidden rounded-2xl border-2 p-5 transition-colors peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-brand-500 ${
                   dragging
-                    ? "border-emerald-500 bg-emerald-50 dark:bg-emerald-500/10"
+                    ? "border-brand-500 bg-brand-50 dark:bg-brand-500/10"
                     : src
                       ? "border-slate-200 bg-white dark:border-white/10 dark:bg-white/5"
-                      : "min-h-44 justify-center border-dashed border-slate-300 bg-white hover:border-emerald-500 dark:border-white/20 dark:bg-white/5"
+                      : "min-h-44 justify-center border-dashed border-slate-300 bg-white hover:border-brand-500 dark:border-white/20 dark:bg-white/5"
                 }`}
               >
-                <span className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-emerald-500 text-slate-950 transition-transform duration-200 ${dragging ? "-translate-y-1 scale-110" : ""}`}>
+                <span className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-brand-600 text-white transition-transform duration-200 ${dragging ? "-translate-y-1 scale-110" : ""}`}>
                   {upload.state === "done" ? (
                     <svg className="anim-pop" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="m5 12 5 5L20 7" /></svg>
                   ) : (
@@ -289,7 +289,7 @@ export function VideoClient({ profiles }: { profiles: Profile[] }) {
                 </span>
                 {upload.state === "uploading" && (
                   <span className="absolute inset-x-0 bottom-0 h-1.5 bg-slate-100 dark:bg-white/10">
-                    <span className="block h-full bg-emerald-500 transition-[width] duration-200" style={{ width: `${upload.percent}%` }} />
+                    <span className="block h-full bg-brand-500 transition-[width] duration-200" style={{ width: `${upload.percent}%` }} />
                   </span>
                 )}
               </label>
@@ -307,12 +307,12 @@ export function VideoClient({ profiles }: { profiles: Profile[] }) {
                       <a
                         key={p}
                         href={`/api/auth/${p}?profileId=${profile.id}`}
-                        className="flex items-center gap-3 rounded-2xl border border-dashed border-slate-300 px-4 py-4 transition-colors hover:border-emerald-500 hover:bg-white dark:border-white/20 dark:hover:bg-white/5"
+                        className="flex items-center gap-3 rounded-2xl border border-dashed border-slate-300 px-4 py-4 transition-colors hover:border-brand-500 hover:bg-white dark:border-white/20 dark:hover:bg-white/5"
                       >
                         <PlatformIcon platform={p} size={26} className="opacity-60" />
                         <span>
                           <span className="block font-semibold text-slate-900 dark:text-white">{PLATFORM_MAP[p].name}</span>
-                          <span className="block text-sm font-medium text-emerald-600 dark:text-emerald-400">{account ? "Reconnect" : "Connect"}</span>
+                          <span className="block text-sm font-medium text-brand-600 dark:text-brand-400">{account ? "Reconnect" : "Connect"}</span>
                         </span>
                       </a>
                     );
@@ -324,9 +324,9 @@ export function VideoClient({ profiles }: { profiles: Profile[] }) {
                       type="button"
                       aria-pressed={on}
                       onClick={() => toggle(p)}
-                      className={`relative flex cursor-pointer items-center gap-3 rounded-2xl border-2 px-4 py-4 text-left transition duration-150 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-500 ${
+                      className={`relative flex cursor-pointer items-center gap-3 rounded-2xl border-2 px-4 py-4 text-left transition duration-150 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500 ${
                         on
-                          ? "border-emerald-500 bg-white dark:bg-emerald-500/10"
+                          ? "border-brand-500 bg-white dark:bg-brand-500/10"
                           : "border-slate-200 bg-white/60 hover:border-slate-300 dark:border-white/10 dark:bg-white/5"
                       }`}
                     >
@@ -336,7 +336,7 @@ export function VideoClient({ profiles }: { profiles: Profile[] }) {
                         <span className="block truncate text-sm text-slate-600 dark:text-slate-400">{account.handle}</span>
                       </span>
                       {on && (
-                        <span className="anim-pop absolute right-3 top-3 flex h-5 w-5 items-center justify-center rounded-full bg-emerald-500 text-slate-950">
+                        <span className="anim-pop absolute right-3 top-3 flex h-5 w-5 items-center justify-center rounded-full bg-brand-600 text-white">
                           <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="m5 12 5 5L20 7" /></svg>
                         </span>
                       )}
@@ -355,7 +355,7 @@ export function VideoClient({ profiles }: { profiles: Profile[] }) {
                       onClick={() => toggle(p)}
                       className={`flex cursor-pointer items-center gap-2 rounded-full border px-3 py-1.5 text-sm font-medium transition-colors ${
                         on
-                          ? "border-emerald-500 bg-emerald-50 text-emerald-900 dark:bg-emerald-500/15 dark:text-emerald-200"
+                          ? "border-brand-500 bg-brand-50 text-brand-900 dark:bg-brand-500/15 dark:text-brand-200"
                           : "border-slate-200 bg-white text-slate-700 hover:border-slate-300 dark:border-white/10 dark:bg-white/5 dark:text-slate-300"
                       }`}
                     >
@@ -363,7 +363,7 @@ export function VideoClient({ profiles }: { profiles: Profile[] }) {
                     </button>
                   );
                 })}
-                <Link href="/users" className="px-1 text-sm font-medium text-emerald-600 hover:underline dark:text-emerald-400">Connect more channels</Link>
+                <Link href="/users" className="px-1 text-sm font-medium text-brand-600 hover:underline dark:text-brand-400">Connect more channels</Link>
               </div>
               {tooLong.map((p) => (
                 <p key={p} role="alert" className="mt-2 text-sm text-red-700 dark:text-red-400">
@@ -379,7 +379,7 @@ export function VideoClient({ profiles }: { profiles: Profile[] }) {
                 <div className="flex items-baseline justify-between">
                   <label className="label" htmlFor="caption">Caption and hashtags</label>
                   {tightest && (
-                    <span className={`text-xs tabular-nums ${used > room ? "font-semibold text-red-700 dark:text-red-400" : "text-slate-500 dark:text-slate-400"}`}>
+                    <span className={`text-xs tabular-nums ${used > room ? "font-semibold text-red-700 dark:text-red-400" : "text-slate-600 dark:text-slate-400"}`}>
                       {used} of {room.toLocaleString()} for {PLATFORM_MAP[tightest].name}
                     </span>
                   )}
@@ -401,7 +401,7 @@ export function VideoClient({ profiles }: { profiles: Profile[] }) {
                   <div>
                     <div className="flex items-baseline justify-between">
                       <label className="label" htmlFor="title">YouTube title</label>
-                      <span className="text-xs tabular-nums text-slate-500 dark:text-slate-400">{graphemeLength(title)} of 100</span>
+                      <span className="text-xs tabular-nums text-slate-600 dark:text-slate-400">{graphemeLength(title)} of 100</span>
                     </div>
                     <input
                       id="title"
@@ -512,7 +512,7 @@ function Preview({
           ))}
         </div>
       </div>
-      <div className="mt-3 overflow-hidden rounded-3xl border border-slate-200 bg-white p-2 shadow-[0_24px_48px_-24px_rgba(4,60,45,0.35)] dark:border-white/10 dark:bg-slate-900">
+      <div className="mt-3 overflow-hidden rounded-3xl border border-slate-200 bg-white p-2 shadow-[0_24px_48px_-24px_rgba(20,50,120,0.35)] dark:border-white/10 dark:bg-slate-900">
         <div className={`relative overflow-hidden rounded-2xl bg-slate-900 transition-[aspect-ratio] duration-300 ${wide ? "aspect-video" : "aspect-[9/16]"}`}>
           {src ? (
             <video
@@ -542,7 +542,7 @@ function Preview({
         {wide && (
           <div className="p-3">
             <p className="line-clamp-2 font-semibold leading-snug text-slate-900 dark:text-white">{title || "Your YouTube title"}</p>
-            <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">{handles.youtube ?? "Your channel"}</p>
+            <p className="mt-1 text-xs text-slate-600 dark:text-slate-400">{handles.youtube ?? "Your channel"}</p>
             <p className="mt-2 line-clamp-3 whitespace-pre-line text-xs text-slate-600 dark:text-slate-300">{caption}</p>
           </div>
         )}
@@ -575,7 +575,7 @@ function Result({ post, src, onAnother }: { post: PostStatus; src: string | null
     <div className="mx-auto max-w-2xl">
       <h1 className="text-3xl font-bold tracking-tight text-slate-900 dark:text-white" aria-live="polite">{heading}</h1>
       <p className="mt-1 text-slate-600 dark:text-slate-400">{detail}</p>
-      <div className="card mt-6 flex gap-5 p-5">
+      <div className="card mt-4 flex gap-5 p-5">
         {src && <video src={src} muted loop autoPlay playsInline className="hidden h-52 w-[117px] shrink-0 rounded-xl bg-slate-900 object-cover sm:block" />}
         <ul className="min-w-0 flex-1 divide-y divide-slate-100 dark:divide-white/10">
           {entries.map(([p, r]) => (
@@ -585,17 +585,17 @@ function Result({ post, src, onAnother }: { post: PostStatus; src: string | null
                 <p className="font-semibold text-slate-900 dark:text-white">{PLATFORM_MAP[p]?.name ?? p}</p>
                 {r.status === "publishing" || r.status === "pending" ? (
                   <span className="mt-2 block h-1.5 overflow-hidden rounded-full bg-slate-100 dark:bg-white/10">
-                    <span className="anim-sweep block h-full w-2/5 rounded-full bg-emerald-500" />
+                    <span className="anim-sweep block h-full w-2/5 rounded-full bg-brand-500" />
                   </span>
                 ) : r.error ? (
                   <p className="break-words text-sm text-red-700 dark:text-red-400">{r.error}</p>
                 ) : r.url ? (
-                  <a href={r.url} target="_blank" rel="noopener" className="text-sm font-medium text-emerald-600 underline dark:text-emerald-400">Open on {PLATFORM_MAP[p]?.name}</a>
+                  <a href={r.url} target="_blank" rel="noopener" className="text-sm font-medium text-brand-600 underline dark:text-brand-400">Open on {PLATFORM_MAP[p]?.name}</a>
                 ) : null}
               </div>
               {(r.status === "published" || r.status === "failed") && (
-                <span className={`anim-pop shrink-0 rounded-full px-2.5 py-0.5 text-xs font-semibold ${
-                  r.status === "published" ? "bg-emerald-100 text-emerald-900 dark:bg-emerald-500/20 dark:text-emerald-200" : "bg-red-100 text-red-800 dark:bg-red-500/20 dark:text-red-200"
+                <span className={`anim-pop shrink-0 text-sm font-semibold ${
+                  r.status === "published" ? "text-green-700 dark:text-green-400" : "text-red-700 dark:text-red-400"
                 }`}>
                   {r.status === "published" ? "Posted" : "Failed"}
                 </span>

@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { Select } from "@/components/Select";
+import { useHydrated } from "@/lib/use-hydrated";
 
 interface QueueConfig {
   timezone: string;
@@ -55,12 +56,12 @@ function localBadge(time: string, tz: string): string {
 }
 
 const STEPS = [
-  { n: 1, title: "Customize Your Schedule", body: "The queue uses default times (9am, 12pm, 5pm ET). Customize them here if you want different times." },
-  { n: 2, title: "Add to Queue", body: 'When creating content, use "Add to Queue" instead of scheduling a specific time.' },
-  { n: 3, title: "Auto-Schedule", body: "Your post is automatically scheduled to your next available slot." },
+  { n: 1, title: "Set your times", body: "The queue uses default times (9am, 12pm, 5pm ET). Customize them here if you want different times." },
+  { n: 2, title: "Add to the queue", body: 'When creating content, use "Add to Queue" instead of scheduling a specific time.' },
+  { n: 3, title: "It posts for you", body: "Your post is automatically scheduled to your next available slot." },
 ];
 
-export function QueueClient({
+function Queue({
   profiles,
   initial,
 }: {
@@ -136,7 +137,7 @@ export function QueueClient({
 
   if (!config) {
     return (
-      <p className="text-sm text-slate-500 dark:text-slate-400">
+      <p className="text-sm text-slate-600 dark:text-slate-400">
         Create a profile in User Management first to configure its queue.
       </p>
     );
@@ -153,21 +154,20 @@ export function QueueClient({
   return (
     <div>
       <div className="flex items-center gap-3">
-        <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-50 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-400">
+        <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-50 dark:bg-brand-950 text-brand-600 dark:text-brand-400">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><circle cx="12" cy="12" r="10" /><path d="M12 6v6l4 2" /></svg>
         </span>
         <h1 className="text-3xl font-extrabold text-slate-900 dark:text-white">Queue Settings</h1>
       </div>
-      <p className="mt-3 max-w-xl text-sm text-slate-500 dark:text-slate-400">
+      <p className="mt-3 max-w-3xl text-sm text-slate-600 dark:text-slate-400">
         Customize your posting schedule. The queue is always active with default times (9am, 12pm,
         5pm ET). Posts added to the queue will automatically be scheduled to your next available slot.
       </p>
 
-      <div className="card mt-6 flex flex-wrap items-center justify-between gap-4 p-6">
+      <div className="card mt-4 flex flex-wrap items-center justify-between gap-4 p-5">
         <div>
-          <p className="text-xs font-bold uppercase tracking-widest text-emerald-600 dark:text-emerald-400">Active profile</p>
           <h2 className="text-xl font-bold text-slate-900 dark:text-white">Configuring queue for</h2>
-          <p className="text-sm text-slate-400">Each profile has its own queue settings.</p>
+          <p className="text-sm text-slate-600 dark:text-slate-400">Each profile has its own queue settings.</p>
         </div>
         <Select
           className="w-56"
@@ -178,9 +178,10 @@ export function QueueClient({
         />
       </div>
 
-      <div className="mt-6 grid gap-6 lg:grid-cols-2">
+      <div className="mt-4 grid gap-4 lg:grid-cols-2">
         {/* Configuration */}
-        <section className="card p-6">
+        <div className="flex flex-col gap-4">
+        <section className="card p-5">
           <h2 className="text-xl font-bold text-slate-900 dark:text-white">Configuration</h2>
 
           <span className="label mt-4">Timezone</span>
@@ -204,8 +205,8 @@ export function QueueClient({
                       activeDays: on ? config.activeDays.filter((x) => x !== d) : [...config.activeDays, d],
                     })
                   }
-                  className={`rounded-lg px-3.5 py-2 text-xs font-bold uppercase transition-colors cursor-pointer ${
-                    on ? "bg-emerald-600 text-white" : "bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400"
+                  className={`rounded-lg px-3.5 py-2 text-xs font-bold capitalize transition-colors cursor-pointer ${
+                    on ? "bg-brand-600 text-white" : "bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400"
                   }`}
                 >
                   {d}
@@ -215,7 +216,7 @@ export function QueueClient({
           </div>
 
           <label className="label mt-5" htmlFor="mps">Max posts per slot</label>
-          <p className="-mt-1 mb-1 text-xs text-slate-400">How many posts can be scheduled per time slot.</p>
+          <p className="-mt-1 mb-1 text-xs text-slate-600 dark:text-slate-400">How many posts can be scheduled per time slot.</p>
           <input
             id="mps"
             type="number"
@@ -230,7 +231,7 @@ export function QueueClient({
             <span className="label mb-0">Posting Times</span>
             <button
               onClick={() => setConfig({ ...config, slotTimes: [...config.slotTimes, "15:00"] })}
-              className="text-sm font-medium text-emerald-600 dark:text-emerald-400 hover:underline cursor-pointer"
+              className="text-sm font-medium text-brand-600 dark:text-brand-400 hover:underline cursor-pointer"
             >
               + Add slot
             </button>
@@ -256,7 +257,7 @@ export function QueueClient({
                     options={["00", "15", "30", "45"].map((m) => ({ value: m, label: m }))}
                   />
                   {config.timezone !== browserTz && (
-                    <span className="rounded bg-emerald-50 dark:bg-emerald-950 px-2 py-1 text-xs text-emerald-600 dark:text-emerald-400">
+                    <span className="text-xs text-brand-600 dark:text-brand-400">
                       = {localBadge(t, config.timezone)} your time
                     </span>
                   )}
@@ -271,7 +272,7 @@ export function QueueClient({
               );
             })}
           </div>
-          <p className="mt-2 text-xs text-slate-400">
+          <p className="mt-2 text-xs text-slate-600 dark:text-slate-400">
             Your browser timezone: <strong>GMT{gmtOffset >= 0 ? "+" : ""}{gmtOffset}</strong> ({browserTz}). Posts will be
             scheduled to these times in your selected timezone.
           </p>
@@ -282,12 +283,24 @@ export function QueueClient({
             </button>
           </div>
         </section>
+        <section className="card flex-1 p-5">
+          <h2 className="text-xl font-bold text-slate-900 dark:text-white">How the queue works</h2>
+          <ol className="mt-2 divide-y divide-slate-200 dark:divide-white/10">
+            {STEPS.map((s) => (
+              <li key={s.n} className="flex gap-4 py-3">
+                <span className="w-4 shrink-0 font-bold text-brand-600 dark:text-brand-400">{s.n}</span>
+                <span className="text-sm text-slate-600 dark:text-slate-300"><strong className="text-slate-900 dark:text-white">{s.title}.</strong> {s.body}</span>
+              </li>
+            ))}
+          </ol>
+        </section>
+        </div>
 
         {/* Queue preview */}
-        <section className="card p-6">
+        <section className="card p-5">
           <div className="flex items-center justify-between">
             <h2 className="text-xl font-bold text-slate-900 dark:text-white">Queue Preview</h2>
-            <button onClick={() => save(true)} className="flex items-center gap-1 text-sm font-medium text-emerald-600 dark:text-emerald-400 hover:underline cursor-pointer">
+            <button onClick={() => save(true)} className="flex items-center gap-1 text-sm font-medium text-brand-600 dark:text-brand-400 hover:underline cursor-pointer">
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M21 12a9 9 0 1 1-2.64-6.36M21 3v6h-6" /></svg>
               Refresh
             </button>
@@ -317,16 +330,16 @@ export function QueueClient({
                       </span>
                     )}
                     {slot.posts.length > 0 && (
-                      <span className="mt-0.5 block truncate text-xs text-slate-500 dark:text-slate-400">
+                      <span className="mt-0.5 block truncate text-xs text-slate-600 dark:text-slate-400">
                         {slot.posts.map((p) => p.title).join(", ")}
                       </span>
                     )}
                   </span>
                   <span
-                    className={`shrink-0 rounded-full border px-2.5 py-0.5 text-xs font-medium ${
+                    className={`shrink-0 text-sm font-semibold ${
                       slot.available
-                        ? "border-green-300 dark:border-green-800 text-green-700 dark:text-green-400"
-                        : "border-slate-300 dark:border-slate-700 text-slate-500 dark:text-slate-400"
+                        ? "text-green-700 dark:text-green-400"
+                        : "text-slate-600 dark:text-slate-400"
                     }`}
                   >
                     {slot.available
@@ -351,7 +364,7 @@ export function QueueClient({
             if (!next) {
               return slots.length > 0 ? (
                 <div className="mt-4 rounded-xl bg-amber-50 dark:bg-amber-950/50 p-4">
-                  <p className="text-xs font-bold uppercase tracking-widest text-amber-600 dark:text-amber-400">Queue full</p>
+                  <p className="text-xs font-bold text-amber-700 dark:text-amber-400">Queue full</p>
                   <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">
                     Every upcoming slot is taken. New posts queue after the last one shown, or add more posting times.
                   </p>
@@ -360,33 +373,30 @@ export function QueueClient({
             }
             const nd = new Date(next.time);
             return (
-              <div className="mt-4 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 p-4">
-                <p className="text-xs font-bold uppercase tracking-widest text-emerald-600 dark:text-emerald-400">Next available slot</p>
+              <div className="mt-4 rounded-xl bg-brand-50 dark:bg-brand-950/60 p-4">
+                <p className="text-xs font-bold text-brand-600 dark:text-brand-400">Next available slot</p>
                 <p className="mt-1 text-lg font-extrabold text-slate-900 dark:text-white">
                   {nd.toLocaleDateString(undefined, { weekday: "short", day: "numeric", month: "short" })},{" "}
                   {nd.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", hour12: false })}
                 </p>
-                <p className="text-xs text-slate-400">Your local time — where the next queued post lands</p>
+                <p className="text-xs text-slate-600 dark:text-slate-400">Your local time — where the next queued post lands</p>
               </div>
             );
           })()}
         </section>
       </div>
+    </div>
+  );
+}
 
-      <section className="card mt-6 p-6">
-        <h2 className="text-xl font-bold text-slate-900 dark:text-white">How the Queue Works</h2>
-        <div className="mt-4 grid gap-4 sm:grid-cols-3">
-          {STEPS.map((s) => (
-            <div key={s.n} className="rounded-xl border border-slate-200 dark:border-slate-800 p-5">
-              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-50 dark:bg-emerald-950 text-sm font-bold text-emerald-600 dark:text-emerald-400">
-                {s.n}
-              </span>
-              <h3 className="mt-3 font-bold text-slate-900 dark:text-white">{s.title}</h3>
-              <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">{s.body}</p>
-            </div>
-          ))}
-        </div>
-      </section>
+// Every time on this page is in the visitor's own time zone, which the server
+// doesn't know, so the page renders once the browser takes over.
+export function QueueClient(props: React.ComponentProps<typeof Queue>) {
+  if (useHydrated()) return <Queue {...props} />;
+  return (
+    <div>
+      <h1 className="text-3xl font-extrabold text-slate-900 dark:text-white">Queue Settings</h1>
+      <div className="card mt-4 min-h-[60vh] animate-pulse" aria-hidden />
     </div>
   );
 }

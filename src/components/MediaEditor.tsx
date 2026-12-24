@@ -44,7 +44,7 @@ export function MediaEditor({
   return (
     <div className="rounded-lg bg-slate-50 dark:bg-slate-800/50 p-2.5">
       <div className="flex items-center justify-between">
-        <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">
+        <span className="text-xs font-semibold text-slate-600 dark:text-slate-400">
           {kind === "video" ? "Video" : "Photos"} — upload files or add public URLs
         </span>
         <button

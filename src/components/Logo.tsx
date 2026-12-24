@@ -1,10 +1,10 @@
 import Link from "next/link";
 
-// SocialPost brand mark: paper-plane burst in an emerald→cyan gradient tile.
+// SocialPost brand mark: paper-plane burst in an blue gradient tile.
 export function LogoMark({ size = 36 }: { size?: number }) {
   return (
     <span
-      className="inline-flex items-center justify-center rounded-xl bg-gradient-to-br from-emerald-400 via-emerald-500 to-cyan-500 shadow-sm"
+      className="inline-flex items-center justify-center rounded-xl bg-gradient-to-br from-brand-500 via-brand-600 to-sky-400 shadow-sm"
       style={{ width: size, height: size }}
       aria-hidden
     >
@@ -21,7 +21,7 @@ export function Logo({ href = "/" }: { href?: string }) {
     <Link href={href} className="flex items-center gap-2.5 shrink-0">
       <LogoMark />
       <span className="text-lg font-extrabold tracking-tight text-slate-900 dark:text-white">
-        Social<span className="text-emerald-600 dark:text-emerald-400">Post</span>
+        Social<span className="text-brand-600 dark:text-brand-400">Post</span>
       </span>
     </Link>
   );

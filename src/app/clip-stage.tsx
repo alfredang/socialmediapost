@@ -48,7 +48,7 @@ function Clip({ still = false, wide = false }: { still?: boolean; wide?: boolean
 function Posted({ delay }: { delay: number }) {
   return (
     <span
-      className="anim-pop absolute -right-2 -top-2 z-10 flex items-center gap-1 rounded-full bg-emerald-500 px-2 py-0.5 text-[11px] font-bold text-slate-950 shadow"
+      className="anim-pop absolute -right-2 -top-2 z-10 flex items-center gap-1 rounded-full bg-green-700 px-2 py-0.5 text-xs font-bold text-white shadow"
       style={{ animationDelay: `${delay}s` }}
     >
       <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="m5 12 5 5L20 7" /></svg>
@@ -75,7 +75,7 @@ export function ClipStage() {
   const ig = frame("instagram");
   const tt = frame("tiktok");
   const style = (i: number, delay: number) => ({ ...CHANNELS[i].from, animationDelay: `${delay}s` }) as React.CSSProperties;
-  const slot = "rounded-2xl border-2 border-dashed border-emerald-900/15 dark:border-white/15";
+  const slot = "rounded-2xl border-2 border-dashed border-brand-900/15 dark:border-white/15";
 
   return (
     <div className="mx-auto w-full max-w-[520px]">
@@ -83,7 +83,7 @@ export function ClipStage() {
         {/* YouTube */}
         <div className={`${yt.show ? "" : slot} relative self-end`}>
           {yt.show ? (
-            <figure key={run} className="anim-land relative rounded-2xl bg-white p-2 shadow-[0_18px_40px_-18px_rgba(4,60,45,0.45)] dark:bg-slate-800" style={style(0, yt.delay)}>
+            <figure key={run} className="anim-land relative rounded-2xl bg-white p-2 shadow-[0_18px_40px_-18px_rgba(20,50,120,0.45)] dark:bg-slate-800" style={style(0, yt.delay)}>
               <Posted delay={yt.posted} />
               <span className="relative block aspect-video overflow-hidden rounded-xl">
                 <Clip wide />
@@ -102,9 +102,9 @@ export function ClipStage() {
         {/* TikTok */}
         <div className={`${tt.show ? "" : slot} relative row-span-2`}>
           {tt.show ? (
-            <figure key={run} className="anim-land relative h-full rounded-3xl bg-slate-950 p-1.5 shadow-[0_24px_48px_-18px_rgba(4,60,45,0.55)]" style={style(2, tt.delay)}>
+            <figure key={run} className="anim-land relative h-full rounded-3xl bg-slate-950 p-1.5 shadow-[0_24px_48px_-18px_rgba(20,50,120,0.55)]" style={style(2, tt.delay)}>
               <Posted delay={tt.posted} />
-              <span className="relative block h-full min-h-72 overflow-hidden rounded-[18px]">
+              <span className="relative block h-full min-h-64 overflow-hidden rounded-[18px]">
                 <Clip />
                 <span className="absolute left-3 top-3 text-white drop-shadow"><PlatformIcon platform="tiktok" size={20} /></span>
                 <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent p-3 pt-8 text-[11px] leading-tight text-white">
@@ -113,14 +113,14 @@ export function ClipStage() {
               </span>
             </figure>
           ) : (
-            <div className="h-full min-h-72" />
+            <div className="h-full min-h-64" />
           )}
         </div>
 
         {/* Instagram */}
-        <div className={`${ig.show ? "" : slot} relative ml-auto w-[78%]`}>
+        <div className={`${ig.show ? "" : slot} relative ml-auto w-[72%]`}>
           {ig.show ? (
-            <figure key={run} className="anim-land relative rounded-2xl bg-white p-2 shadow-[0_18px_40px_-18px_rgba(4,60,45,0.45)] dark:bg-slate-800" style={style(1, ig.delay)}>
+            <figure key={run} className="anim-land relative rounded-2xl bg-white p-2 shadow-[0_18px_40px_-18px_rgba(20,50,120,0.45)] dark:bg-slate-800" style={style(1, ig.delay)}>
               <Posted delay={ig.posted} />
               <figcaption className="flex items-center gap-2 px-1 pb-2">
                 <PlatformIcon platform="instagram" size={18} />
@@ -135,7 +135,7 @@ export function ClipStage() {
       </div>
 
       {/* Controls: the same choice the real composer asks for */}
-      <div className="mt-6 flex items-center gap-3 rounded-2xl bg-white p-2.5 shadow-[0_18px_40px_-22px_rgba(4,60,45,0.5)] dark:bg-slate-800">
+      <div className="mt-4 flex items-center gap-3 rounded-2xl bg-white p-2.5 shadow-[0_18px_40px_-22px_rgba(20,50,120,0.5)] dark:bg-slate-800">
         <span className="relative hidden h-12 w-9 shrink-0 overflow-hidden rounded-lg sm:block"><Clip still /></span>
         <div className="flex flex-1 gap-1.5">
           {CHANNELS.map((c) => (
@@ -145,8 +145,8 @@ export function ClipStage() {
               aria-pressed={on[c.id]}
               aria-label={c.name}
               onClick={() => setOn((s) => ({ ...s, [c.id]: !s[c.id] }))}
-              className={`flex h-10 w-10 cursor-pointer items-center justify-center rounded-xl border-2 transition duration-150 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-500 ${
-                on[c.id] ? "border-emerald-500" : "border-slate-200 opacity-50 dark:border-white/15"
+              className={`flex h-10 w-10 cursor-pointer items-center justify-center rounded-xl border-2 transition duration-150 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500 ${
+                on[c.id] ? "border-brand-500" : "border-slate-200 opacity-50 dark:border-white/15"
               }`}
             >
               <PlatformIcon platform={c.id} size={19} />

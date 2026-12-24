@@ -109,32 +109,26 @@ export function PricingClient({
 
   return (
     <div>
-      <div className="text-center">
-        <p className="text-xs font-bold uppercase tracking-widest text-emerald-600 dark:text-emerald-400">Pricing</p>
-        <h1 className="mt-2 text-4xl font-extrabold text-slate-900 dark:text-white">
-          Plans designed for <span className="bg-gradient-to-r from-emerald-500 to-cyan-500 bg-clip-text text-transparent">your success</span>
-        </h1>
-        <p className="mt-3 text-slate-500 dark:text-slate-400">From solo creators to agencies managing hundreds of accounts.</p>
-
-        <div className="mt-6 inline-flex rounded-full border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-1">
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <h1 className="text-3xl font-extrabold text-slate-900 dark:text-white">Choose your plan</h1>
+          <p className="mt-1 text-slate-600 dark:text-slate-400">
+            Every plan posts to all 22 networks. Stripe takes the payment, with a 15-day money-back guarantee.
+          </p>
+        </div>
+        <div className="inline-flex rounded-lg border border-slate-300 bg-white p-1 dark:border-slate-700 dark:bg-slate-900">
           {(["monthly", "yearly"] as const).map((i) => (
             <button
               key={i}
               onClick={() => setInterval_(i)}
-              className={`flex items-center gap-2 rounded-full px-5 py-2 text-sm font-semibold capitalize transition-colors cursor-pointer ${
-                interval === i ? "bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white" : "text-slate-500 dark:text-slate-400"
+              aria-pressed={interval === i}
+              className={`cursor-pointer rounded-md px-4 py-2 text-sm font-semibold transition-colors ${
+                interval === i ? "bg-brand-600 text-white" : "text-slate-700 hover:text-brand-600 dark:text-slate-300"
               }`}
             >
-              {i}
-              {i === "yearly" && <span className="rounded bg-red-50 dark:bg-red-950 px-1.5 py-0.5 text-[10px] font-bold text-red-500">SAVE 40%</span>}
+              {i === "yearly" ? "Yearly, save 40%" : "Monthly"}
             </button>
           ))}
-        </div>
-
-        <div className="mt-4 flex flex-wrap items-center justify-center gap-5 text-xs text-slate-500 dark:text-slate-400">
-          <span>🛡 15-day money-back</span>
-          <span>🔒 Secure payments by Stripe</span>
-          <span>✅ Official APIs · no scraping</span>
         </div>
       </div>
 
@@ -163,17 +157,17 @@ export function PricingClient({
       )}
 
       {/* Usage on the current plan */}
-      <div className="card mt-6 p-5">
+      <div className="card mt-4 p-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 className="text-sm font-bold text-slate-900 dark:text-white">
               Your usage this cycle
-              <span className="ml-2 rounded-md bg-emerald-100 dark:bg-emerald-950 px-2 py-0.5 text-xs font-bold uppercase text-emerald-700 dark:text-emerald-300">
+              <span className="ml-2 text-xs font-bold capitalize text-brand-700 dark:text-brand-300">
                 {currentPlanName}
               </span>
             </h2>
             {subscription.cancelAtPeriodEnd && subscription.currentPeriodEnd && (
-              <p className="mt-1 text-xs text-amber-600 dark:text-amber-400">
+              <p className="mt-1 text-xs text-amber-700 dark:text-amber-400">
                 Cancels on <LocalDate value={subscription.currentPeriodEnd} /> — you keep this plan until then.
               </p>
             )}
@@ -185,7 +179,7 @@ export function PricingClient({
           </div>
           {subscription.hasCustomer && (
             <button onClick={openPortal} disabled={busy !== null} className="btn-secondary text-sm">
-              {busy === "portal" ? "Opening…" : "Manage billing →"}
+              {busy === "portal" ? "Opening…" : "Manage billing"}
             </button>
           )}
         </div>
@@ -198,7 +192,7 @@ export function PricingClient({
             const atLimit = m.used >= m.quota;
             return (
               <div key={m.label}>
-                <div className="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
+                <div className="flex items-center justify-between text-xs text-slate-600 dark:text-slate-400">
                   <span>{m.label}</span>
                   <span>
                     {m.used.toLocaleString(undefined, { maximumFractionDigits: 1 })} / {m.quota.toLocaleString()}
@@ -207,7 +201,7 @@ export function PricingClient({
                 </div>
                 <div className="mt-1 h-2 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
                   <div
-                    className={`h-full rounded-full transition-all ${atLimit ? "bg-red-500" : "bg-emerald-500"}`}
+                    className={`h-full rounded-full transition-all ${atLimit ? "bg-red-500" : "bg-brand-500"}`}
                     style={{ width: `${pct}%` }}
                   />
                 </div>
@@ -218,18 +212,16 @@ export function PricingClient({
       </div>
 
       {/* Free plan bar */}
-      <div className="card mt-8 flex flex-wrap items-center justify-around gap-4 p-5">
+      <div className="card mt-4 flex flex-wrap items-center justify-between gap-4 p-5">
         <span className="flex items-center gap-3">
-          <span className="flex h-9 w-9 items-center justify-center rounded-full bg-emerald-600 text-white">✓</span>
           <span>
-            <span className="block text-xs text-emerald-600 dark:text-emerald-400 font-semibold">Free plan</span>
-            <span className="text-xl font-extrabold text-slate-900 dark:text-white">Free</span>
+                        <span className="text-xl font-extrabold text-slate-900 dark:text-white">Free</span>
           </span>
         </span>
         {[["1", "profile"], [String(free.uploadsPerMonth), "uploads / month"], ["22", "platforms"]].map(([v, label]) => (
           <span key={label} className="text-center">
-            <span className="block text-2xl font-extrabold text-emerald-600 dark:text-emerald-400">{v}</span>
-            <span className="text-xs text-slate-500 dark:text-slate-400">{label}</span>
+            <span className="block text-2xl font-extrabold text-brand-600 dark:text-brand-400">{v}</span>
+            <span className="text-xs text-slate-600 dark:text-slate-400">{label}</span>
           </span>
         ))}
         {currentPlan !== "free" ? (
@@ -237,11 +229,11 @@ export function PricingClient({
             {busy === "free" ? "Cancelling…" : subscription.status ? "Cancel subscription" : "Downgrade"}
           </button>
         ) : (
-          <span className="rounded-full bg-green-50 dark:bg-green-950 px-3 py-1 text-xs font-medium text-green-700 dark:text-green-400">✓ Current plan</span>
+          <span className="text-xs font-medium text-green-700 dark:text-green-400">Your plan</span>
         )}
       </div>
 
-      <div className="mt-6 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
+      <div className="mt-4 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
         {paid.map((plan) => {
           const pricing = PLAN_PRICING[plan.id as PlanId];
           const monthly = interval === "yearly" ? Math.round(pricing.annualTotal / 12) : pricing.monthly;
@@ -249,30 +241,28 @@ export function PricingClient({
           return (
             <div
               key={plan.id}
-              className={`relative card p-6 ${plan.popular ? "border-2 border-emerald-500" : ""}`}
+              className={`relative card p-5 ${plan.popular ? "border-2 border-brand-500" : ""}`}
             >
-              {plan.popular && (
-                <span className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-emerald-600 px-3 py-1 text-[10px] font-bold uppercase tracking-wide text-white">
-                  ★ Most popular
-                </span>
-              )}
-              {isCurrent && (
-                <span className="absolute -top-3 left-4 rounded-full bg-green-100 dark:bg-green-950 border border-green-300 dark:border-green-800 px-2.5 py-0.5 text-[10px] font-bold text-green-700 dark:text-green-400">
-                  ✓ Current plan
-                </span>
-              )}
-              <p className="text-xs font-bold uppercase tracking-widest text-slate-400">Plan</p>
-              <h2 className="text-2xl font-extrabold text-slate-900 dark:text-white">{plan.name}</h2>
-              <p className="mt-2 min-h-10 text-sm text-slate-500 dark:text-slate-400">{plan.blurb}</p>
-              <p className="mt-4">
+              <div className="flex items-baseline justify-between gap-2">
+                <h2 className="text-2xl font-extrabold text-slate-900 dark:text-white">{plan.name}</h2>
+              </div>
+              <p className="mt-2 min-h-[60px] text-sm text-slate-600 dark:text-slate-400">{plan.blurb}</p>
+              <p className="mt-4 flex flex-wrap items-baseline justify-between gap-x-2">
+                <span>
                 <span className="align-top text-lg text-slate-400">$</span>
                 <span className="text-5xl font-extrabold text-slate-900 dark:text-white">{monthly}</span>
                 <span className="text-sm text-slate-400"> / month</span>
+                </span>
+                {isCurrent ? (
+                  <span className="text-sm font-semibold text-green-700 dark:text-green-400">Your plan</span>
+                ) : plan.popular ? (
+                  <span className="text-sm font-semibold text-brand-600 dark:text-brand-400">Most popular</span>
+                ) : null}
               </p>
               {interval === "yearly" && (
-                <p className="mt-1 text-xs text-slate-400">
+                <p className="mt-1 text-xs text-slate-600 dark:text-slate-400">
                   ${pricing.annualTotal} billed annually{" "}
-                  <span className="rounded bg-green-50 dark:bg-green-950 px-1.5 py-0.5 font-semibold text-green-600 dark:text-green-400">
+                  <span className="font-semibold text-green-600 dark:text-green-400">
                     Save ${pricing.saveYr}/yr
                   </span>
                 </p>
@@ -287,19 +277,18 @@ export function PricingClient({
                   : busy === plan.id
                     ? "Opening checkout…"
                     : subscription.status
-                      ? "Change plan →"
-                      : "Subscribe →"}
+                      ? "Change plan"
+                      : "Subscribe"}
               </button>
-              <p className="mt-5 text-xs font-bold uppercase tracking-widest text-slate-400">What&apos;s included</p>
               <ul className="mt-2 space-y-1.5 text-sm text-slate-600 dark:text-slate-300">
-                <li><strong className="text-emerald-600 dark:text-emerald-400 text-lg">{plan.profiles}</strong> profiles</li>
+                <li><strong className="text-brand-600 dark:text-brand-400 text-lg">{plan.profiles}</strong> profiles</li>
                 <li>{plan.uploadsPerMonth.toLocaleString()} uploads / month</li>
                 <li>{plan.ffmpegMinutes.toLocaleString()} FFmpeg minutes</li>
                 <li>{plan.team > 0 ? `${plan.team} team seats` : "No team seats"}</li>
                 <li>All 22 platforms</li>
                 <li>Analytics, scheduling &amp; pipelines</li>
               </ul>
-              <p className="mt-3 text-xs text-slate-400">Each profile links 1 account per platform</p>
+              <p className="mt-3 text-xs text-slate-600 dark:text-slate-400">Each profile links 1 account per platform</p>
             </div>
           );
         })}

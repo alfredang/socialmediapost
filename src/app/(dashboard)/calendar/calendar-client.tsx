@@ -19,7 +19,7 @@ interface CalEvent {
 type View = "month" | "week" | "day";
 
 const STATUS_COLORS: Record<string, string> = {
-  scheduled: "bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800",
+  scheduled: "bg-brand-100 dark:bg-brand-950 text-brand-700 dark:text-brand-300 border-brand-200 dark:border-brand-800",
   published: "bg-green-100 dark:bg-green-950 text-green-700 dark:text-green-300 border-green-200 dark:border-green-800",
   partial: "bg-amber-100 dark:bg-amber-950 text-amber-700 dark:text-amber-300 border-amber-200 dark:border-amber-800",
   failed: "bg-red-100 dark:bg-red-950 text-red-700 dark:text-red-300 border-red-200 dark:border-red-800",
@@ -112,7 +112,7 @@ function CalendarView({
   return (
     <div>
       <h1 className="text-3xl font-extrabold text-slate-900 dark:text-white">Calendar</h1>
-      <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">
+      <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
         Plan, schedule, and review your posts across every platform.
       </p>
 
@@ -131,7 +131,7 @@ function CalendarView({
                   key={v}
                   onClick={() => setView(v)}
                   className={`rounded-md px-3 py-1 text-sm font-medium capitalize transition-colors cursor-pointer ${
-                    view === v ? "bg-emerald-600 text-white" : "text-slate-600 dark:text-slate-300"
+                    view === v ? "bg-brand-600 text-white" : "text-slate-600 dark:text-slate-300"
                   }`}
                 >
                   {v}
@@ -159,7 +159,7 @@ function CalendarView({
         {view === "month" ? (
           <div className="mt-4 grid grid-cols-7 gap-px rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-200 dark:bg-slate-800">
             {days.slice(0, 7).map((d) => (
-              <div key={`h-${d.toISOString()}`} className="bg-slate-50 dark:bg-slate-900 px-2 py-1.5 text-xs font-semibold text-slate-500 dark:text-slate-400">
+              <div key={`h-${d.toISOString()}`} className="bg-slate-50 dark:bg-slate-900 px-2 py-1.5 text-xs font-semibold text-slate-600 dark:text-slate-400">
                 {d.toLocaleDateString(undefined, { weekday: "short" })}
               </div>
             ))}
@@ -167,17 +167,17 @@ function CalendarView({
               const evts = eventsOn(d);
               const inMonth = d.getMonth() === cursor.getMonth();
               return (
-                <div key={d.toISOString()} className={`min-h-24 bg-white dark:bg-slate-950 p-1.5 ${inMonth ? "" : "opacity-40"} ${isToday(d) ? "bg-amber-50 dark:bg-amber-950/30" : ""}`}>
-                  <span className={`text-xs font-medium ${isToday(d) ? "flex h-5 w-5 items-center justify-center rounded-full bg-emerald-600 text-white" : "text-slate-500 dark:text-slate-400"}`}>
+                <div key={d.toISOString()} className={`min-h-24 md:min-h-[calc((100vh-330px)/6)] bg-white dark:bg-slate-950 p-1.5 ${inMonth ? "" : "opacity-40"} ${isToday(d) ? "bg-amber-50 dark:bg-amber-950/30" : ""}`}>
+                  <span className={`text-xs font-medium ${isToday(d) ? "flex h-5 w-5 items-center justify-center rounded-full bg-brand-600 text-white" : "text-slate-600 dark:text-slate-400"}`}>
                     {d.getDate()}
                   </span>
                   <div className="mt-1 space-y-1">
                     {evts.slice(0, 3).map((e) => (
-                      <div key={e.id} className={`truncate rounded border px-1 py-0.5 text-[10px] font-medium ${STATUS_COLORS[e.status] ?? STATUS_COLORS.scheduled}`} title={e.title}>
+                      <div key={e.id} className={`truncate rounded border px-1 py-0.5 text-xs font-medium ${STATUS_COLORS[e.status] ?? STATUS_COLORS.scheduled}`} title={e.title}>
                         {e.title}
                       </div>
                     ))}
-                    {evts.length > 3 && <p className="text-[10px] text-slate-400">+{evts.length - 3} more</p>}
+                    {evts.length > 3 && <p className="text-xs text-slate-600 dark:text-slate-400">+{evts.length - 3} more</p>}
                   </div>
                 </div>
               );
@@ -186,20 +186,20 @@ function CalendarView({
         ) : (
           <div className="mt-4 grid gap-px rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-200 dark:bg-slate-800" style={{ gridTemplateColumns: `repeat(${days.length}, minmax(0,1fr))` }}>
             {days.map((d) => (
-              <div key={`h-${d.toISOString()}`} className={`bg-slate-50 dark:bg-slate-900 px-2 py-2 text-center text-xs font-semibold ${isToday(d) ? "text-emerald-600 dark:text-emerald-400" : "text-slate-500 dark:text-slate-400"}`}>
+              <div key={`h-${d.toISOString()}`} className={`bg-slate-50 dark:bg-slate-900 px-2 py-2 text-center text-xs font-semibold ${isToday(d) ? "text-brand-600 dark:text-brand-400" : "text-slate-600 dark:text-slate-400"}`}>
                 {d.toLocaleDateString(undefined, { weekday: "short", month: "numeric", day: "numeric" })}
               </div>
             ))}
             {days.map((d) => {
               const evts = eventsOn(d).sort((a, b) => a.date.localeCompare(b.date));
               return (
-                <div key={d.toISOString()} className={`min-h-72 bg-white dark:bg-slate-950 p-2 ${isToday(d) ? "bg-amber-50/60 dark:bg-amber-950/20" : ""}`}>
+                <div key={d.toISOString()} className={`min-h-72 md:min-h-[calc(100vh-310px)] bg-white dark:bg-slate-950 p-2 ${isToday(d) ? "bg-amber-50/60 dark:bg-amber-950/20" : ""}`}>
                   <div className="space-y-1.5">
-                    {evts.length === 0 && <p className="pt-8 text-center text-[10px] text-slate-300 dark:text-slate-600">—</p>}
+                    {evts.length === 0 && <p className="pt-8 text-center text-xs text-slate-600 dark:text-slate-400">—</p>}
                     {evts.map((e) => (
                       <div key={e.id} className={`rounded-lg border p-1.5 ${STATUS_COLORS[e.status] ?? STATUS_COLORS.scheduled}`}>
-                        <p className="text-[10px] font-semibold">{new Date(e.date).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}</p>
-                        <p className="truncate text-[11px] font-medium" title={e.title}>{e.title}</p>
+                        <p className="text-xs font-semibold">{new Date(e.date).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}</p>
+                        <p className="truncate text-xs font-medium" title={e.title}>{e.title}</p>
                         <div className="mt-1 flex gap-0.5">
                           {e.platforms.slice(0, 5).map((p) => (
                             <PlatformIcon key={p} platform={p} size={10} />
@@ -214,13 +214,13 @@ function CalendarView({
           </div>
         )}
 
-        <div className="mt-4 flex flex-wrap items-center gap-4 text-xs text-slate-500 dark:text-slate-400">
+        <div className="mt-4 flex flex-wrap items-center gap-4 text-xs text-slate-600 dark:text-slate-400">
           {Object.entries({ scheduled: "Scheduled", published: "Published", partial: "Partial", failed: "Failed" }).map(([k, label]) => (
             <span key={k} className="flex items-center gap-1.5">
               <span className={`h-2.5 w-2.5 rounded-full border ${STATUS_COLORS[k]}`} /> {label}
             </span>
           ))}
-          <Link href="/calendar/queue" className="ml-auto font-medium text-emerald-600 dark:text-emerald-400 hover:underline">
+          <Link href="/calendar/queue" className="ml-auto font-medium text-brand-600 dark:text-brand-400 hover:underline">
             Queue Settings →
           </Link>
         </div>

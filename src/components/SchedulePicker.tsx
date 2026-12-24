@@ -154,7 +154,7 @@ export function SchedulePicker({
                 onClick={() => setMonth(new Date(month.getFullYear(), month.getMonth() - 1, 1))}
                 disabled={atCurrentMonth}
                 aria-label="Previous month"
-                className="rounded-md p-1.5 text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer disabled:opacity-30 disabled:cursor-default"
+                className="rounded-md p-1.5 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer disabled:cursor-default"
               >
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="m15 18-6-6 6-6" /></svg>
               </button>
@@ -165,7 +165,7 @@ export function SchedulePicker({
                 type="button"
                 onClick={() => setMonth(new Date(month.getFullYear(), month.getMonth() + 1, 1))}
                 aria-label="Next month"
-                className="rounded-md p-1.5 text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
+                className="rounded-md p-1.5 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
               >
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="m9 18 6-6-6-6" /></svg>
               </button>
@@ -173,7 +173,7 @@ export function SchedulePicker({
 
             <div className="mt-2 grid grid-cols-7 gap-0.5 text-center">
               {WEEKDAYS.map((w) => (
-                <span key={w} className="h-8 w-10 sm:w-8 text-[11px] font-semibold leading-8 text-slate-500 dark:text-slate-400">
+                <span key={w} className="h-8 w-10 sm:w-8 text-xs font-semibold leading-8 text-slate-600 dark:text-slate-400">
                   {w}
                 </span>
               ))}
@@ -190,11 +190,11 @@ export function SchedulePicker({
                     disabled={d < today}
                     className={`h-10 w-10 sm:h-8 sm:w-8 rounded-md text-sm transition-colors ${
                       dateKey(d) === date
-                        ? "bg-emerald-500 font-bold text-slate-950"
+                        ? "bg-brand-600 font-bold text-white"
                         : d < today
                           ? "text-slate-300 dark:text-slate-600 cursor-default"
-                          : `cursor-pointer text-slate-700 dark:text-slate-200 hover:bg-emerald-50 dark:hover:bg-emerald-950 ${
-                              dateKey(d) === dateKey(new Date()) ? "font-bold text-emerald-700 dark:text-emerald-400" : ""
+                          : `cursor-pointer text-slate-700 dark:text-slate-200 hover:bg-brand-50 dark:hover:bg-brand-950 ${
+                              dateKey(d) === dateKey(new Date()) ? "font-bold text-brand-700 dark:text-brand-400" : ""
                             }`
                     }`}
                   >
@@ -222,8 +222,8 @@ export function SchedulePicker({
                 }}
                 className={`block w-full rounded-md px-2.5 py-2.5 sm:py-1.5 text-left text-sm transition-colors cursor-pointer ${
                   t.value === time
-                    ? "bg-emerald-500 font-bold text-slate-950"
-                    : "text-slate-600 dark:text-slate-300 hover:bg-emerald-50 dark:hover:bg-emerald-950"
+                    ? "bg-brand-600 font-bold text-white"
+                    : "text-slate-600 dark:text-slate-300 hover:bg-brand-50 dark:hover:bg-brand-950"
                 }`}
               >
                 {t.label}

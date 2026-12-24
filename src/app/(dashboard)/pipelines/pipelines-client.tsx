@@ -1,7 +1,9 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { EmptyGuide } from "@/components/EmptyGuide";
 import { PlatformIcon } from "@/components/PlatformIcon";
 import { StatusBadge } from "@/components/StatusBadge";
 import { Select } from "@/components/Select";
@@ -186,22 +188,22 @@ export function PipelinesClient({ pipelines, profiles }: { pipelines: Pipeline[]
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <h1 className="text-3xl font-extrabold text-slate-900 dark:text-white">Pipelines</h1>
-          <p className="mt-2 max-w-xl text-sm text-slate-500 dark:text-slate-400">
+          <p className="mt-2 max-w-3xl text-sm text-slate-600 dark:text-slate-400">
             Recurring content automation: load a queue of content items, pick platforms and a
             schedule, and the pipeline publishes them one by one — hands-free.
           </p>
         </div>
-        <button onClick={() => setShowWizard(true)} className="btn-primary">+ Create Pipeline</button>
+        {pipelines.length > 0 && <button onClick={() => setShowWizard(true)} className="btn-primary">Create pipeline</button>}
       </div>
 
-      <div className="mt-6 space-y-4">
+      <div className="mt-4 space-y-4">
         {pipelines.length === 0 && (
-          <div className="card p-10 text-center">
-            <p className="text-lg font-bold text-slate-900 dark:text-white">No pipelines yet</p>
-            <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
-              Create your first pipeline to automate a recurring posting schedule.
-            </p>
-          </div>
+          <EmptyGuide
+            title="Post on a schedule without lifting a finger"
+            body="A pipeline holds a list of posts and publishes the next one each time its slot comes round. Good for daily tips, weekly promos or a course series."
+            steps={["Pick a profile and the networks to post to.", "Choose the days and times.", "Add the posts. They go out in order, and can start again from the top."]}
+            action={<><button onClick={() => setShowWizard(true)} className="btn-primary">Create your first pipeline</button><Link href="/video" className="btn-secondary">Post one video instead</Link></>}
+          />
         )}
         {pipelines.map((p) => {
           const pending = p.items.filter((i) => i.status === "pending").length;
@@ -212,18 +214,18 @@ export function PipelinesClient({ pipelines, profiles }: { pipelines: Pipeline[]
               <div className="flex flex-wrap items-center gap-3">
                 <h2 className="text-lg font-bold text-slate-900 dark:text-white">{p.name}</h2>
                 <StatusBadge status={p.status} />
-                {p.loop && <span className="rounded-full bg-slate-100 dark:bg-slate-800 px-2 py-0.5 text-xs text-slate-500 dark:text-slate-400">↻ loop</span>}
+                {p.loop && <span className="text-xs text-slate-600 dark:text-slate-400">Repeats</span>}
                 <span className="text-xs text-slate-400">profile: {p.profile}</span>
                 <div className="ml-auto flex gap-2">
-                  <button onClick={() => action(p.id, "run-now")} className="btn-secondary px-3 py-1 text-xs" disabled={pending === 0}>▶ Run now</button>
+                  <button onClick={() => action(p.id, "run-now")} className="btn-secondary px-3 py-1 text-xs" disabled={pending === 0}>Run now</button>
                   <button onClick={() => action(p.id, p.status === "active" ? "pause" : "resume")} className="btn-secondary px-3 py-1 text-xs">
-                    {p.status === "active" ? "⏸ Pause" : "▶ Resume"}
+                    {p.status === "active" ? "Pause" : "Resume"}
                   </button>
                   <button
                     onClick={() => addItem(p.id)}
                     disabled={!textOk}
                     title={textOk ? "Add a text item" : "This pipeline's platforms need media — add media items in the create wizard"}
-                    className="btn-secondary px-3 py-1 text-xs disabled:opacity-40 disabled:cursor-not-allowed"
+                    className="btn-secondary px-3 py-1 text-xs disabled:cursor-not-allowed"
                   >
                     + Text item
                   </button>
@@ -232,7 +234,7 @@ export function PipelinesClient({ pipelines, profiles }: { pipelines: Pipeline[]
                   </button>
                 </div>
               </div>
-              <div className="mt-3 flex flex-wrap items-center gap-4 text-xs text-slate-500 dark:text-slate-400">
+              <div className="mt-3 flex flex-wrap items-center gap-4 text-xs text-slate-600 dark:text-slate-400">
                 <span className="flex items-center gap-1">
                   {p.platforms.map((pl) => (
                     <PlatformIcon key={pl} platform={pl} size={14} />
@@ -247,7 +249,7 @@ export function PipelinesClient({ pipelines, profiles }: { pipelines: Pipeline[]
                   {p.items.map((i, idx) => (
                     <li key={i.id} className="flex items-center gap-3 rounded-lg bg-slate-50 dark:bg-slate-800/50 px-3 py-2 text-sm">
                       <span className="w-6 text-xs font-bold text-slate-400">#{idx + 1}</span>
-                      <span className="rounded bg-slate-200 dark:bg-slate-700 px-1.5 py-0.5 text-[10px] font-semibold uppercase text-slate-500 dark:text-slate-300">
+                      <span className="text-xs font-semibold capitalize text-slate-500 dark:text-slate-300">
                         {i.type}
                         {i.type !== "text" && i.mediaCount > 0 && ` · ${i.mediaCount}`}
                       </span>
@@ -264,7 +266,7 @@ export function PipelinesClient({ pipelines, profiles }: { pipelines: Pipeline[]
 
       {showWizard && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4" onClick={() => setShowWizard(false)}>
-          <div className="card max-h-[90vh] w-full max-w-lg overflow-y-auto p-6" onClick={(e) => e.stopPropagation()}>
+          <div className="card max-h-[90vh] w-full max-w-lg overflow-y-auto p-5" onClick={(e) => e.stopPropagation()}>
             <div className="flex items-center justify-between">
               <h2 className="text-xl font-bold text-slate-900 dark:text-white">Create Pipeline</h2>
               <span className="text-xs text-slate-400">Step {step} of 3</span>
@@ -295,7 +297,7 @@ export function PipelinesClient({ pipelines, profiles }: { pipelines: Pipeline[]
                         onClick={() => setPlatforms((s) => (s.includes(pl) ? s.filter((x) => x !== pl) : [...s, pl]))}
                         className={`flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
                           platforms.includes(pl)
-                            ? "border-emerald-400 bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300"
+                            ? "border-brand-400 bg-brand-50 dark:bg-brand-950 text-brand-700 dark:text-brand-300"
                             : "border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300"
                         }`}
                       >
@@ -303,7 +305,7 @@ export function PipelinesClient({ pipelines, profiles }: { pipelines: Pipeline[]
                       </button>
                     ))}
                     {(profile?.platforms ?? []).length === 0 && (
-                      <p className="text-xs text-slate-400">No connected accounts on this profile.</p>
+                      <p className="text-xs text-slate-600 dark:text-slate-400">No connected accounts on this profile.</p>
                     )}
                   </div>
                 </div>
@@ -319,8 +321,8 @@ export function PipelinesClient({ pipelines, profiles }: { pipelines: Pipeline[]
                       <button
                         key={d}
                         onClick={() => setActiveDays((s) => (s.includes(d) ? s.filter((x) => x !== d) : [...s, d]))}
-                        className={`rounded-lg px-3 py-1.5 text-xs font-bold uppercase cursor-pointer ${
-                          activeDays.includes(d) ? "bg-emerald-600 text-white" : "bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400"
+                        className={`rounded-lg px-3 py-1.5 text-xs font-bold capitalize cursor-pointer ${
+                          activeDays.includes(d) ? "bg-brand-600 text-white" : "bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400"
                         }`}
                       >
                         {d}
@@ -331,10 +333,10 @@ export function PipelinesClient({ pipelines, profiles }: { pipelines: Pipeline[]
                 <div>
                   <label className="label" htmlFor="ptimes">Posting times (comma-separated, 24h)</label>
                   <input id="ptimes" className="input" placeholder="10:00, 15:30" value={slotTimes} onChange={(e) => setSlotTimes(e.target.value)} />
-                  <p className="mt-1 text-xs text-slate-400">Times in your timezone ({Intl.DateTimeFormat().resolvedOptions().timeZone}).</p>
+                  <p className="mt-1 text-xs text-slate-600 dark:text-slate-400">Times in your timezone ({Intl.DateTimeFormat().resolvedOptions().timeZone}).</p>
                 </div>
                 <label className="flex items-center gap-2 text-sm text-slate-700 dark:text-slate-300 cursor-pointer">
-                  <input type="checkbox" checked={loop} onChange={(e) => setLoop(e.target.checked)} className="accent-emerald-600" />
+                  <input type="checkbox" checked={loop} onChange={(e) => setLoop(e.target.checked)} className="accent-brand-600" />
                   Loop — restart from the first item when the queue is exhausted
                 </label>
               </div>
@@ -372,7 +374,7 @@ export function PipelinesClient({ pipelines, profiles }: { pipelines: Pipeline[]
                             type="checkbox"
                             checked={item.customize}
                             onChange={(e) => patchItem(i, { customize: e.target.checked })}
-                            className="accent-emerald-600"
+                            className="accent-brand-600"
                           />
                           Different content per platform
                         </label>
@@ -388,8 +390,8 @@ export function PipelinesClient({ pipelines, profiles }: { pipelines: Pipeline[]
                                 onClick={() => patchItem(i, { type: t.value })}
                                 className={`rounded-md px-3 py-1 text-xs font-semibold transition-colors cursor-pointer ${
                                   effType(item) === t.value
-                                    ? "bg-emerald-600 text-white"
-                                    : "text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200"
+                                    ? "bg-brand-600 text-white"
+                                    : "text-slate-600 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200"
                                 }`}
                               >
                                 {t.label}
@@ -397,7 +399,7 @@ export function PipelinesClient({ pipelines, profiles }: { pipelines: Pipeline[]
                             ))}
                           </div>
                           {i === 0 && textBlockedBy.length > 0 && (
-                            <p className="mt-1 text-[10px] text-slate-400">
+                            <p className="mt-1 text-xs text-slate-600 dark:text-slate-400">
                               Text posts aren&apos;t available for {textBlockedBy.map((p) => PLATFORM_MAP[p]?.name ?? p).join(", ")} —
                               they need photos or video.
                             </p>
@@ -428,10 +430,10 @@ export function PipelinesClient({ pipelines, profiles }: { pipelines: Pipeline[]
                                       <button
                                         key={t.value}
                                         onClick={() => patchOverride(i, pl, { type: t.value })}
-                                        className={`rounded-md px-2.5 py-0.5 text-[11px] font-semibold transition-colors cursor-pointer ${
+                                        className={`rounded-md px-2.5 py-0.5 text-xs font-semibold transition-colors cursor-pointer ${
                                           o.type === t.value
-                                            ? "bg-emerald-600 text-white"
-                                            : "text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200"
+                                            ? "bg-brand-600 text-white"
+                                            : "text-slate-600 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200"
                                         }`}
                                       >
                                         {t.label}
@@ -457,13 +459,13 @@ export function PipelinesClient({ pipelines, profiles }: { pipelines: Pipeline[]
                     </div>
                   ))}
                 </div>
-                <p className="mt-2 text-[10px] text-slate-400">
+                <p className="mt-2 text-xs text-slate-600 dark:text-slate-400">
                   Instagram, TikTok and Facebook fetch media from a public URL — set{" "}
                   <code className="font-mono">PUBLIC_BASE_URL</code> so uploaded files are reachable.
                 </p>
                 <button
                   onClick={() => setItems([...items, { type: "text", title: "", description: "", media: { media: [], urls: "" }, customize: false, perPlatform: {} }])}
-                  className="mt-2 text-sm font-medium text-emerald-600 dark:text-emerald-400 cursor-pointer"
+                  className="mt-2 text-sm font-medium text-brand-600 dark:text-brand-400 cursor-pointer"
                 >
                   + Add another item
                 </button>

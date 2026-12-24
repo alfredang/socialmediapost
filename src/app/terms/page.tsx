@@ -32,7 +32,7 @@ export default function TermsPage() {
           You are responsible for the accuracy of your account information and for keeping your
           credentials and API keys confidential. Anything published through your account or API keys
           is treated as authorized by you. Notify us immediately via the{" "}
-          <Link href="/support" className="text-emerald-600 dark:text-emerald-400 underline transition-colors hover:text-emerald-700 dark:hover:text-emerald-300">
+          <Link href="/support" className="text-brand-600 dark:text-brand-400 underline transition-colors hover:text-brand-700 dark:hover:text-brand-300">
             Help Center
           </Link>{" "}
           if you believe your account has been compromised.
@@ -78,7 +78,7 @@ export default function TermsPage() {
         <p>
           Paid plans are billed in advance on a monthly or yearly cycle and set the limits shown on
           the{" "}
-          <Link href="/pricing" className="text-emerald-600 dark:text-emerald-400 underline transition-colors hover:text-emerald-700 dark:hover:text-emerald-300">
+          <Link href="/pricing" className="text-brand-600 dark:text-brand-400 underline transition-colors hover:text-brand-700 dark:hover:text-brand-300">
             Pricing
           </Link>{" "}
           page (profiles, API volume, features). Fees are non-refundable except where required by

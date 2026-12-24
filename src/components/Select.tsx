@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 
 // Themed dropdown to replace native <select>, whose OS-drawn option list can't
 // be styled and renders as a bright white box on the dark dashboard. Matches
-// the SchedulePicker popover: dark surface, emerald-selected rows.
+// the SchedulePicker popover: dark surface, brand-selected rows.
 
 export interface SelectOption {
   value: string;
@@ -114,8 +114,8 @@ export function Select({
               }}
               className={`block w-full truncate rounded-md px-2.5 py-2 text-left text-sm transition-colors cursor-pointer ${
                 o.value === value
-                  ? "bg-emerald-500 font-bold text-slate-950"
-                  : "text-slate-600 dark:text-slate-300 hover:bg-emerald-50 dark:hover:bg-emerald-950"
+                  ? "bg-brand-600 font-bold text-white"
+                  : "text-slate-600 dark:text-slate-300 hover:bg-brand-50 dark:hover:bg-brand-950"
               }`}
             >
               {o.label}
