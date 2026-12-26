@@ -4,7 +4,7 @@
 
 import { req, check, section, done, setup, teardown, assert } from "./_harness.mjs";
 
-console.log("\nSocialPost — plan quotas (free)");
+console.log("\nLahLah Post — plan quotas (free)");
 const ctx = await setup("quota"); // free plan: 1 profile, 10 uploads/mo, 0 team, 30 ffmpeg min
 const { cookie, apiKey, profileId } = ctx;
 

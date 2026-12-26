@@ -7,13 +7,19 @@ import { PLATFORM_MAP } from "./platforms";
 export function composeCopy(
   platforms: string[],
   title: string,
-  caption: string
+  caption: string,
+  perPlatform: Record<string, unknown> = {}
 ): { title: string; description: string; overrides: Record<string, string> } {
   const overrides: Record<string, string> = {};
   if (caption) {
     for (const p of platforms) {
       if (PLATFORM_MAP[p]?.titleRole !== "titled") overrides[`${p}_title`] = "";
     }
+  }
+  for (const [p, text] of Object.entries(perPlatform)) {
+    if (!platforms.includes(p) || typeof text !== "string") continue;
+    overrides[`${p}_description`] = text;
+    if (PLATFORM_MAP[p]?.titleRole !== "titled") overrides[`${p}_title`] = "";
   }
   const firstLine = caption.split("\n").find((l) => l.trim())?.trim() ?? "";
   return { title: title || firstLine, description: caption, overrides };

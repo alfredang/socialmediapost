@@ -11,7 +11,7 @@ import { decrypt, encrypt } from "./secret-box";
 export type SettingSpec = {
   key: string;
   label: string;
-  group: "google" | "gmail" | "smtp" | "linkedin" | "tiktok" | "instagram";
+  group: "google" | "gmail" | "smtp" | "linkedin" | "tiktok" | "instagram" | "ai";
   secret: boolean;
   placeholder?: string;
   hint?: string;
@@ -66,7 +66,7 @@ export const SETTING_SPECS: SettingSpec[] = [
   { key: "SMTP_USER", label: "Username", group: "smtp", secret: false, placeholder: "no-reply@example.com" },
   { key: "SMTP_PASS", label: "Password", group: "smtp", secret: true },
   { key: "SMTP_SECURE", label: "Force TLS", group: "smtp", secret: false, placeholder: "false", hint: "\"true\" for port 465; port 465 is treated as secure automatically" },
-  { key: "MAIL_FROM", label: "From address", group: "smtp", secret: false, placeholder: "SocialPost <no-reply@example.com>" },
+  { key: "MAIL_FROM", label: "From address", group: "smtp", secret: false, placeholder: "LahLah Post <no-reply@example.com>" },
 
   // LinkedIn publishing. Without these the Connect button on the Users page
   // cannot start an OAuth flow, so posts fail with "isn't OAuth-connected".
@@ -81,6 +81,10 @@ export const SETTING_SPECS: SettingSpec[] = [
   // Instagram publishing (Instagram API with Instagram Login).
   { key: "INSTAGRAM_CLIENT_ID", label: "Instagram app ID", group: "instagram", secret: false, placeholder: "1234567890123456" },
   { key: "INSTAGRAM_CLIENT_SECRET", label: "Instagram app secret", group: "instagram", secret: true },
+
+  // Writes titles, captions and hashtags (lib/copywriter.ts). Without it people
+  // get a plain draft made from their own words.
+  { key: "ANTHROPIC_API_KEY", label: "Anthropic API key", group: "ai", secret: true, placeholder: "sk-ant-…", hint: "From platform.claude.com. Usage is billed to that account." },
 ];
 
 const SPEC_BY_KEY = new Map(SETTING_SPECS.map((s) => [s.key, s]));

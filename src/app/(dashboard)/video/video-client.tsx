@@ -20,6 +20,8 @@ const MAIN = ["youtube", "instagram", "tiktok"];
 const OTHERS = platformsForType("video").map((p) => p.id).filter((p) => CONNECTABLE_PLATFORM_SET.has(p) && !MAIN.includes(p));
 const MAX_BYTES = 1024 * 1024 * 1024;
 
+const WRITER = { open: false, topic: "", busy: false };
+
 type Upload =
   | { state: "none" }
   | { state: "uploading"; percent: number }
@@ -54,6 +56,10 @@ export function VideoClient({ profiles }: { profiles: Profile[] }) {
 
   const [caption, setCaption] = useState("");
   const [title, setTitle] = useState("");
+  // Captions written for one network each; they win over the shared caption.
+  const [own, setOwn] = useState<Record<string, string>>({});
+  const [titleIdeas, setTitleIdeas] = useState<string[]>([]);
+  const [writer, setWriter] = useState<{ open: boolean; topic: string; busy: boolean; note?: string; error?: string }>(WRITER);
   const [ytPrivacy, setYtPrivacy] = useState<string>("public");
   const [tiktok, setTiktok] = useState<TikTokState>(EMPTY_TIKTOK);
   const [when, setWhen] = useState<"now" | "schedule" | "draft">("now");
@@ -131,14 +137,38 @@ export function VideoClient({ profiles }: { profiles: Profile[] }) {
     setTiktok(EMPTY_TIKTOK);
   }
 
+  async function write() {
+    const networks = selected.filter((p) => MAIN.includes(p));
+    setWriter((w) => ({ ...w, busy: true, note: undefined, error: undefined }));
+    const d = await fetch("/api/internal/copy", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ topic: writer.topic, networks }),
+    }).then((r) => r.json()).catch(() => null);
+    if (!d?.success) {
+      setWriter((w) => ({ ...w, busy: false, error: d?.error ?? "Couldn't write it. Try again." }));
+      return;
+    }
+    const copy = d.copy as Record<string, { title?: string; caption: string }>;
+    setOwn(Object.fromEntries(Object.entries(copy).map(([p, c]) => [p, c.caption])));
+    if (copy.youtube?.title) setTitle(copy.youtube.title);
+    setTitleIdeas(d.title_options ?? []);
+    // Channels without their own version still need words.
+    if (!caption.trim()) setCaption((copy.instagram ?? copy.tiktok ?? copy.youtube)?.caption ?? "");
+    setWriter((w) => ({ ...w, open: false, busy: false, note: d.note }));
+  }
+
   const toggle = (p: string) => setSelected((s) => (s.includes(p) ? s.filter((x) => x !== p) : [...s, p]));
 
   const wantsTitle = selected.some(isTitled);
   const limit = (p: string) =>
     p === "tiktok" && tiktok.creator?.maxSeconds ? tiktok.creator.maxSeconds : PLATFORM_MAP[p].videoMaxSeconds;
   const tooLong = meta ? selected.filter((p) => meta.seconds > limit(p)) : [];
+  const separate = selected.filter((p) => p in own);
+  const sharing = selected.filter((p) => !(p in own));
+  const wordless = separate.filter((p) => !isTitled(p) && !own[p].trim());
   // The network with the least room decides the counter.
-  const tightest = selected.reduce<string | null>((best, p) => {
+  const tightest = sharing.reduce<string | null>((best, p) => {
     const room = (x: string) => (isTitled(x) || PLATFORM_MAP[x].titleRole === "caption" ? PLATFORM_MAP[x].bodyMax : PLATFORM_MAP[x].titleMax);
     return !best || room(p) < room(best) ? p : best;
   }, null);
@@ -154,9 +184,11 @@ export function VideoClient({ profiles }: { profiles: Profile[] }) {
       ? "Add a video"
       : selected.length === 0
         ? "Choose at least one channel"
-        : wantsTitle && !title.trim() && !caption.trim()
+        : wantsTitle && !title.trim() && !caption.trim() && !own.youtube?.trim()
           ? "Add a title for YouTube"
-          : !caption.trim() && !title.trim()
+          : wordless.length
+            ? `Write a caption for ${wordless.map((p) => PLATFORM_MAP[p].name).join(" and ")}`
+          : sharing.length > 0 && !caption.trim() && !title.trim()
             ? "Write a caption"
             : tooLong.length
               ? `This video is too long for ${tooLong.map((p) => PLATFORM_MAP[p].name).join(" and ")}`
@@ -172,7 +204,12 @@ export function VideoClient({ profiles }: { profiles: Profile[] }) {
     if (blocker || upload.state !== "done") return;
     setSubmitting(true);
     setError(null);
-    const copy = composeCopy(selected, title.trim(), caption.trim());
+    const copy = composeCopy(
+      selected,
+      title.trim(),
+      caption.trim() || separate.map((p) => own[p].trim()).find(Boolean) || "",
+      Object.fromEntries(separate.map((p) => [p, own[p].trim()]))
+    );
     const form = new FormData();
     form.set("profileId", profileId);
     form.set("type", "video");
@@ -208,6 +245,9 @@ export function VideoClient({ profiles }: { profiles: Profile[] }) {
     setPost(null);
     setCaption("");
     setTitle("");
+    setOwn({});
+    setTitleIdeas([]);
+    setWriter(WRITER);
     setWhen("now");
     setScheduledAt("");
     // Audience and disclosure must be chosen afresh for every TikTok video.
@@ -374,10 +414,68 @@ export function VideoClient({ profiles }: { profiles: Profile[] }) {
 
             {/* Words */}
             <section aria-labelledby="words" className="space-y-4">
-              <h2 id="words" className="text-lg font-semibold text-slate-900 dark:text-white">What should it say?</h2>
-              <div>
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <h2 id="words" className="text-lg font-semibold text-slate-900 dark:text-white">What should it say?</h2>
+                {!writer.open && selected.some((p) => MAIN.includes(p)) && (
+                  <button
+                    type="button"
+                    className="btn-secondary"
+                    onClick={() => setWriter((w) => ({ ...w, open: true, topic: w.topic || [title, caption].filter(Boolean).join("\n") }))}
+                  >
+                    Write it for me
+                  </button>
+                )}
+              </div>
+              {writer.open && (
+                <div className="anim-reveal rounded-2xl border border-brand-200 bg-brand-50 p-4 dark:border-white/10 dark:bg-white/5">
+                  <label className="label" htmlFor="topic">What is the video about?</label>
+                  <textarea
+                    id="topic"
+                    rows={3}
+                    autoFocus
+                    className="input text-base"
+                    placeholder="A 40-second tip on keeping sourdough starter alive while you travel"
+                    value={writer.topic}
+                    onChange={(e) => setWriter((w) => ({ ...w, topic: e.target.value }))}
+                  />
+                  <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
+                    You get a title, captions, hashtags and emoji for each network. Read them before you post.
+                  </p>
+                  {writer.error && <p role="alert" className="mt-2 text-sm text-red-700 dark:text-red-400">{writer.error}</p>}
+                  <div className="mt-3 flex gap-2">
+                    <button type="button" className="btn-primary" disabled={writer.busy || !writer.topic.trim()} onClick={write}>
+                      {writer.busy ? "Writing…" : separate.length ? "Write and replace" : "Write"}
+                    </button>
+                    <button type="button" className="btn-secondary" disabled={writer.busy} onClick={() => setWriter((w) => ({ ...w, open: false, error: undefined }))}>Cancel</button>
+                  </div>
+                </div>
+              )}
+              {writer.note && <p role="status" className="text-sm text-slate-700 dark:text-slate-300">{writer.note}</p>}
+              {separate.map((p) => {
+                const max = PLATFORM_MAP[p].bodyMax;
+                const length = graphemeLength(own[p]);
+                return (
+                  <div key={p}>
+                    <div className="flex items-baseline justify-between">
+                      <label className="label flex items-center gap-2" htmlFor={`own-${p}`}>
+                        <PlatformIcon platform={p} size={15} /> {PLATFORM_MAP[p].name} {isTitled(p) ? "description" : "caption"}
+                      </label>
+                      <span className={`text-xs tabular-nums ${length > max ? "font-semibold text-red-700 dark:text-red-400" : "text-slate-600 dark:text-slate-400"}`}>
+                        {length} of {max.toLocaleString()}
+                      </span>
+                    </div>
+                    <textarea id={`own-${p}`} rows={5} className="input text-base" value={own[p]} onChange={(e) => setOwn((o) => ({ ...o, [p]: e.target.value }))} />
+                  </div>
+                );
+              })}
+              {separate.length > 0 && (
+                <button type="button" className="cursor-pointer text-sm font-medium text-brand-600 hover:underline dark:text-brand-400" onClick={() => { setOwn({}); setTitleIdeas([]); }}>
+                  Use one caption for every channel
+                </button>
+              )}
+              {(sharing.length > 0 || selected.length === 0) && <div>
                 <div className="flex items-baseline justify-between">
-                  <label className="label" htmlFor="caption">Caption and hashtags</label>
+                  <label className="label" htmlFor="caption">{separate.length ? "Caption for your other channels" : "Caption and hashtags"}</label>
                   {tightest && (
                     <span className={`text-xs tabular-nums ${used > room ? "font-semibold text-red-700 dark:text-red-400" : "text-slate-600 dark:text-slate-400"}`}>
                       {used} of {room.toLocaleString()} for {PLATFORM_MAP[tightest].name}
@@ -395,7 +493,7 @@ export function VideoClient({ profiles }: { profiles: Profile[] }) {
                 {used > room && tightest && (
                   <p className="mt-1 text-xs text-slate-600 dark:text-slate-400">{PLATFORM_MAP[tightest].name} will show a shortened version.</p>
                 )}
-              </div>
+              </div>}
               {wantsTitle && (
                 <div className="anim-reveal grid gap-4 sm:grid-cols-[1fr_180px]">
                   <div>
@@ -411,6 +509,15 @@ export function VideoClient({ profiles }: { profiles: Profile[] }) {
                       value={title}
                       onChange={(e) => setTitle(e.target.value)}
                     />
+                    {titleIdeas.filter((t) => t !== title).length > 0 && (
+                      <ul className="mt-2 space-y-1" aria-label="Other titles">
+                        {titleIdeas.filter((t) => t !== title).map((t) => (
+                          <li key={t}>
+                            <button type="button" className="cursor-pointer text-left text-sm text-brand-600 hover:underline dark:text-brand-400" onClick={() => setTitle(t)}>{t}</button>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
                   </div>
                   {selected.includes("youtube") && (
                     <div>
@@ -467,8 +574,9 @@ export function VideoClient({ profiles }: { profiles: Profile[] }) {
           <Preview
             src={src}
             platforms={selected.filter((p) => MAIN.includes(p))}
-            title={title || caption.split("\n")[0]}
+            title={title || (own.youtube ?? caption).split("\n")[0]}
             caption={caption}
+            own={own}
             handles={Object.fromEntries(profile.accounts.map((a) => [a.platform, a.handle]))}
             onMeta={setMeta}
           />
@@ -481,18 +589,20 @@ export function VideoClient({ profiles }: { profiles: Profile[] }) {
 // ── Preview: the clip cropped the way each channel shows it ──────────────────
 
 function Preview({
-  src, platforms, title, caption, handles, onMeta,
+  src, platforms, title, caption: shared, own, handles, onMeta,
 }: {
   src: string | null;
   platforms: string[];
   title: string;
   caption: string;
+  own: Record<string, string>;
   handles: Record<string, string>;
   onMeta: (m: { seconds: number; width: number; height: number }) => void;
 }) {
   const [pick, setPick] = useState("tiktok");
   const tab = platforms.includes(pick) ? pick : platforms[0] ?? "tiktok";
   const wide = tab === "youtube";
+  const caption = own[tab] ?? shared;
   return (
     <aside className="lg:sticky lg:top-8" aria-label="Preview">
       <div className="flex items-center justify-between">

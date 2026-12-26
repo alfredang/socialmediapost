@@ -61,6 +61,7 @@ export function SettingsClient({
       linkedin: rows.filter((r) => r.group === "linkedin"),
       tiktok: rows.filter((r) => r.group === "tiktok"),
       instagram: rows.filter((r) => r.group === "instagram"),
+      ai: rows.filter((r) => r.group === "ai"),
     }),
     [rows]
   );
@@ -225,6 +226,17 @@ export function SettingsClient({
           <CopyField label="Authorized redirect URI" value={redirectUri} />
         </div>
         <div className="grid gap-4 sm:grid-cols-2">{groups.google.map(field)}</div>
+      </section>
+
+      <section id="ai" className="card space-y-4 p-5">
+        <div>
+          <h2 className="font-bold text-slate-900 dark:text-white">AI writing</h2>
+          <p className="text-sm text-slate-600 dark:text-slate-400">
+            Lets Claude write titles, captions and hashtags for each network. What people type about
+            their video is sent to Anthropic. Each account can use it 50 times a day.
+          </p>
+        </div>
+        {groups.ai.map(field)}
       </section>
 
       <section id="tiktok" className="card space-y-4 p-5">

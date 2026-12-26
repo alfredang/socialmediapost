@@ -12,7 +12,7 @@ const vid = (name = "a.mp4") => ({ name, type: "video/mp4" });
 const st = (o: Partial<Parameters<typeof derivePreview>[0]> = {}) =>
   derivePreview({ method: "file", files: [], mediaUrls: "", ...o });
 
-console.log("\nSocialPost — composer side panel");
+console.log("\nLahLah Post — composer side panel");
 
 section("text mode ignores any file selection (the reported bug)");
 {

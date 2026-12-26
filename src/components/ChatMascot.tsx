@@ -5,10 +5,10 @@ import { Mascot } from "@/components/Mascot";
 import { whatsappLink } from "@/lib/contact";
 
 const TOPICS = [
-  { label: "Post my first video", text: "Hi, I'd like help posting my first video with SocialPost." },
-  { label: "Connect YouTube, Instagram or TikTok", text: "Hi, I'd like help connecting my channels to SocialPost." },
-  { label: "Post from Claude or Codex", text: "Hi, I'd like help connecting SocialPost to Claude or Codex." },
-  { label: "Choose a plan", text: "Hi, which SocialPost plan suits me?" },
+  { label: "Post my first video", text: "Hi, I'd like help posting my first video with LahLah Post." },
+  { label: "Connect YouTube, Instagram or TikTok", text: "Hi, I'd like help connecting my channels to LahLah Post." },
+  { label: "Post from Claude or Codex", text: "Hi, I'd like help connecting LahLah Post to Claude or Codex." },
+  { label: "Choose a plan", text: "Hi, which LahLah Post plan suits me?" },
 ];
 
 const NUDGES = [

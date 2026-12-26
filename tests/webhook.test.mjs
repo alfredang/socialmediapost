@@ -3,7 +3,7 @@
 import { check, section, done, assert } from "./_harness.mjs";
 import { parseWebhookEvent } from "../sdks/node/index.mjs";
 
-console.log("\nSocialPost — webhook parser (SDK)");
+console.log("\nLahLah Post — webhook parser (SDK)");
 
 section("parses the real post.completed payload");
 {
@@ -37,9 +37,9 @@ section("rejects anything that isn't a known event");
   check("unknown event throws", () =>
     assert.throws(() => parseWebhookEvent({ event: "post.deleted" }), /Unknown webhook event/));
   check("non-object throws", () =>
-    assert.throws(() => parseWebhookEvent(42), /Not a SocialPost webhook payload/));
+    assert.throws(() => parseWebhookEvent(42), /Not a LahLah Post webhook payload/));
   check("missing event field throws", () =>
-    assert.throws(() => parseWebhookEvent({ request_id: "r" }), /Not a SocialPost webhook payload/));
+    assert.throws(() => parseWebhookEvent({ request_id: "r" }), /Not a LahLah Post webhook payload/));
 }
 
 process.exit(done("webhook.test.mjs"));

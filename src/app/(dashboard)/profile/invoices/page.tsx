@@ -18,7 +18,7 @@ export default async function InvoicesPage() {
       <Link href="/profile" className="text-sm text-slate-600 dark:text-slate-400 hover:text-brand-600">Back to profile</Link>
       <h1 className="mt-3 text-3xl font-extrabold text-slate-900 dark:text-white">Invoices</h1>
       <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
-        Invoices issued by Stripe for your SocialPost subscription. Click <strong>View</strong> to
+        Invoices issued by Stripe for your LahLah Post subscription. Click <strong>View</strong> to
         open the invoice or <strong>PDF</strong> for the download.
       </p>
 

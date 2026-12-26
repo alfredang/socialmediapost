@@ -27,7 +27,7 @@ function fail(msg) {
 if (!KEY) fail("Set SOCIALPOST_API_KEY in your environment (do not paste it into chat).");
 if (!USER) fail("Set SOCIALPOST_USER to the profile name that owns the connected Facebook account.");
 
-console.log(`\n── SocialPost live Facebook Page list ──`);
+console.log(`\n── LahLah Post live Facebook Page list ──`);
 console.log(`  base:    ${BASE}`);
 console.log(`  profile: ${USER}`);
 console.log(`  key:     ${KEY.slice(0, 6)}… (from env)\n`);

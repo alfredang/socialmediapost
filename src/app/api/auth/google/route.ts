@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { appBaseUrl } from "@/lib/base-url";
 import { applySettingsToEnv } from "@/lib/settings";
+import { NEXT_COOKIE, nextCookieOptions, safeNext } from "@/lib/login-next";
 
 // GET /api/auth/google — starts Google OAuth.
 // Requires GOOGLE_CLIENT_ID/GOOGLE_CLIENT_SECRET, from the environment or the
@@ -22,5 +23,9 @@ export async function GET(req: NextRequest) {
   url.searchParams.set("response_type", "code");
   url.searchParams.set("scope", "openid email profile");
   url.searchParams.set("prompt", "select_account");
-  return NextResponse.redirect(url);
+  const res = NextResponse.redirect(url);
+  const next = safeNext(req.nextUrl.searchParams.get("next"));
+  if (next) res.cookies.set(NEXT_COOKIE, next, nextCookieOptions);
+  else res.cookies.delete(NEXT_COOKIE);
+  return res;
 }

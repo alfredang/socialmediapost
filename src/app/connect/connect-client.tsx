@@ -57,7 +57,7 @@ export function ConnectClient({
       <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
         Link your social media accounts to profile <strong>{profile}</strong>. Your content manager
         will be able to publish on your behalf. You&apos;ll sign in with each platform directly —
-        SocialPost never sees your password.
+        LahLah Post never sees your password.
       </p>
 
       {notice && (

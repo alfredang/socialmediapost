@@ -1,6 +1,6 @@
 # Billing — Stripe Setup Manual
 
-How SocialPost charges for plans, and what you must configure before paid plans
+How LahLah Post charges for plans, and what you must configure before paid plans
 work. Like every other integration, secrets go in `.env` and are read via
 `process.env`.
 

@@ -485,7 +485,7 @@ export function AnalyticsClient({
                   </div>
                 ) : metricDefs.length === 0 ? (
                   <p className="mt-4 text-sm text-slate-600 dark:text-slate-400">
-                    SocialPost doesn&apos;t collect analytics for {PLATFORM_MAP[acc.platform]?.name} yet.
+                    LahLah Post doesn&apos;t collect analytics for {PLATFORM_MAP[acc.platform]?.name} yet.
                   </p>
                 ) : hasData ? (
                   <>

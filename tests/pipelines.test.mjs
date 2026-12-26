@@ -3,7 +3,7 @@
 
 import { req, check, section, done, setup, teardown, assert } from "./_harness.mjs";
 
-console.log("\nSocialPost — pipelines");
+console.log("\nLahLah Post — pipelines");
 const ctx = await setup("pipe");
 const { cookie, profileId } = ctx;
 

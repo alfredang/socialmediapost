@@ -1,4 +1,4 @@
-# SocialPost Node.js SDK
+# LahLah Post Node.js SDK
 
 ```bash
 npm install ./sdks/node
@@ -59,7 +59,7 @@ console.log(await client.validateJwt(access_token));       // public — no key 
 
 ### Webhooks
 
-Set your account webhook URL in the dashboard; SocialPost POSTs a JSON body when
+Set your account webhook URL in the dashboard; LahLah Post POSTs a JSON body when
 a post finishes. Parse it into a typed event:
 
 ```js

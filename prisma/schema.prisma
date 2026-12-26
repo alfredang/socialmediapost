@@ -261,13 +261,62 @@ model TeamInvite {
   createdAt DateTime @default(now())
 }
 
+// One app the account owner allowed in through OAuth (Claude, ChatGPT, n8n…).
+// Deleting the row revokes the app: its tokens cascade with it.
 model ConnectedApp {
-  id        String   @id @default(cuid())
-  accountId String
-  account   Account  @relation(fields: [accountId], references: [id], onDelete: Cascade)
-  name      String
-  scopes    String   @default("[]")
-  createdAt DateTime @default(now())
+  id         String       @id @default(cuid())
+  accountId  String
+  account    Account      @relation(fields: [accountId], references: [id], onDelete: Cascade)
+  name       String
+  scopes     String       @default("[]")
+  clientId   String?
+  client     OAuthClient? @relation(fields: [clientId], references: [id], onDelete: Cascade)
+  lastUsedAt DateTime?
+  createdAt  DateTime     @default(now())
+
+  tokens OAuthToken[]
+
+  @@index([accountId])
+}
+
+// Registered by the app itself (RFC 7591). Anyone can register, so a name here
+// proves nothing; the consent page shows the redirect host as well.
+model OAuthClient {
+  id           String   @id @default(cuid())
+  name         String
+  redirectUris String // JSON string[]
+  secretHash   String? // null = public client, PKCE only
+  createdAt    DateTime @default(now())
+
+  codes OAuthCode[]
+  apps  ConnectedApp[]
+}
+
+// Codes and tokens are stored as sha256 hashes, never in the clear.
+model OAuthCode {
+  hash          String      @id
+  clientId      String
+  client        OAuthClient @relation(fields: [clientId], references: [id], onDelete: Cascade)
+  accountId     String
+  redirectUri   String
+  codeChallenge String
+  scopes        String // JSON string[]
+  appId         String? // set when exchanged, so a replayed code can revoke it
+  expiresAt     DateTime
+  usedAt        DateTime?
+}
+
+model OAuthToken {
+  hash      String       @id
+  kind      String // access|refresh
+  appId     String
+  app       ConnectedApp @relation(fields: [appId], references: [id], onDelete: Cascade)
+  scopes    String // JSON string[]
+  expiresAt DateTime
+  usedAt    DateTime? // refresh tokens rotate; set once spent
+  createdAt DateTime     @default(now())
+
+  @@index([appId])
 }
 
 model OtpCode {

@@ -13,9 +13,9 @@ import { CurlTabs } from "./landing-curl-tabs";
 const NETWORKS = PLATFORMS.filter((p) => CONNECTABLE_PLATFORM_SET.has(p.id));
 
 export const metadata = {
-  title: "SocialPost: post one video to YouTube, Instagram and TikTok",
+  title: "LahLah Post: post one video to YouTube, Instagram and TikTok",
   description:
-    "Add a video once and publish it to YouTube, Instagram, TikTok and more. Schedule it, post from Claude or Codex, or use one API call.",
+    "Add a video once and publish it to YouTube, Instagram, TikTok and more. Schedule it, post from Claude, ChatGPT or n8n, or use one API call.",
 };
 
 const PER_CHANNEL = [
@@ -65,14 +65,14 @@ export default async function LandingPage() {
                 Post one video to YouTube, Instagram and TikTok
               </h1>
               <p className="mt-4 max-w-lg text-lg leading-relaxed text-slate-700 dark:text-slate-300">
-                Drop the file in, write one caption and press publish. SocialPost fits it to each
-                channel and gives you the links.
+                Drop the file in and press publish. LahLah Post can write the title, captions and
+                hashtags for each channel, and it gives you the links.
               </p>
               <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
                 <Link href={start} className="btn-primary px-7 py-3.5 text-base">Post your first video</Link>
-                <a href="#agents" className="font-semibold text-slate-900 underline decoration-brand-500 decoration-2 underline-offset-4 hover:text-brand-600 dark:text-white">
-                  Post from Claude or Codex
-                </a>
+                <Link href="/mcp" className="font-semibold text-slate-900 underline decoration-brand-500 decoration-2 underline-offset-4 hover:text-brand-600 dark:text-white">
+                  Post from Claude or ChatGPT
+                </Link>
               </div>
               <p className="mt-4 text-sm text-slate-700 dark:text-slate-300">Free for {PLANS[0].uploadsPerMonth} posts a month. No card needed.</p>
             </div>
@@ -117,10 +117,10 @@ export default async function LandingPage() {
         <section id="agents" className="scroll-mt-16 bg-brand-50 py-6 dark:bg-slate-900 lg:py-8">
           <div className="rise mx-auto grid max-w-7xl gap-6 px-4 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-10">
             <div className="min-w-0">
-              <h2 className={H2}>Ask Claude or Codex to post it</h2>
+              <h2 className={H2}>Ask your AI app to post it</h2>
               <p className="mb-4 mt-3 max-w-xl text-lg text-slate-700 dark:text-slate-300">
-                SocialPost has a built-in MCP server. Connect it once with your API key, then ask in
-                plain words.
+                Connect Claude, ChatGPT, n8n, Muse or any app that supports MCP. Sign in once, then ask in
+                plain words. <Link href="/mcp" className="font-semibold text-brand-700 underline underline-offset-4 dark:text-brand-300">See what you can ask</Link>
               </p>
               <McpConnect baseUrl={baseUrl} />
             </div>

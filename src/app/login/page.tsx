@@ -4,6 +4,7 @@ import { Suspense, useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { Mascot } from "@/components/Mascot";
+import { HOME, safeNext } from "@/lib/login-next";
 
 const URL_ERRORS: Record<string, string> = {
   "expired-link": "That magic link has expired or was already used. Request a new code.",
@@ -16,6 +17,8 @@ const URL_ERRORS: Record<string, string> = {
 
 function LoginForm() {
   const params = useSearchParams();
+  // Set when an app sent the user here to connect; sign-in then returns to it.
+  const next = safeNext(params.get("next"));
   const [accepted, setAccepted] = useState(true);
   const [email, setEmail] = useState("");
   const [step, setStep] = useState<"email" | "code">("email");
@@ -45,7 +48,7 @@ function LoginForm() {
     const res = await fetch("/api/auth/request-otp", {
       method: "POST",
       headers: { "content-type": "application/json" },
-      body: JSON.stringify({ email }),
+      body: JSON.stringify({ email, next }),
     });
     const data = await res.json().catch(() => ({ success: false, error: "Something went wrong. Please try again." }));
     setBusy(false);
@@ -67,7 +70,7 @@ function LoginForm() {
     const data = await res.json();
     setBusy(false);
     if (!data.success) return setError(data.error);
-    window.location.href = "/video";
+    window.location.href = next ?? HOME;
   }
 
   async function passwordAuth() {
@@ -82,7 +85,7 @@ function LoginForm() {
     const data = await res.json().catch(() => ({ success: false, error: "Something went wrong. Please try again." }));
     setBusy(false);
     if (!data.success) return setError(data.error);
-    window.location.href = "/video";
+    window.location.href = next ?? HOME;
   }
 
   return (
@@ -102,7 +105,7 @@ function LoginForm() {
         </div>
 
         <div className="flex flex-col justify-center p-5 sm:p-7">
-        <h2 className="text-2xl font-bold text-slate-900 dark:text-white">Sign in or start free</h2>
+        <h2 className="text-2xl font-bold text-slate-900 dark:text-white">{next ? "Sign in to connect your app" : "Sign in or start free"}</h2>
 
         {error && (
           <p className="mt-4 rounded-lg bg-red-50 dark:bg-red-950 border border-red-200 dark:border-red-800 px-3 py-2 text-sm text-red-700 dark:text-red-300">
@@ -125,7 +128,7 @@ function LoginForm() {
         </label>
 
         <a
-          href="/api/auth/google"
+          href={next ? `/api/auth/google?next=${encodeURIComponent(next)}` : "/api/auth/google"}
           onClick={(e) => { if (!accepted) { e.preventDefault(); setError("Please accept the Terms of Service and Privacy Policy first."); } }}
           className="mt-4 flex w-full items-center justify-between rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-4 py-3 text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors"
         >

@@ -5,6 +5,7 @@ import { db } from "@/lib/db";
 import { createSession } from "@/lib/session";
 import { appBaseUrl } from "@/lib/base-url";
 import { applySettingsToEnv } from "@/lib/settings";
+import { HOME, NEXT_COOKIE, safeNext } from "@/lib/login-next";
 
 // GET /api/auth/google/callback — completes the real Google OAuth flow
 export async function GET(req: NextRequest) {
@@ -13,8 +14,12 @@ export async function GET(req: NextRequest) {
   await applySettingsToEnv();
   const base = appBaseUrl(req.nextUrl.origin);
 
+  const next = safeNext(req.cookies.get(NEXT_COOKIE)?.value);
+  const failed = (error: string) =>
+    NextResponse.redirect(new URL(`/login?error=${error}${next ? `&next=${encodeURIComponent(next)}` : ""}`, base));
+
   const code = req.nextUrl.searchParams.get("code");
-  if (!code) return NextResponse.redirect(new URL("/login?error=google-denied", base));
+  if (!code) return failed("google-denied");
 
   try {
     const tokenRes = await fetch("https://oauth2.googleapis.com/token", {
@@ -47,8 +52,10 @@ export async function GET(req: NextRequest) {
       });
     }
     await createSession(account.id);
-    return NextResponse.redirect(new URL("/video", base));
+    const res = NextResponse.redirect(new URL(next ?? HOME, base));
+    res.cookies.delete(NEXT_COOKIE);
+    return res;
   } catch {
-    return NextResponse.redirect(new URL("/login?error=google-failed", base));
+    return failed("google-failed");
   }
 }

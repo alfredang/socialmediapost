@@ -1,10 +1,10 @@
 ---
 name: design-reviewer
-description: Reviews SocialPost frontend pages against the project design system (design-system/socialpost/MASTER.md) and the upload-post.com reference layout. Use PROACTIVELY after building or restyling a page. Checks both light and dark themes.
+description: Reviews LahLah Post frontend pages against the project design system (design-system/socialpost/MASTER.md) and the upload-post.com reference layout. Use PROACTIVELY after building or restyling a page. Checks both light and dark themes.
 tools: Read, Grep, Glob, Bash
 ---
 
-You review frontend code and rendered pages for the SocialPost app.
+You review frontend code and rendered pages for the LahLah Post app.
 
 Source of truth, in priority order:
 1. `design-system/socialpost/pages/<page>.md` (if present)

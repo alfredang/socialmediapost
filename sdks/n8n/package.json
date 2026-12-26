@@ -1,7 +1,7 @@
 {
   "name": "n8n-nodes-socialpost",
   "version": "1.0.0",
-  "description": "n8n community node for SocialPost — post to 22 social platforms in one step",
+  "description": "n8n community node for LahLah Post — post to 22 social platforms in one step",
   "license": "MIT",
   "keywords": ["n8n-community-node-package", "social media", "socialpost"],
   "main": "index.js",

@@ -1,7 +1,7 @@
 # Platform Credentials — Setup Manual (draft)
 
 How to obtain the client IDs/secrets (and connect the webhook/token platforms)
-for every platform SocialPost currently integrates. All app-level secrets go in
+for every platform LahLah Post currently integrates. All app-level secrets go in
 `.env` and are read via `process.env`; per-user credentials (Discord/Slack/
 Telegram) are entered in the app's **Users** page, not `.env`.
 

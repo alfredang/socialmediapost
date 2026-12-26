@@ -1,4 +1,4 @@
-"""SocialPost Python SDK — one API call to post on all social platforms."""
+"""LahLah Post Python SDK — one API call to post on all social platforms."""
 
 from .client import SocialPostClient, parse_webhook_event
 

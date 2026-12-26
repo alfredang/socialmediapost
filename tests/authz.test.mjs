@@ -4,7 +4,7 @@
 
 import { req, check, section, done, setup, teardown, assert } from "./_harness.mjs";
 
-console.log("\nSocialPost — authorization isolation");
+console.log("\nLahLah Post — authorization isolation");
 
 const A = await setup("authz-a");
 const B = await setup("authz-b");

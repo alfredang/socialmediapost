@@ -3,6 +3,29 @@ import { db } from "@/lib/db";
 import { requireSession } from "@/lib/internal-auth";
 import { getPlan } from "@/lib/plans";
 
+// GET — who is signed in, with their profiles and connected accounts. No tokens.
+export async function GET() {
+  const auth = await requireSession();
+  if (auth instanceof NextResponse) return auth;
+  const account = await db.account.findUnique({
+    where: { id: auth },
+    select: {
+      email: true,
+      profiles: {
+        orderBy: { createdAt: "asc" },
+        select: { id: true, name: true, socialAccounts: { select: { id: true, platform: true, handle: true, status: true } } },
+      },
+    },
+  });
+  // A cookie can outlive its account.
+  if (!account) return NextResponse.json({ success: false, error: "Not signed in" }, { status: 401 });
+  return NextResponse.json({
+    success: true,
+    email: account.email,
+    profiles: account.profiles.map((p) => ({ id: p.id, name: p.name, accounts: p.socialAccounts })),
+  });
+}
+
 export async function POST(req: NextRequest) {
   const auth = await requireSession();
   if (auth instanceof NextResponse) return auth;

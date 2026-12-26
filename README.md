@@ -1,10 +1,10 @@
-# SocialPost 🛫
+# LahLah Post 🛫
 
 **One API call to post on every social platform.** A full-stack social media publishing platform — post videos, photos, text and documents to **22 networks** (TikTok, Instagram, YouTube, LinkedIn, Facebook, X, Threads, Pinterest, Reddit, Bluesky, Mastodon, Telegram, Discord, Slack, Dev.to, Hashnode, WordPress and more) from a single REST API, dashboard, SDK, or AI agent.
 
 ![Next.js](https://img.shields.io/badge/Next.js-16-black?logo=next.js) ![React](https://img.shields.io/badge/React-19-61DAFB?logo=react) ![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript) ![Tailwind](https://img.shields.io/badge/Tailwind-4-38BDF8?logo=tailwindcss) ![Prisma](https://img.shields.io/badge/Prisma-6-2D3748?logo=prisma) ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-4169E1?logo=postgresql) ![Docker](https://img.shields.io/badge/Docker-Coolify--ready-2496ED?logo=docker)
 
-![SocialPost — landing page](screenshot.png)
+![LahLah Post — landing page](screenshot.png)
 
 ## Features
 
@@ -16,9 +16,10 @@
 - **Full API management** — named API keys (hashed, shown once), request logging, per-plan quotas (429), FFmpeg processing quota, idempotency keys
 - **Auth** — Google OAuth + email magic-link/OTP (passwordless), like modern SaaS
 - **Admin instance settings** — an admin configures Google OAuth, Gmail service-account sending, and SMTP at `/settings` without a redeploy; secrets are encrypted at rest and write-only in the UI, and any value set in the environment wins and shows read-only
-- **AI copy assistant** — captions + hashtags (uses `ANTHROPIC_API_KEY` if set, offline heuristic otherwise)
+- **Write it for me** — a title, description, captions, hashtags and emoji written for YouTube, TikTok and Instagram Reels by Claude, using the `ANTHROPIC_API_KEY` from the environment or `/settings`; without a key you get a plain draft from your own words, and it says so
 - **Video page** (`/video`) — one video to YouTube, Instagram, TikTok and more: drop the file, pick channels, publish, schedule or save a draft, with live per-network progress
-- **Remote MCP server** (`/api/mcp`) — Claude, Codex and other agents upload videos and post with an API key; nothing to install
+- **Remote MCP server** (`/api/mcp`) — Claude, ChatGPT, n8n, Muse, Codex, Cursor and other MCP apps write copy, look up YouTube, upload videos and post. Users sign in with OAuth and can withhold posting; an API key works too. Setup steps are on the public `/mcp` page
+- **iPhone and Android apps** — separate repos, using this server's `/api/internal` routes with the normal session
 - **WhatsApp chat mascot** on the public pages; the number and support email live in `src/lib/contact.ts` (change them if you self-host)
 - **Light blue theme by default**, navy dark mode optional, sidebar dashboard, notifications, team management, simulated billing with invoices
 
@@ -102,27 +103,30 @@ Full docs with parameter tables live at **`/docs`** in the app.
 | [`sdks/vscode`](sdks/vscode) | VS Code extension — post a selection or file from the editor |
 | [`sdks/mcp`](sdks/mcp) | Local (stdio) MCP server — lets **GitHub Copilot, Claude, Cursor** post for you |
 
-## Connect Claude or Codex (MCP)
+## Connect an AI app (MCP)
 
-The endpoint is `https://<your-host>/api/mcp` (Streamable HTTP). Create a key on **API Keys**, then:
+The endpoint is `https://<your-host>/api/mcp` (Streamable HTTP). Steps for each app are on `/mcp`.
+
+**Sign in with OAuth** (Claude, ChatGPT, n8n, Claude Code, Codex, Cursor): add the endpoint as a custom
+connector and sign in. The server supports discovery, client registration and PKCE, and the consent page
+lets the user allow viewing only. Apps are listed, and disconnected, under **Connected Apps**. Set
+`PUBLIC_BASE_URL` to the public address, because it becomes the OAuth issuer.
 
 ```bash
-# Claude Code
-claude mcp add --transport http --scope user socialpost https://<your-host>/api/mcp \
-  --header "Authorization: Bearer $SOCIALPOST_API_KEY"
+claude mcp add --transport http --scope user lahlah-post https://<your-host>/api/mcp
 ```
 
-```toml
-# Codex: ~/.codex/config.toml (reads the key from the environment)
-[mcp_servers.socialpost]
-url = "https://<your-host>/api/mcp"
-bearer_token_env_var = "SOCIALPOST_API_KEY"
-tool_timeout_sec = 300
-```
+**Or send an API key** from **API Keys** as `Authorization: Bearer <key>`.
 
-Tools: `list_accounts`, `create_upload`, `upload_video`, `post_photos`, `post_text`,
-`get_post_status`, `list_posts`, `cancel_scheduled_post`. For a file on your computer the agent
-calls `create_upload`, sends the file to the returned URL, then calls `upload_video`.
+| Tools | |
+|---|---|
+| Post | `list_accounts` `create_upload` `upload_video` `post_photos` `post_text` `get_post_status` `list_posts` `cancel_scheduled_post` |
+| Write | `write_post_copy` `check_post_copy` |
+| Research | `youtube_search` `youtube_popular` `youtube_channel_videos` `get_post_results` |
+
+For a file on your computer the agent calls `create_upload`, sends the file to the returned URL, then calls
+`upload_video`. YouTube look-ups use the user's connected channel, return YouTube's own numbers without
+derived scores (YouTube's API policy), and are capped at 15 searches a day per account.
 
 ## Project structure
 
@@ -133,6 +137,7 @@ src/
     (dashboard)/          # video, users, upload, pipelines, calendar(+queue), history,
                           # analytics, api-keys, pricing, profile(+invoices),
                           # team, support, docs, connected-apps, comments, settings
+    mcp/  oauth/          # AI app setup page · OAuth consent page
     login/  connect/      # passwordless login · whitelabel connect page
     page.tsx              # landing page (curl lead magnet)
   lib/                    # platforms registry/adapters, publish engine, queue,

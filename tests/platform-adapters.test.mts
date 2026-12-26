@@ -12,7 +12,7 @@ import { REAL_PUBLISHERS } from "../src/lib/publishers";
 import { isBlockedAddress, assertFetchableUrl } from "../src/lib/safe-fetch";
 import { signMediaPath, verifyMediaSignature } from "../src/lib/media-url";
 
-console.log("\nSocialPost — credential platform adapters");
+console.log("\nLahLah Post — credential platform adapters");
 
 section("user-supplied base URLs normalise consistently");
 {

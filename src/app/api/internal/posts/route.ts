@@ -10,10 +10,20 @@ import { describePost } from "@/lib/video-post";
 
 const POST_TYPES = new Set(["text", "photos", "video"]);
 
-// GET ?requestId= — per-platform progress, polled by the Video page
+// GET ?requestId= — per-platform progress, polled by the Video page.
+// Without it, the 30 most recent posts.
 export async function GET(req: NextRequest) {
   const auth = await requireSession();
   if (auth instanceof NextResponse) return auth;
+  if (!req.nextUrl.searchParams.has("requestId")) {
+    const posts = await db.post.findMany({
+      where: { profile: { accountId: auth } },
+      include: { targets: true },
+      orderBy: { createdAt: "desc" },
+      take: 30,
+    });
+    return NextResponse.json({ success: true, posts: posts.map(describePost) });
+  }
   const post = await db.post.findFirst({
     where: { requestId: req.nextUrl.searchParams.get("requestId") ?? "", profile: { accountId: auth } },
     include: { targets: true },
@@ -157,17 +167,36 @@ export async function POST(req: NextRequest) {
   });
 }
 
-// PATCH — { postId, action: "retry" | "publish-now" }
+// The dashboard names a post by id; the phone apps only know its request id.
+const ownPost = (accountId: string, id: unknown, requestId: unknown) =>
+  db.post.findFirst({
+    where: {
+      profile: { accountId },
+      ...(typeof requestId === "string" && requestId ? { requestId } : { id: typeof id === "string" ? id : "" }),
+    },
+  });
+
+// PATCH — { postId | requestId, action: "retry" | "publish-now", background? }
 export async function PATCH(req: NextRequest) {
   const auth = await requireSession();
   if (auth instanceof NextResponse) return auth;
 
   const body = await req.json().catch(() => ({}));
-  const post = await db.post.findFirst({
-    where: { id: body.postId ?? "", profile: { accountId: auth } },
-  });
+  const post = await ownPost(auth, body.postId, body.requestId);
   if (!post) return NextResponse.json({ success: false, error: "Not found" }, { status: 404 });
 
+  if (body.action === "retry" && body.background === true) {
+    // Claimed first, so two taps can't send it twice.
+    const claimed = await db.post.updateMany({
+      where: { id: post.id, status: { in: ["failed", "partial"] } },
+      data: { status: "publishing" },
+    });
+    if (claimed.count === 0) {
+      return NextResponse.json({ success: false, error: "There is nothing to retry on this post" }, { status: 409 });
+    }
+    after(() => retryFailedTargets(post.id).catch((err) => console.error("[posts] retry failed:", err)));
+    return NextResponse.json({ success: true, requestId: post.requestId, status: "publishing" });
+  }
   if (body.action === "retry") {
     const result = await retryFailedTargets(post.id);
     return NextResponse.json({ success: true, ...result });
@@ -187,15 +216,13 @@ export async function PATCH(req: NextRequest) {
   return NextResponse.json({ success: false, error: "Unknown action" }, { status: 400 });
 }
 
-// DELETE ?id= — delete a draft/scheduled post
+// DELETE ?id= or ?requestId= — delete a post
 export async function DELETE(req: NextRequest) {
   const auth = await requireSession();
   if (auth instanceof NextResponse) return auth;
 
-  const id = req.nextUrl.searchParams.get("id");
-  const post = await db.post.findFirst({
-    where: { id: id ?? "", profile: { accountId: auth } },
-  });
+  const q = req.nextUrl.searchParams;
+  const post = await ownPost(auth, q.get("id"), q.get("requestId"));
   if (!post) return NextResponse.json({ success: false, error: "Not found" }, { status: 404 });
   await db.post.delete({ where: { id: post.id } });
   return NextResponse.json({ success: true });

@@ -25,8 +25,8 @@ export const metadata: Metadata = {
   // canonical" was raised for pages that had no canonical at all).
   alternates: { canonical: "./" },
   title: {
-    default: "SocialPost: post one video to YouTube, Instagram and TikTok",
-    template: "%s · SocialPost",
+    default: "LahLah Post: post one video to YouTube, Instagram and TikTok",
+    template: "%s · LahLah Post",
   },
   description:
     "Add a video once and publish it to YouTube, Instagram, TikTok and more. Schedule it, post from Claude or Codex, or use one API call.",
@@ -35,10 +35,10 @@ export const metadata: Metadata = {
     "social media automation", "TikTok API", "Instagram API", "YouTube API",
   ],
   openGraph: {
-    title: "SocialPost: post one video to YouTube, Instagram and TikTok",
+    title: "LahLah Post: post one video to YouTube, Instagram and TikTok",
     description: "Upload once, publish everywhere. Scheduling, analytics and whitelabel included.",
     type: "website",
-    siteName: "SocialPost",
+    siteName: "LahLah Post",
   },
 };
 

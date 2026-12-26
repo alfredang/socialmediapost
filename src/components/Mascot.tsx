@@ -1,7 +1,7 @@
-/** Posty, the courier bird: SocialPost's own mascot, drawn in the brand blues. */
+/** Posty, the courier bird: LahLah Post's own mascot, drawn in the brand blues. */
 export function Mascot({ className = "" }: { className?: string }) {
   return (
-    <svg viewBox="0 0 120 132" className={className} role="img" aria-label="Posty, the SocialPost courier bird">
+    <svg viewBox="0 0 120 132" className={className} role="img" aria-label="Posty, the LahLah Post courier bird">
       <ellipse className="posty-shadow" cx="60" cy="126" rx="28" ry="4" fill="#0e1a33" opacity=".14" />
       <g className="posty-body">
         <path d="M48 112v10M43 122h10M72 112v10M67 122h10" stroke="#ff9f1c" strokeWidth="4" strokeLinecap="round" fill="none" />

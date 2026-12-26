@@ -1,4 +1,6 @@
-// AI copy assistant. Uses the Claude API when ANTHROPIC_API_KEY is set,
+import { getSetting } from "./settings";
+
+// AI copy assistant. Uses the Claude API when ANTHROPIC_API_KEY is set (environment or Settings),
 // otherwise falls back to a local heuristic generator so the app works offline.
 
 const HOOKS = [
@@ -30,12 +32,13 @@ export async function generateCopy(input: {
 }): Promise<{ title: string; description: string; hashtags: string[] }> {
   const base = input.title || input.description || "Our latest update";
 
-  if (process.env.ANTHROPIC_API_KEY) {
+  const apiKey = await getSetting("ANTHROPIC_API_KEY");
+  if (apiKey) {
     try {
       const res = await fetch("https://api.anthropic.com/v1/messages", {
         method: "POST",
         headers: {
-          "x-api-key": process.env.ANTHROPIC_API_KEY,
+          "x-api-key": apiKey,
           "anthropic-version": "2023-06-01",
           "content-type": "application/json",
         },

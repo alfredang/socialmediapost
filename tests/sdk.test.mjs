@@ -5,7 +5,7 @@
 import { BASE, check, section, done, setup, teardown, assert } from "./_harness.mjs";
 import { SocialPost } from "../sdks/node/index.mjs";
 
-console.log("\nSocialPost — Node SDK (live plumbing)");
+console.log("\nLahLah Post — Node SDK (live plumbing)");
 const ctx = await setup("sdk");
 const client = new SocialPost(ctx.apiKey, { baseUrl: BASE });
 

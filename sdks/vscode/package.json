@@ -1,7 +1,7 @@
 {
   "name": "socialpost-vscode",
-  "displayName": "SocialPost",
-  "description": "Post to 22 social platforms from VS Code — publish a selection as a text post or upload a media file via the SocialPost API.",
+  "displayName": "LahLah Post",
+  "description": "Post to 22 social platforms from VS Code — publish a selection as a text post or upload a media file via the LahLah Post API.",
   "version": "1.0.0",
   "publisher": "socialpost",
   "license": "MIT",
@@ -11,15 +11,15 @@
   "activationEvents": [],
   "contributes": {
     "commands": [
-      { "command": "socialpost.postSelection", "title": "SocialPost: Post Selection as Text" },
-      { "command": "socialpost.uploadCurrentFile", "title": "SocialPost: Upload Current File (video/photo)" },
-      { "command": "socialpost.showHistory", "title": "SocialPost: Show Upload History" }
+      { "command": "socialpost.postSelection", "title": "LahLah Post: Post Selection as Text" },
+      { "command": "socialpost.uploadCurrentFile", "title": "LahLah Post: Upload Current File (video/photo)" },
+      { "command": "socialpost.showHistory", "title": "LahLah Post: Show Upload History" }
     ],
     "configuration": {
-      "title": "SocialPost",
+      "title": "LahLah Post",
       "properties": {
-        "socialpost.apiKey": { "type": "string", "default": "", "description": "Your SocialPost API key" },
-        "socialpost.baseUrl": { "type": "string", "default": "http://localhost:3000", "description": "SocialPost server base URL" },
+        "socialpost.apiKey": { "type": "string", "default": "", "description": "Your LahLah Post API key" },
+        "socialpost.baseUrl": { "type": "string", "default": "http://localhost:3000", "description": "LahLah Post server base URL" },
         "socialpost.defaultUser": { "type": "string", "default": "", "description": "Default profile (the `user` API param)" },
         "socialpost.defaultPlatforms": {
           "type": "array",

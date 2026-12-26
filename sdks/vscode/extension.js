@@ -1,4 +1,4 @@
-// SocialPost VS Code extension — post to 22 social platforms from the editor.
+// LahLah Post VS Code extension — post to 22 social platforms from the editor.
 const vscode = require("vscode");
 const fs = require("fs");
 const path = require("path");
@@ -16,11 +16,11 @@ function cfg() {
 async function ensureConfig() {
   const { apiKey, user } = cfg();
   if (!apiKey) {
-    vscode.window.showErrorMessage("SocialPost: set socialpost.apiKey in Settings first.");
+    vscode.window.showErrorMessage("LahLah Post: set socialpost.apiKey in Settings first.");
     return false;
   }
   if (!user) {
-    vscode.window.showErrorMessage("SocialPost: set socialpost.defaultUser (your profile name) in Settings.");
+    vscode.window.showErrorMessage("LahLah Post: set socialpost.defaultUser (your profile name) in Settings.");
     return false;
   }
   return true;
@@ -49,13 +49,13 @@ async function api(endpoint, form) {
 
 function reportResult(data) {
   if (!data.success) {
-    vscode.window.showErrorMessage(`SocialPost: ${data.error ?? "upload failed"}`);
+    vscode.window.showErrorMessage(`LahLah Post: ${data.error ?? "upload failed"}`);
     return;
   }
   const lines = Object.entries(data.results ?? {}).map(
     ([p, r]) => `${p}: ${r.success ? "✅ " + r.url : "❌ " + r.error}`
   );
-  vscode.window.showInformationMessage(`SocialPost — ${data.status}. ${lines.join(" | ")}`);
+  vscode.window.showInformationMessage(`LahLah Post — ${data.status}. ${lines.join(" | ")}`);
 }
 
 function activate(context) {
@@ -107,14 +107,14 @@ function activate(context) {
         headers: { Authorization: `Apikey ${apiKey}` },
       });
       const data = await res.json();
-      if (!data.success) return vscode.window.showErrorMessage("SocialPost: could not load history");
+      if (!data.success) return vscode.window.showErrorMessage("LahLah Post: could not load history");
       const item = await vscode.window.showQuickPick(
         data.history.map((h) => ({
           label: `${h.status === "published" ? "✅" : h.status === "failed" ? "❌" : "🕐"} ${h.title || "(untitled)"}`,
           description: `${h.platforms.map((p) => p.platform).join(", ")} · ${new Date(h.created_at).toLocaleString()}`,
           url: h.platforms.find((p) => p.url)?.url,
         })),
-        { title: "SocialPost upload history" }
+        { title: "LahLah Post upload history" }
       );
       if (item?.url) vscode.env.openExternal(vscode.Uri.parse(item.url));
     })

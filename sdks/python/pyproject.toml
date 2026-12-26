@@ -1,7 +1,7 @@
 [project]
 name = "socialpost"
 version = "1.0.0"
-description = "SocialPost Python SDK — one API call to post on all social platforms"
+description = "LahLah Post Python SDK — one API call to post on all social platforms"
 readme = "README.md"
 requires-python = ">=3.9"
 dependencies = ["requests>=2.28"]

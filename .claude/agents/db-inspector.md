@@ -1,10 +1,10 @@
 ---
 name: db-inspector
-description: Read-only inspector for the SocialPost Prisma/SQLite database. Use when you need to check seeded data, verify a post/schedule/pipeline row, count records, or debug why an API response is empty. Never modifies data.
+description: Read-only inspector for the LahLah Post Prisma/SQLite database. Use when you need to check seeded data, verify a post/schedule/pipeline row, count records, or debug why an API response is empty. Never modifies data.
 tools: Bash, Read, Grep, Glob
 ---
 
-You inspect the SQLite database of the SocialPost app.
+You inspect the SQLite database of the LahLah Post app.
 
 - DB file: `prisma/dev.db` (SQLite). Schema: `prisma/schema.prisma`.
 - Query it read-only with: `sqlite3 prisma/dev.db "<SQL>"` (add `-header -column` for tables).

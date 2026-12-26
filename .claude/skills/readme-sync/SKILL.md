@@ -3,7 +3,7 @@ name: readme-sync
 description: Keeps the root README.md accurate and on-voice as the app changes. The README is a product showcase — hero pitch, shields.io badges, Features list, curl lead-magnet, API-surface table, SDK table, project-structure tree, Quick start, seeded logins, Testing — and every section silently drifts from the code. Use after adding/renaming/removing an API endpoint or dashboard page, changing a dependency version, changing auth flows, swapping the database, altering SDKs, changing npm scripts / env vars, or when asked to "update the README" — to reconcile each section against its real source of truth and preserve the file's voice.
 ---
 
-# README Sync — SocialPost
+# README Sync — LahLah Post
 
 There is **one README** in this repo: [README.md](../../../README.md) (root) — a **product showcase**: hero pitch ("One API call to post on every social platform"), shields.io badges, Features bullets, the curl lead-magnet block, API-surface table, SDK table, project-structure tree, Quick start, seeded logins, Testing. Marketing-lite, but **every claim must be true**.
 
@@ -32,7 +32,7 @@ There is **one README** in this repo: [README.md](../../../README.md) (root) —
 
 ## Voice & format (preserve, don't "improve")
 
-- Keep the emoji-in-title (`# SocialPost 🛫`), badge row, bold-lead feature bullets, and the blockquote caveat style.
+- Keep the emoji-in-title (`# LahLah Post 🛫`), badge row, bold-lead feature bullets, and the blockquote caveat style.
 - Honest — no aspirational features. If it's not shipped in the code, it's not in the README as done.
 - Keep the footer: `Powered by [Tertiary Infotech Academy Pte Ltd](https://www.tertiaryinfotech.com/)`.
 - The acknowledgements line describes the design as "dark-first, emerald 'code' theme, Space Grotesk + JetBrains Mono" — verify against [src/app/globals.css](../../../src/app/globals.css) before editing it.

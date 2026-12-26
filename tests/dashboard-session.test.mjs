@@ -4,7 +4,7 @@
 
 import { req, check, section, done, setup, assert } from "./_harness.mjs";
 
-console.log("\nSocialPost — dashboard pages / session");
+console.log("\nLahLah Post — dashboard pages / session");
 const ctx = await setup("dash");
 const { cookie, profileId } = ctx;
 

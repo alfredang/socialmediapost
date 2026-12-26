@@ -23,6 +23,7 @@ export async function POST(req: NextRequest) {
   const token = await signProfileJwt(auth, username);
   return NextResponse.json({
     success: true,
+    token, // the phone apps start /api/auth/<platform> with it
     connect_url: `${appBaseUrl(req.nextUrl.origin)}/connect?token=${token}`,
   });
 }

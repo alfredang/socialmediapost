@@ -15,7 +15,7 @@ const COLUMNS = [
   {
     title: "Connect",
     links: [
-      { href: "/#agents", label: "Claude and Codex" },
+      { href: "/mcp", label: "AI apps" },
       { href: "/#api", label: "API" },
       { href: "https://github.com/alfredang/socialmediapost/tree/main/sdks", label: "SDKs on GitHub" },
     ],
@@ -40,10 +40,10 @@ export function Footer() {
       <div className="mx-auto grid max-w-7xl grid-cols-2 gap-x-6 gap-y-5 px-4 py-6 lg:grid-cols-[minmax(0,1.6fr)_1fr_1fr_1.4fr]">
         <div className="col-span-2 lg:col-span-1">
           <p className="text-lg font-extrabold text-slate-900 dark:text-white">
-            Social<span className="text-brand-600 dark:text-brand-400">Post</span>
+            LahLah <span className="text-brand-600 dark:text-brand-400">Post</span>
           </p>
           <p className="mt-1 max-w-xs text-slate-600 dark:text-slate-400">
-            One video, posted to every channel you choose. From the browser, Claude, Codex or the API.
+            One video, posted to every channel you choose. From your browser, your AI app or the API.
           </p>
         </div>
         {COLUMNS.map((col) => (
@@ -66,7 +66,7 @@ export function Footer() {
           <p className="font-semibold text-slate-900 dark:text-white">Contact</p>
           <ul className="mt-2 space-y-1.5">
             <li>
-              <a href={whatsappLink("Hi, I have a question about SocialPost.")} target="_blank" rel="noopener noreferrer" className={LINK}>
+              <a href={whatsappLink("Hi, I have a question about LahLah Post.")} target="_blank" rel="noopener noreferrer" className={LINK}>
                 WhatsApp {WHATSAPP_LABEL}
               </a>
             </li>
@@ -76,7 +76,7 @@ export function Footer() {
       </div>
       <div className="border-t border-slate-100 dark:border-white/5">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-8 gap-y-1 px-4 pb-3 pt-3 pr-28 text-xs text-slate-600 dark:text-slate-400">
-          <span>© {new Date().getFullYear()} SocialPost</span>
+          <span>© {new Date().getFullYear()} LahLah Post</span>
           <span className="flex gap-5">
             <Link href="/terms" className={LINK}>Terms of Service</Link>
             <Link href="/privacy" className={LINK}>Privacy Policy</Link>
@@ -93,7 +93,7 @@ export function AppFooter() {
   return (
     <footer className="border-t border-slate-200 bg-white text-xs text-slate-600 dark:border-white/10 dark:bg-slate-950 dark:text-slate-400">
       <div className="mx-auto flex max-w-[1400px] flex-wrap items-center justify-between gap-x-6 gap-y-1 px-4 py-3 sm:px-6">
-        <span>© {new Date().getFullYear()} SocialPost</span>
+        <span>© {new Date().getFullYear()} LahLah Post</span>
         <span className="flex gap-5">
           <Link href="/support" className={LINK}>Support</Link>
           <Link href="/terms" className={LINK}>Terms</Link>

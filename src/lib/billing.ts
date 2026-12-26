@@ -56,7 +56,7 @@ export function lineItemFor(planId: PlanId, interval: BillingInterval): Stripe.C
       unit_amount: Math.round(amount * 100),
       recurring: { interval: interval === "yearly" ? "year" : "month" },
       product_data: {
-        name: `SocialPost ${plan.name}`,
+        name: `LahLah Post ${plan.name}`,
         description: `${plan.uploadsPerMonth.toLocaleString()} uploads/month · ${plan.profiles} profiles · ${plan.ffmpegMinutes.toLocaleString()} FFmpeg minutes`,
       },
     },

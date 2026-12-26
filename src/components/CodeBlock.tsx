@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 
-export function CodeBlock({ code, title }: { code: string; title?: string }) {
+export function CodeBlock({ code, title, wrap }: { code: string; title?: string; wrap?: boolean }) {
   const [copied, setCopied] = useState(false);
 
   async function copy() {
@@ -24,7 +24,7 @@ export function CodeBlock({ code, title }: { code: string; title?: string }) {
           {copied ? "Copied" : "Copy"}
         </button>
       </div>
-      <pre className="p-4 text-[13px] leading-relaxed text-slate-800 dark:text-slate-200 overflow-x-auto">
+      <pre className={`p-4 text-[13px] leading-relaxed text-slate-800 dark:text-slate-200 ${wrap ? "whitespace-pre-wrap break-words" : "overflow-x-auto"}`}>
         <code>{code}</code>
       </pre>
     </div>

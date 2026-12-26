@@ -7,7 +7,7 @@ export const metadata = { title: "Support" };
 const FIXES = [
   { q: "A post failed", a: "Open History. The reason is under the post, with a Retry button.", href: "/history", label: "Open History" },
   { q: "An account says Reauth required", a: "The network ended the connection. Connect the account again.", href: "/users", label: "Reconnect an account" },
-  { q: "Claude or Codex can't find SocialPost", a: "Copy the setup command again. It needs your API key.", href: "/api-keys#mcp", label: "Get the command" },
+  { q: "Claude or Codex can't find LahLah Post", a: "Copy the setup command again. It needs your API key.", href: "/api-keys#mcp", label: "Get the command" },
   { q: "A video was rejected", a: "Each network limits length, size and shape. The docs list every limit.", href: "/docs", label: "See the limits" },
   { q: "You reached your monthly limit", a: "It resets on the 1st. A bigger plan lifts it straight away.", href: "/pricing", label: "Compare plans" },
 ];
@@ -23,7 +23,7 @@ export default function SupportPage() {
             Send the post link or a screenshot of the error, and say which network it was for.
           </p>
           <div className="posty flex flex-1 items-center justify-center py-4"><Mascot className="h-64 w-auto" /></div>
-          <a href={whatsappLink("Hi, I need help with SocialPost.")} target="_blank" rel="noopener noreferrer" className="btn-primary w-full justify-center py-3">
+          <a href={whatsappLink("Hi, I need help with LahLah Post.")} target="_blank" rel="noopener noreferrer" className="btn-primary w-full justify-center py-3">
             WhatsApp {WHATSAPP_LABEL}
           </a>
           <a href={`mailto:${SUPPORT_EMAIL}`} className="btn-secondary mt-3 w-full justify-center py-3">{SUPPORT_EMAIL}</a>

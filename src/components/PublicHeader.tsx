@@ -5,7 +5,7 @@ import { getSessionAccountId } from "@/lib/session";
 
 const LINKS = [
   { href: "/#channels", label: "Channels" },
-  { href: "/#agents", label: "Claude and Codex" },
+  { href: "/mcp", label: "AI apps" },
   { href: "/#api", label: "API" },
   { href: "/#pricing", label: "Pricing" },
 ];

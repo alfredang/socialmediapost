@@ -4,7 +4,7 @@
 
 import { req, check, section, done, setup, teardown, assert } from "./_harness.mjs";
 
-console.log("\nSocialPost — drafts / per-platform content");
+console.log("\nLahLah Post — drafts / per-platform content");
 const ctx = await setup("draft");
 const { cookie, apiKey, profileId } = ctx;
 

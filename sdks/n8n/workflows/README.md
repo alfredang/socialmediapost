@@ -1,10 +1,10 @@
 # n8n workflows
 
-Importable n8n workflows that drive the SocialPost API.
+Importable n8n workflows that drive the LahLah Post API.
 
 ## `linkedin-post-from-topic.json`
 
-Chat in a topic → an AI agent (MiniMax) writes a LinkedIn post → SocialPost publishes it.
+Chat in a topic → an AI agent (MiniMax) writes a LinkedIn post → LahLah Post publishes it.
 
 ```
 Chat trigger ──► AI Agent ──► Trim to 3000 ──► POST /api/upload_text ──► Reply in chat
@@ -34,13 +34,13 @@ Use `https://api.minimaxi.com/v1` for the mainland-China endpoint. Get a key at
 Then open the **MiniMax** node and select that credential (the import references a placeholder
 ID that will not resolve on your instance). The model is `MiniMax-Text-01`.
 
-### 2. SocialPost API key
+### 2. LahLah Post API key
 
 Create one in the app: **API Keys** → *Create key* (shown once). Then either
 
 - set the environment variable `SOCIALPOST_API_KEY` on your n8n instance (what the workflow
   reads by default), or
-- edit the **SocialPost → LinkedIn** node and replace
+- edit the **LahLah Post → LinkedIn** node and replace
   `Apikey {{ $env.SOCIALPOST_API_KEY }}` with `Apikey up_your_key_here`.
 
 > n8n only exposes `$env` when `N8N_BLOCK_ENV_ACCESS_IN_NODE=false`. If the header comes through

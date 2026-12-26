@@ -1,4 +1,4 @@
-// Shared test harness for the SocialPost functional suite.
+// Shared test harness for the LahLah Post functional suite.
 //
 // Black-box HTTP only (no DB coupling). Each test file self-provisions a
 // throwaway account + profile + API key via setup() and removes it via

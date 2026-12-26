@@ -3,7 +3,7 @@
 
 import { req, check, section, done, setup, teardown, assert } from "./_harness.mjs";
 
-console.log("\nSocialPost — account / billing / team");
+console.log("\nLahLah Post — account / billing / team");
 const ctx = await setup("acct");
 const { cookie } = ctx;
 

@@ -118,7 +118,7 @@ export function ApiKeysClient({
       <div>
         <h1 className="text-3xl font-extrabold text-slate-900 dark:text-white">API Keys</h1>
         <p className="mt-2 text-sm text-slate-600 dark:text-slate-400 max-w-2xl">
-          Generate and manage API keys to authenticate requests against the SocialPost API. Keep
+          Generate and manage API keys to authenticate requests against the LahLah Post API. Keep
           them secret — anyone with a key can post on your behalf.
         </p>
       </div>
@@ -249,11 +249,11 @@ export function ApiKeysClient({
       </section>
 
       <section id="mcp" className="card p-5">
-        <h2 className="text-xl font-bold text-slate-900 dark:text-white">Post from Claude or Codex</h2>
+        <h2 className="text-xl font-bold text-slate-900 dark:text-white">Post from your AI app</h2>
         <p className="mt-1 mb-4 max-w-2xl text-sm text-slate-600 dark:text-slate-400">
-          Connect SocialPost as an MCP server, then ask in plain words: &ldquo;Post launch.mp4 to YouTube,
+          Connect LahLah Post as an MCP server, then ask in plain words: &ldquo;Post launch.mp4 to YouTube,
           Instagram and TikTok tomorrow at 9am.&rdquo;
-          {newKey ? " Your new key is already filled in below." : " Create a key above and it is filled in for you."}
+          {newKey ? " Your new key is already filled in where an app needs one." : " Most apps only ask you to sign in; for those that need a key, create one above."}
         </p>
         <McpConnect baseUrl={baseUrl} apiKey={newKey ?? undefined} />
       </section>

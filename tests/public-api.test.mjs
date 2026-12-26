@@ -4,7 +4,7 @@
 
 import { req, check, section, done, setup, teardown, assert } from "./_harness.mjs";
 
-console.log("\nSocialPost — public API");
+console.log("\nLahLah Post — public API");
 const ctx = await setup("papi");
 const { cookie, apiKey } = ctx;
 

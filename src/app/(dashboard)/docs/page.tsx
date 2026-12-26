@@ -1,6 +1,7 @@
 import { CodeBlock } from "@/components/CodeBlock";
 import { McpConnect } from "@/components/McpConnect";
 import { listTools } from "@/lib/mcp-tools";
+import { ALL_SCOPES } from "@/lib/oauth";
 import { PLATFORMS } from "@/lib/platforms";
 import { PlatformIcon } from "@/components/PlatformIcon";
 
@@ -63,7 +64,7 @@ export default function DocsPage() {
 
       <div className="min-w-0 space-y-4">
         <div>
-          <h1 className="text-3xl font-extrabold text-slate-900 dark:text-white">SocialPost API</h1>
+          <h1 className="text-3xl font-extrabold text-slate-900 dark:text-white">LahLah Post API</h1>
           <p className="mt-2 text-sm text-slate-600 dark:text-slate-400 max-w-2xl">
             One API call to post on all platforms. RESTful, multipart-friendly, emoji-safe. Base URL:{" "}
             <code className="rounded bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 font-mono text-xs">{`${baseUrl}/api`}</code>
@@ -280,19 +281,20 @@ await client.uploadText({ user: "test", platforms: ["x"], title: "Hello from Nod
         <Section id="integrations" title="Integrations">
           <p className="text-sm text-slate-600 dark:text-slate-400">
             <strong>n8n</strong> — community node in <code className="font-mono text-xs">sdks/n8n</code>: add the
-            SocialPost node, paste your API key, and drop &quot;Upload Video/Photos/Text&quot; steps into any workflow.
+            LahLah Post node, paste your API key, and drop &quot;Upload Video/Photos/Text&quot; steps into any workflow.
           </p>
         </Section>
 
-        <Section id="mcp" title="MCP server for Claude and Codex">
+        <Section id="mcp" title="MCP server for AI apps">
           <p className="text-sm text-slate-600 dark:text-slate-400">
-            The endpoint is <code className="font-mono text-xs">{baseUrl}/api/mcp</code> (Streamable HTTP). Authenticate
-            with an API key from the <a href="/api-keys#mcp" className="text-brand-600 dark:text-brand-400 underline">API Keys</a> page
+            The endpoint is <code className="font-mono text-xs">{baseUrl}/api/mcp</code> (Streamable HTTP). Apps that
+            support OAuth sign in by themselves. Others can send an API key from
+            the <a href="/api-keys#mcp" className="text-brand-600 dark:text-brand-400 underline">API Keys</a> page
             as <code className="font-mono text-xs">Authorization: Bearer</code>.
           </p>
           <McpConnect baseUrl={baseUrl} />
           <ul className="space-y-1.5 text-sm text-slate-600 dark:text-slate-300">
-            {listTools().map((t) => (
+            {listTools(ALL_SCOPES).map((t) => (
               <li key={t.name}>
                 <code className="font-mono text-xs text-slate-900 dark:text-white">{t.name}</code>: {t.title}
               </li>

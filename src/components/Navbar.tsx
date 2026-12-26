@@ -1,6 +1,6 @@
 "use client";
 
-// SocialPost v2 shell: fixed left sidebar (desktop) + top bar with drawer (mobile).
+// LahLah Post v2 shell: fixed left sidebar (desktop) + top bar with drawer (mobile).
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";

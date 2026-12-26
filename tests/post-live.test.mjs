@@ -31,7 +31,7 @@ const BASE = (process.env.SOCIALPOST_BASE_URL ?? "http://localhost:3000").replac
 const KEY = process.env.SOCIALPOST_API_KEY ?? "";
 const USER = process.env.SOCIALPOST_USER ?? "";
 const CONFIRM = process.env.SOCIALPOST_CONFIRM === "yes";
-const TITLE = process.env.SOCIALPOST_TITLE ?? `SocialPost live test — safe to delete (${new Date().toISOString()})`;
+const TITLE = process.env.SOCIALPOST_TITLE ?? `LahLah Post live test — safe to delete (${new Date().toISOString()})`;
 const MEDIA = (process.env.SOCIALPOST_MEDIA_FILE ?? "").trim();
 
 // Per-platform visibility reality, printed before you commit to posting.
@@ -63,7 +63,7 @@ if (type !== "text" && !MEDIA) fail(`A ${type} post needs SOCIALPOST_MEDIA_FILE.
 
 const ENDPOINT = { text: "/api/upload_text", photos: "/api/upload_photos", video: "/api/upload" }[type];
 
-console.log(`\n── SocialPost live publish ──`);
+console.log(`\n── LahLah Post live publish ──`);
 console.log(`  base:     ${BASE}`);
 console.log(`  endpoint: POST ${ENDPOINT}`);
 console.log(`  profile:  ${USER}`);

@@ -3,7 +3,7 @@
 
 import { BASE, req, check, section, done, setup, teardown, assert } from "./_harness.mjs";
 
-console.log("\nSocialPost — queue / media / ffmpeg");
+console.log("\nLahLah Post — queue / media / ffmpeg");
 const ctx = await setup("queue");
 const { cookie, apiKey, profileId } = ctx;
 

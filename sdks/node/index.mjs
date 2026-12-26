@@ -1,4 +1,4 @@
-// SocialPost Node.js SDK — zero-dependency (uses global fetch/FormData, Node ≥18).
+// LahLah Post Node.js SDK — zero-dependency (uses global fetch/FormData, Node ≥18).
 import { readFile } from "fs/promises";
 import path from "path";
 
@@ -173,8 +173,8 @@ export class SocialPost {
 }
 
 /**
- * Parse a SocialPost webhook payload into a typed event. Set your account's
- * webhook URL in the dashboard; SocialPost then POSTs JSON to it. Currently the
+ * Parse a LahLah Post webhook payload into a typed event. Set your account's
+ * webhook URL in the dashboard; LahLah Post then POSTs JSON to it. Currently the
  * only event is `post.completed`:
  *   { event: "post.completed", request_id, status, results }
  * @param {object|string} body - the parsed JSON object, or the raw JSON string
@@ -183,7 +183,7 @@ export class SocialPost {
 export function parseWebhookEvent(body) {
   const payload = typeof body === "string" ? JSON.parse(body) : body;
   if (!payload || typeof payload !== "object" || typeof payload.event !== "string") {
-    throw new Error("Not a SocialPost webhook payload");
+    throw new Error("Not a LahLah Post webhook payload");
   }
   if (payload.event !== "post.completed") {
     throw new Error(`Unknown webhook event: ${payload.event}`);

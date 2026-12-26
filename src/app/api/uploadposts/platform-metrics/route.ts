@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { PLATFORMS, analyticsMetricsFor } from "@/lib/platforms";
 
 // GET /api/uploadposts/platform-metrics — public: metrics available per platform.
-// `metrics` lists only what SocialPost actually collects for that platform (from
+// `metrics` lists only what LahLah Post actually collects for that platform (from
 // its real API), so it is [] for platforms without an analytics integration
 // rather than a blanket list that overstates coverage.
 export async function GET() {

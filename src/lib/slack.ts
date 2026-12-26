@@ -24,7 +24,7 @@ export async function validateSlackWebhook(url: string): Promise<void> {
   if (!WEBHOOK_RE.test(url)) {
     throw new Error("That doesn't look like a Slack incoming webhook URL (https://hooks.slack.com/services/…)");
   }
-  await postToSlack(url, "🔗 SocialPost connected to this channel.");
+  await postToSlack(url, "🔗 LahLah Post connected to this channel.");
 }
 
 export async function publishToSlack(input: {

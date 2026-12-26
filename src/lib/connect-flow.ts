@@ -9,6 +9,9 @@
 //      has no account here. Both paths run the SAME real OAuth — an account is
 //      only ever created from a provider's token response, never from a
 //      self-declared handle.
+// The phone apps use the second path too, with &app=1 so the browser hands
+// control back to the app instead of showing the /connect page.
+//
 // Results surface as ?connected=<platform>&status=<code> on whichever page the
 // flow started from.
 
@@ -27,6 +30,8 @@ import { applySettingsToEnv } from "./settings";
 // callback can send the user back to their /connect link. Short-lived and
 // one-shot: cleared as soon as the callback redirects.
 const RETURN_COOKIE = "sp_connect_return";
+const APP = "app"; // never a valid JWT, so it can't be confused with a token
+const APP_SCHEME = "lahlahpost";
 
 // Status codes the toast understands:
 // connected | not-configured | denied | failed | invalid-state |
@@ -37,6 +42,11 @@ export function connectRedirect(
   status: string,
   returnTo?: string | null
 ) {
+  if (returnTo === APP) {
+    const res = NextResponse.redirect(`${APP_SCHEME}://connected?platform=${platform}&status=${status}`);
+    res.cookies.delete(RETURN_COOKIE);
+    return res;
+  }
   const url = returnTo
     ? new URL(
         `/connect?token=${encodeURIComponent(returnTo)}&connected=${platform}&status=${status}`,
@@ -109,7 +119,8 @@ export async function startConnect(
     return connectRedirect(base, opts.platform, "profile-not-found");
   }
 
-  const returnTo = initiator.kind === "connect-link" ? initiator.token : null;
+  const fromApp = req.nextUrl.searchParams.get("app") === "1";
+  const returnTo = initiator.kind === "connect-link" ? (fromApp ? APP : initiator.token) : null;
 
   if (!opts.configured()) {
     return connectRedirect(base, opts.platform, "not-configured", returnTo);

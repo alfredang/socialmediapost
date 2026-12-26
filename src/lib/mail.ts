@@ -21,16 +21,16 @@ export function emailConfigured(): boolean {
 function sender(fallbackEmail?: string): { name: string; email: string } {
   const raw = process.env.MAIL_FROM || process.env.SMTP_FROM || "";
   const m = raw.match(/^\s*"?([^"<]*?)"?\s*<([^>]+)>\s*$/);
-  if (m) return { name: m[1].trim() || "SocialPost", email: m[2].trim() };
-  if (raw.includes("@")) return { name: "SocialPost", email: raw.trim() };
-  return { name: "SocialPost", email: fallbackEmail ?? "no-reply@socialpost.local" };
+  if (m) return { name: m[1].trim() || "LahLah Post", email: m[2].trim() };
+  if (raw.includes("@")) return { name: "LahLah Post", email: raw.trim() };
+  return { name: "LahLah Post", email: fallbackEmail ?? "no-reply@socialpost.local" };
 }
 
 function otpTemplate(code: string, magicLink: string) {
   return {
-    subject: `${code} is your SocialPost sign-in code`,
+    subject: `${code} is your LahLah Post sign-in code`,
     text: [
-      `Your SocialPost sign-in code is: ${code}`,
+      `Your LahLah Post sign-in code is: ${code}`,
       "",
       `Or sign in with one click: ${magicLink}`,
       "",
@@ -39,7 +39,7 @@ function otpTemplate(code: string, magicLink: string) {
     html: `
 <div style="margin:0 auto;max-width:480px;font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:#0f172a;padding:32px 24px">
   <div style="text-align:center;margin-bottom:24px">
-    <span style="display:inline-block;background:#1d5bf0;color:#fff;font-weight:800;font-size:18px;border-radius:12px;padding:10px 16px">SocialPost</span>
+    <span style="display:inline-block;background:#1d5bf0;color:#fff;font-weight:800;font-size:18px;border-radius:12px;padding:10px 16px">LahLah Post</span>
   </div>
   <h1 style="font-size:20px;text-align:center;margin:0 0 8px">Your sign-in code</h1>
   <p style="font-size:14px;color:#475569;text-align:center;margin:0 0 24px">

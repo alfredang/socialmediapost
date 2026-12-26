@@ -4,6 +4,7 @@ import { db } from "@/lib/db";
 import { appBaseUrl } from "@/lib/base-url";
 import { emailConfigured, sendOtpEmail } from "@/lib/mail";
 import { applySettingsToEnv } from "@/lib/settings";
+import { NEXT_COOKIE, nextCookieOptions, safeNext } from "@/lib/login-next";
 
 // POST /api/auth/request-otp — { email } → emails a 6-digit code + magic link.
 // Mail delivery is mandatory: the code only ever leaves this server by email.
@@ -54,8 +55,12 @@ export async function POST(req: NextRequest) {
       { status: 502 }
     );
   }
-  return NextResponse.json({
+  const res = NextResponse.json({
     success: true,
     message: "Check your inbox for the sign-in code and magic link.",
   });
+  const next = safeNext(body.next);
+  if (next) res.cookies.set(NEXT_COOKIE, next, nextCookieOptions);
+  else res.cookies.delete(NEXT_COOKIE);
+  return res;
 }

@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-// SocialPost brand mark: paper-plane burst in an blue gradient tile.
+// LahLah Post brand mark: paper-plane burst in a blue gradient tile.
 export function LogoMark({ size = 36 }: { size?: number }) {
   return (
     <span
@@ -21,7 +21,7 @@ export function Logo({ href = "/" }: { href?: string }) {
     <Link href={href} className="flex items-center gap-2.5 shrink-0">
       <LogoMark />
       <span className="text-lg font-extrabold tracking-tight text-slate-900 dark:text-white">
-        Social<span className="text-brand-600 dark:text-brand-400">Post</span>
+        LahLah <span className="text-brand-600 dark:text-brand-400">Post</span>
       </span>
     </Link>
   );

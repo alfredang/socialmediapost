@@ -73,9 +73,9 @@ export async function POST(req: NextRequest) {
   try {
     const via = await sendMail(
       to,
-      "SocialPost test email",
-      `Your SocialPost email settings are working.\n\nSent from ${base}`,
-      `<p>Your SocialPost email settings are working.</p><p>Sent from ${base}</p>`
+      "LahLah Post test email",
+      `Your LahLah Post email settings are working.\n\nSent from ${base}`,
+      `<p>Your LahLah Post email settings are working.</p><p>Sent from ${base}</p>`
     );
     return NextResponse.json({ success: true, message: `Test email sent to ${to} via ${via}` });
   } catch (err) {

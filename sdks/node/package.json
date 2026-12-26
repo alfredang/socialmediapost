@@ -1,7 +1,7 @@
 {
   "name": "socialpost-sdk",
   "version": "1.0.0",
-  "description": "SocialPost Node.js SDK — one API call to post on all social platforms",
+  "description": "LahLah Post Node.js SDK — one API call to post on all social platforms",
   "type": "module",
   "main": "index.mjs",
   "exports": { ".": "./index.mjs" },

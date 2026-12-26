@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-// SocialPost MCP server — lets GitHub Copilot, Claude, Cursor and other
-// MCP-compatible AI agents post to every social platform through SocialPost.
+// LahLah Post MCP server — lets GitHub Copilot, Claude, Cursor and other
+// MCP-compatible AI agents post to every social platform through LahLah Post.
 //
 // Config (Copilot / Claude Desktop / Cursor):
 // { "mcpServers": { "socialpost": { "command": "node", "args": ["sdks/mcp/server.mjs"],
@@ -24,7 +24,7 @@ const TOOLS = [
       properties: {
         video_path: { type: "string", description: "Local path to the video file" },
         title: { type: "string" },
-        user: { type: "string", description: "SocialPost profile name" },
+        user: { type: "string", description: "LahLah Post profile name" },
         platforms: { type: "array", items: { type: "string" } },
         scheduled_date: { type: "string", description: "Optional ISO-8601 datetime" },
       },

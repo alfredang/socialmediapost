@@ -7,7 +7,7 @@
 import { check, section, done, assert } from "./_harness.mjs";
 import { sniffMediaKind, readCapped, MAX_MEDIA_BYTES } from "../src/lib/upload";
 
-console.log("\nSocialPost — media ingest limits");
+console.log("\nLahLah Post — media ingest limits");
 
 // Minimal but real container headers.
 const withHeader = (bytes: number[], len = 32) => {

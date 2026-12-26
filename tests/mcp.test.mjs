@@ -4,7 +4,7 @@
 
 import { req, check, section, done, setup, teardown, assert, BASE } from "./_harness.mjs";
 
-console.log("\nSocialPost — MCP server");
+console.log("\nLahLah Post — MCP server");
 const ctx = await setup("mcp");
 const other = await setup("mcp-other");
 

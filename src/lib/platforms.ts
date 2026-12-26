@@ -106,7 +106,7 @@ export const CONNECTABLE_PLATFORM_SET: ReadonlySet<string> = new Set<string>([
 ]);
 
 // ── Analytics capability ─────────────────────────────────────────────────────
-// The metrics SocialPost can actually collect for each platform, in display
+// The metrics LahLah Post can actually collect for each platform, in display
 // order. This is the single source of truth for the analytics dashboard and the
 // public platform-metrics API — a platform only shows the metrics listed here,
 // so nothing is rendered as an empty "—" column just because the grid has room.
@@ -169,7 +169,7 @@ export const ANALYTICS_METRICS: Record<string, AnalyticsMetric[]> = {
   ],
 };
 
-// Metrics for a platform, or [] when SocialPost has no collector for it.
+// Metrics for a platform, or [] when LahLah Post has no collector for it.
 export function analyticsMetricsFor(platformId: string): AnalyticsMetric[] {
   return ANALYTICS_METRICS[platformId] ?? [];
 }

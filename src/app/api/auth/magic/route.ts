@@ -4,6 +4,7 @@ import bcrypt from "bcryptjs";
 import { db } from "@/lib/db";
 import { createSession } from "@/lib/session";
 import { appBaseUrl } from "@/lib/base-url";
+import { HOME, NEXT_COOKIE, safeNext } from "@/lib/login-next";
 
 // GET /api/auth/magic?token=... — magic-link sign in
 export async function GET(req: NextRequest) {
@@ -28,5 +29,7 @@ export async function GET(req: NextRequest) {
     });
   }
   await createSession(account.id);
-  return NextResponse.redirect(new URL("/video", base));
+  const res = NextResponse.redirect(new URL(safeNext(req.cookies.get(NEXT_COOKIE)?.value) ?? HOME, base));
+  res.cookies.delete(NEXT_COOKIE);
+  return res;
 }

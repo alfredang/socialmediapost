@@ -6,7 +6,7 @@
 
 ---
 
-**Project:** SocialPost
+**Project:** LahLah Post
 **Generated:** 2026-07-17 12:36:45 (the v3 section at the end is current)
 **Category:** API Developer Portal
 **Design Dials:** Variance 7/10 (Balanced / Modern) | Density 5/10 (Standard)
@@ -212,7 +212,7 @@ Before delivering any UI code, verify:
 
 ---
 
-## SocialPost v3: light-first (current, overrides everything above)
+## LahLah Post v3: light-first (current, overrides everything above)
 
 - **Theme**: light is the default on the landing page and the dashboard. Dark is a choice in the
   theme toggle and must stay fully supported.

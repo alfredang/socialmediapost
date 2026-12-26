@@ -20,6 +20,7 @@ const FILES = [
   "account.test.mjs",
   "public-api.test.mjs",
   "mcp.test.mjs",
+  "oauth.test.mjs",
   "queue-media.test.mjs",
   "drafts.test.mjs",
   "pipelines.test.mjs",
@@ -49,7 +50,7 @@ function run(file) {
   });
 }
 
-console.log(`\n==== SocialPost functional suite (non-posting) — ${baseUrl} ====`);
+console.log(`\n==== LahLah Post functional suite (non-posting) — ${baseUrl} ====`);
 let failedFiles = 0;
 for (const f of FILES) {
   const code = await run(f);

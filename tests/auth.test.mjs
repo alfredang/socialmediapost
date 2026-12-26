@@ -3,7 +3,7 @@
 
 import { req, check, section, done, uniqueEmail, teardown, assert } from "./_harness.mjs";
 
-console.log("\nSocialPost — auth");
+console.log("\nLahLah Post — auth");
 
 const email = uniqueEmail("auth");
 let cookie = null;

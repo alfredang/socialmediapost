@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Test case: post the WSQ "Build a Human-AI Workforce with Autonomous AI Agents"
 // course announcement to Dr. Alfred Ang's LinkedIn (angchewhoe) and the
-// Tertiary Courses Facebook page (TertiaryCourses) through the SocialPost API.
+// Tertiary Courses Facebook page (TertiaryCourses) through the LahLah Post API.
 //
 // Usage:  node tests/post-course.test.mjs [baseUrl]
 // Requires the dev server running and the database seeded (npx prisma db seed).
@@ -35,7 +35,7 @@ const check = (name, fn) => {
   }
 };
 
-console.log(`\nSocialPost test — post course announcement (base: ${BASE})\n`);
+console.log(`\nLahLah Post test — post course announcement (base: ${BASE})\n`);
 
 // 1. Publish to LinkedIn + Facebook in ONE API call
 const form = new FormData();

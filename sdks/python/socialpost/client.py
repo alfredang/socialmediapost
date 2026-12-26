@@ -1,4 +1,4 @@
-"""SocialPost API client."""
+"""LahLah Post API client."""
 
 from __future__ import annotations
 
@@ -8,7 +8,7 @@ import requests
 
 
 class SocialPostClient:
-    """Client for the SocialPost API.
+    """Client for the LahLah Post API.
 
     >>> client = SocialPostClient("your-api-key", base_url="http://localhost:3000")
     >>> client.upload_text(user="test", platforms=["x"], title="Hello 🚀")
@@ -197,9 +197,9 @@ class SocialPostClient:
 
 
 def parse_webhook_event(body: Any) -> dict[str, Any]:
-    """Parse a SocialPost webhook payload into a typed event.
+    """Parse a LahLah Post webhook payload into a typed event.
 
-    Set your account's webhook URL in the dashboard; SocialPost then POSTs JSON
+    Set your account's webhook URL in the dashboard; LahLah Post then POSTs JSON
     to it. The only event today is ``post.completed``::
 
         {"event": "post.completed", "request_id": ..., "status": ..., "results": {...}}
@@ -210,7 +210,7 @@ def parse_webhook_event(body: Any) -> dict[str, Any]:
 
     payload = _json_mod.loads(body) if isinstance(body, (str, bytes, bytearray)) else body
     if not isinstance(payload, dict) or not isinstance(payload.get("event"), str):
-        raise ValueError("Not a SocialPost webhook payload")
+        raise ValueError("Not a LahLah Post webhook payload")
     if payload["event"] != "post.completed":
         raise ValueError(f"Unknown webhook event: {payload['event']}")
     return {

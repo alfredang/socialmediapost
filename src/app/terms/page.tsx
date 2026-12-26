@@ -2,16 +2,16 @@ import Link from "next/link";
 import { LegalShell, LegalSection } from "@/components/LegalShell";
 
 export const metadata = {
-  title: "Terms of Service — SocialPost",
-  description: "The terms that govern your use of SocialPost.",
+  title: "Terms of Service — LahLah Post",
+  description: "The terms that govern your use of LahLah Post.",
 };
 
 export default function TermsPage() {
   return (
-    <LegalShell title="Terms of Service" updated="July 23, 2026">
+    <LegalShell title="Terms of Service" updated="December 25, 2026">
       <LegalSection heading="1. Agreement">
         <p>
-          These Terms of Service govern your use of SocialPost — the dashboard, the API, and any
+          These Terms of Service govern your use of LahLah Post — the dashboard, the mobile apps, the API, and any
           related tools (together, the &quot;Service&quot;). By creating an account or using the
           Service you agree to these terms. If you do not agree, do not use the Service.
         </p>
@@ -19,7 +19,7 @@ export default function TermsPage() {
 
       <LegalSection heading="2. The Service">
         <p>
-          SocialPost lets you publish, schedule, and analyze content across third-party social
+          LahLah Post lets you publish, schedule, and analyze content across third-party social
           networks from one place. Publishing happens through each network&apos;s official API using
           accounts you connect and authorize. We do not guarantee that any given network will accept
           or continue to accept content — networks change their APIs, rules, and review requirements
@@ -66,11 +66,20 @@ export default function TermsPage() {
 
       <LegalSection heading="6. Connected networks">
         <p>
-          Connecting a social account authorizes SocialPost to publish to that account on your
+          Connecting a social account authorizes LahLah Post to publish to that account on your
           instruction until you disconnect it. Your use of each network remains governed by that
           network&apos;s own terms (including TikTok&apos;s Terms of Service and Community
           Guidelines, Meta&apos;s Terms, and LinkedIn&apos;s User Agreement). You can revoke access
           at any time from the Users page or from the network&apos;s security settings.
+        </p>
+        <p>
+          LahLah Post uses YouTube API Services. By connecting a YouTube channel you agree to be
+          bound by the{" "}
+          <a href="https://www.youtube.com/t/terms" className="text-brand-600 dark:text-brand-400 underline transition-colors hover:text-brand-700 dark:hover:text-brand-300" target="_blank" rel="noopener">YouTube Terms of Service</a>.
+        </p>
+        <p>
+          Titles and captions written by AI can be wrong. Check them before you publish; you are
+          responsible for what you post, including anything an AI app you connected posts for you.
         </p>
       </LegalSection>
 

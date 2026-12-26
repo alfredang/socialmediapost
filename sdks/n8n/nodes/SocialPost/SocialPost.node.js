@@ -1,15 +1,15 @@
-// n8n community node: SocialPost — post to 22 social platforms in one step.
+// n8n community node: LahLah Post — post to 22 social platforms in one step.
 class SocialPost {
   constructor() {
     this.description = {
-      displayName: "SocialPost",
+      displayName: "LahLah Post",
       name: "socialPost",
       icon: "fa:paper-plane",
       group: ["output"],
       version: 1,
       subtitle: '={{$parameter["operation"]}}',
       description: "Post videos, photos and text to all social platforms with one API call",
-      defaults: { name: "SocialPost" },
+      defaults: { name: "LahLah Post" },
       inputs: ["main"],
       outputs: ["main"],
       credentials: [{ name: "socialPostApi", required: true }],

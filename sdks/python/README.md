@@ -1,4 +1,4 @@
-# SocialPost Python SDK
+# LahLah Post Python SDK
 
 One API call to post on all social platforms.
 
@@ -64,7 +64,7 @@ client.validate_jwt(token)                      # public — no key needed
 
 ### Webhooks
 
-Set your account webhook URL in the dashboard; SocialPost POSTs a JSON body when
+Set your account webhook URL in the dashboard; LahLah Post POSTs a JSON body when
 a post finishes. Parse it into a typed event:
 
 ```python
